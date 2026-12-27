@@ -1,9 +1,12 @@
 """What leaves the study has to arrive in the game unchanged."""
 
+import json
+
 import numpy as np
 import pytest
 import torch
 
+from poseknight_vision.export.calibration import write_calibration
 from poseknight_vision.export.onnx_file import write_onnx
 from poseknight_vision.export.parity import write_examples
 from poseknight_vision.motion.synthetic import make_motion
@@ -43,3 +46,12 @@ def test_examples_contain_every_kind_of_row(tmp_path):
     write_examples(path, [track], Thresholds(), TriggerSettings(), NetworkRecogniser(MotionNetwork()))
     words = {line.split(" ")[0] for line in path.read_text(encoding="ascii").splitlines()}
     assert words >= {"thresholds", "trigger", "clip", "frame", "window", "rules", "network"}
+
+
+def test_calibration_speaks_the_words_of_the_game(tmp_path):
+    path = tmp_path / "calibration.json"
+    write_calibration(path, TriggerSettings(enter=0.8), Thresholds(swing_speed=4.5))
+    content = json.loads(path.read_text(encoding="utf-8"))
+    assert content["trigger"]["enter"] == 0.8
+    assert content["rules"]["swingSpeed"] == 4.5
+    assert content["rules"].keys() >= {"guardForearm", "chinDistance"}

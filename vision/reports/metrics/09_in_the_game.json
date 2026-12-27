@@ -1,0 +1,25 @@
+{
+  "method": "masked_first",
+  "title": "Self-supervised first, then real",
+  "validation_f1": 0.9263395432488377,
+  "weights": 68803,
+  "kilobytes": 418,
+  "trigger": {
+    "enter": 0.8,
+    "exit": 0.6000000000000001,
+    "confirm": 2,
+    "rearm": 0.35
+  },
+  "rules": {
+    "swing_speed": 4.743347932209037,
+    "swing_length": 1.365463617476669,
+    "swing_rise": 0.6737238183562028,
+    "guard_height": 0.2936079446576089,
+    "guard_width": 0.41198277298840486,
+    "guard_forearm": 0.4079710925396835,
+    "guard_travel": 0.38782645302259205,
+    "bow_reach": 1.1417148611918693,
+    "bow_height": 0.4431114993227478,
+    "chin_distance": 0.6797462248494014
+  }
+}

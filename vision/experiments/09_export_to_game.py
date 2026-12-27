@@ -14,6 +14,7 @@ from dataclasses import asdict
 
 import numpy as np
 
+from poseknight_vision.export.calibration import write_calibration
 from poseknight_vision.export.onnx_file import write_onnx
 from poseknight_vision.export.parity import write_examples
 from poseknight_vision.export.ready_made import write_pose_network, write_silhouette_network
@@ -44,10 +45,12 @@ def main() -> None:
         ready_made / "silhouette" / "selfie.onnx", GAME / "NeuralNetworks" / "silhouette.onnx"
     )
 
+    thresholds = Thresholds(**read_result("08_final_test")["recognisers"]["rules"]["thresholds"])
+    write_calibration(GAME / "NeuralNetworks" / "calibration.json", graduate.trigger, thresholds)
+
     # Made-up movements, because people from the datasets do not belong into this repository.
     rng = np.random.default_rng(7)
     movements = [make_motion(rng, script, movements=2).track for script in (*ACTIONS, None)]
-    thresholds = Thresholds(**read_result("08_final_test")["recognisers"]["rules"]["thresholds"])
     write_examples(
         GAME / "Tests" / "EditMode" / "Fixtures" / "recognition.txt",
         movements,
