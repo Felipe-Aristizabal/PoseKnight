@@ -6,6 +6,7 @@ trigger, because the player never sees a probability, only whether the knight di
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -44,7 +45,7 @@ class ActionTrigger:
     def is_blocking(self) -> bool:
         return self._active is Action.BLOCK
 
-    def update(self, time: float, probabilities: np.ndarray) -> Action:
+    def update(self, time: float, probabilities: Sequence[float] | np.ndarray) -> Action:
         """Returns the action that starts at this sample, or ``IDLE`` when nothing starts."""
         settings = self._settings
         if self._active is not Action.IDLE:
@@ -52,7 +53,7 @@ class ActionTrigger:
                 return Action.IDLE
             self._active = Action.IDLE
 
-        likeliest = Action(int(np.argmax(probabilities)))
+        likeliest = max(Action, key=probabilities.__getitem__)
         if likeliest is Action.IDLE or probabilities[likeliest] < settings.enter:
             self._candidate, self._agreeing = Action.IDLE, 0
             return Action.IDLE
@@ -73,8 +74,8 @@ def fire(
     """All events a recogniser would cause during one clip."""
     trigger = ActionTrigger(settings)
     events = []
-    for time, row in zip(times, probabilities, strict=True):
-        started = trigger.update(float(time), row)
+    for time, row in zip(times.tolist(), probabilities.tolist(), strict=True):
+        started = trigger.update(time, row)
         if started is not Action.IDLE:
-            events.append(Fired(float(time), started))
+            events.append(Fired(time, started))
     return events
