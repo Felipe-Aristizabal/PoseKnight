@@ -1,6 +1,6 @@
 namespace PoseKnight.Presentation.World
 {
-    /// <summary>What a figure can do. Every animator of the game has one state with each of these names.</summary>
+    /// <summary>What a figure can do. An animator has a state with the same name for every move that its figure makes.</summary>
     public enum CharacterMove
     {
         Idle,
