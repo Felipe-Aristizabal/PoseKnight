@@ -16,7 +16,6 @@ namespace PoseKnight.Application.Runs
         private readonly HitJudge _judge;
         private readonly DifficultyCurve _difficulty;
         private readonly IRecordStore _records;
-        private readonly float _recognitionDelay;
 
         private readonly Health _health = new Health();
         private readonly Combo _combo = new Combo();
@@ -46,7 +45,7 @@ namespace PoseKnight.Application.Runs
                 throw new ArgumentOutOfRangeException(nameof(recognitionDelay));
             }
 
-            _recognitionDelay = recognitionDelay;
+            RecognitionDelay = recognitionDelay;
             _upcoming = _planner.Next();
         }
 
@@ -59,6 +58,9 @@ namespace PoseKnight.Application.Runs
         public event Action<int> ScoreChanged;
 
         public event Action<RunResult> Ended;
+
+        /// <summary>Seconds between a move of the player and the moment in which the game knows about it.</summary>
+        public float RecognitionDelay { get; }
 
         public float ElapsedSeconds => (float)_elapsed;
 
@@ -94,7 +96,7 @@ namespace PoseKnight.Application.Runs
             AnnounceThreats();
 
             // The reading shows the body as it was one recognition delay ago.
-            float seenAt = (float)(_elapsed - _recognitionDelay);
+            float seenAt = (float)(_elapsed - RecognitionDelay);
 
             if (reading.IsBlocking && !_wasBlocking)
             {
