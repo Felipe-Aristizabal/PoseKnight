@@ -121,6 +121,7 @@ class MotionNetwork(nn.Module):
 
     def __init__(self, body: str = "tcn") -> None:
         super().__init__()
+        self.body_name = body
         self.body = BODIES[body]()
         self.head = nn.Linear(self.body.width, ACTION_COUNT - 1)
 
