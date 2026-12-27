@@ -22,7 +22,7 @@ from poseknight_vision.data.clips import ClipFile, LabelTable
 from poseknight_vision.data.remote_zip import extract_members
 from poseknight_vision.data.unpack import unpack_hmdb51, unzip
 from poseknight_vision.domain.actions import Action
-from poseknight_vision.paths import CONFIGS, DATA, RESULTS, read_result, write_result
+from poseknight_vision.paths import CONFIGS, DATA, METRICS, read_result, write_result
 from poseknight_vision.pose.catalogue import CATALOGUE, CHOSEN
 
 VIDEOS = DATA / "datasets"
@@ -90,7 +90,7 @@ def main() -> None:
     options = parser.parse_args()
 
     name = "03_movements"
-    result = read_result(name) if (RESULTS / f"{name}.json").exists() else {}
+    result = read_result(name) if (METRICS / f"{name}.json").exists() else {}
     for dataset in options.datasets:
         labelled, unlabelled = DATASETS[dataset]()
         for files, suffix in ((labelled, ""), (unlabelled, "_unlabelled")):
