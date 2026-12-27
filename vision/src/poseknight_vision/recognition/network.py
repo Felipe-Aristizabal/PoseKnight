@@ -58,6 +58,8 @@ class CausalBlock(nn.Module):
 class TemporalConvolution(nn.Module):
     """The body used for every comparison of training methods. Gives ``(n, width, samples)``."""
 
+    title = "Convolution over time"
+
     def __init__(self, width: int = 64, dropout: float = 0.15) -> None:
         super().__init__()
         self.width = width
@@ -70,6 +72,8 @@ class TemporalConvolution(nn.Module):
 
 class Recurrent(nn.Module):
     """The same job with a memory that is updated sample by sample."""
+
+    title = "Recurrent (GRU)"
 
     def __init__(self, width: int = 72, dropout: float = 0.15) -> None:
         super().__init__()
@@ -85,6 +89,8 @@ class Recurrent(nn.Module):
 
 class Attention(nn.Module):
     """The same job with a small transformer that may look at all past samples at once."""
+
+    title = "Transformer"
 
     def __init__(self, width: int = 48, layers: int = 2, dropout: float = 0.15, samples: int = 40) -> None:
         super().__init__()
