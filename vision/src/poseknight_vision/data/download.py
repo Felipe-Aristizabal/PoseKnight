@@ -79,9 +79,9 @@ class PartialFile:
         self._layout = [size, chunks[0].length]
         self._lock = threading.Lock()
         target.parent.mkdir(parents=True, exist_ok=True)
-        self._done = self._read_journal()
-        if self._done is None:
-            self._done = self._adopt_sequential_download(chunks)
+        saved = self._read_journal()
+        self._done: set[int] = self._adopt_sequential_download(chunks) if saved is None else saved
+        if saved is None:
             with open(self._data, "ab") as handle:
                 handle.truncate(size)
             self._save_journal()
@@ -188,7 +188,9 @@ def download(source: Source, root: Path) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("names", nargs="*", help="sources to fetch (default: all)")
     parser.add_argument("--sources", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True, help="folder outside the repository")
