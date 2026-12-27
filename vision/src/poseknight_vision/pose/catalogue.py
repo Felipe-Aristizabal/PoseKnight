@@ -23,3 +23,7 @@ CATALOGUE: dict[str, Callable[..., PoseModel]] = {
     "rtmpose-small": partial(RTMPose, _FOLDER / "rtmpose" / "small.zip"),
     "rtmpose-medium": partial(RTMPose, _FOLDER / "rtmpose" / "medium.zip"),
 }
+
+# As exact as its best rivals in good light, clearly better in a dark room and with fast hands, and small
+# enough for a game: see experiments 1 and 2. All movements of the study and the game itself come from it.
+CHOSEN = "rtmpose-small"

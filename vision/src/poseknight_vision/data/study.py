@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from poseknight_vision.data import tracks
 from poseknight_vision.data.tracks import Clip
+from poseknight_vision.pose.catalogue import CHOSEN
 
 DATASETS = ("utd_mhad", "hmdb51")  # UCF101 is missing on purpose: it is the final test
 FOUND_AT_LEAST = 0.5  # share of a video's frames that show a person
@@ -22,7 +23,7 @@ class Study:
         return [f"{clip.dataset}/{clip.group}" for clip in self.clips]
 
 
-def load_study(pose_model: str = "blazepose-full") -> Study:
+def load_study(pose_model: str = CHOSEN) -> Study:
     clips, unlabelled = [], []
     for dataset in DATASETS:
         clips += _usable(tracks.load(tracks.store(pose_model, dataset)))
@@ -31,7 +32,7 @@ def load_study(pose_model: str = "blazepose-full") -> Study:
     return Study(clips, unlabelled)
 
 
-def load_final_test(pose_model: str = "blazepose-full") -> list[Clip]:
+def load_final_test(pose_model: str = CHOSEN) -> list[Clip]:
     return _usable(tracks.load(tracks.store(pose_model, "ucf101")))
 
 

@@ -23,7 +23,7 @@ from poseknight_vision.data.remote_zip import extract_members
 from poseknight_vision.data.unpack import unpack_hmdb51, unzip
 from poseknight_vision.domain.actions import Action
 from poseknight_vision.paths import CONFIGS, DATA, RESULTS, read_result, write_result
-from poseknight_vision.pose.catalogue import CATALOGUE
+from poseknight_vision.pose.catalogue import CATALOGUE, CHOSEN
 
 VIDEOS = DATA / "datasets"
 LABELS = CONFIGS / "labels.toml"
@@ -85,7 +85,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--datasets", nargs="+", choices=list(DATASETS), default=list(DATASETS))
-    parser.add_argument("--pose", choices=list(CATALOGUE), default="blazepose-full")
+    parser.add_argument("--pose", choices=list(CATALOGUE), default=CHOSEN)
     parser.add_argument("--workers", type=int, default=10)
     options = parser.parse_args()
 
