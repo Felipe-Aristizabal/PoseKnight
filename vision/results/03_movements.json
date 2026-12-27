@@ -9,7 +9,20 @@
       "block": 32
     },
     "lookalikes": 256,
-    "minutes": 41.25333333333333,
-    "frames_with_person": 1.0
+    "minutes": 41.23444444444444,
+    "frames_with_person": 0.9989554575367864
+  },
+  "hmdb51": {
+    "videos": 2858,
+    "usable": 2777,
+    "people_or_films": 607,
+    "per_action": {
+      "idle": 2188,
+      "slash": 484,
+      "shoot": 105
+    },
+    "lookalikes": 423,
+    "minutes": 149.90111111111113,
+    "frames_with_person": 0.925483464538701
   }
 }
