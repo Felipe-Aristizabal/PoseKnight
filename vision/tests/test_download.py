@@ -3,6 +3,7 @@
 import http.server
 import json
 import threading
+from dataclasses import replace
 from functools import partial
 
 import pytest
@@ -30,7 +31,7 @@ class RangeServer(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(CONTENT[start : end + 1])
 
-    def log_message(self, *arguments) -> None:
+    def log_message(self, format: str, *args: object) -> None:
         pass
 
 
@@ -75,6 +76,6 @@ def test_finished_parts_are_not_fetched_again(server, tmp_path):
 
 def test_wrong_content_is_reported(server, tmp_path):
     source, _, _ = server
-    broken = Source(**{**source.__dict__, "sha256": "0" * 64})
+    broken = replace(source, sha256="0" * 64)
     with pytest.raises(OSError, match="checksum"):
         download(broken, tmp_path)
