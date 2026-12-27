@@ -1,4 +1,4 @@
-"""A person's movement over time, and the labelled clip it came from."""
+"""A person's movement over time."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from poseknight_vision.domain.actions import Action
 from poseknight_vision.domain.skeleton import JOINT_COUNT, MIRROR
 
 
@@ -40,19 +39,3 @@ class PoseTrack:
         joints = self.joints[:, MIRROR].copy()
         joints[..., 0] *= -1
         return PoseTrack(self.times, joints, self.visibility[:, MIRROR])
-
-
-@dataclass(frozen=True)
-class Clip:
-    """One labelled example.
-
-    ``group`` names the person or the film the clip was cut from. Clips of one group always stay on the same
-    side of a train/test split, otherwise the test would reward recognising the person or the scene.
-    """
-
-    clip_id: str
-    dataset: str
-    group: str
-    source_label: str
-    action: Action
-    track: PoseTrack
