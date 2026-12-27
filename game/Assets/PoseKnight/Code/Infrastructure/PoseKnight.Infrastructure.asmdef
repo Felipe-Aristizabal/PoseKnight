@@ -1,0 +1,11 @@
+{
+  "name": "PoseKnight.Infrastructure",
+  "rootNamespace": "PoseKnight.Infrastructure",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "Unity.InputSystem",
+    "Unity.Localization"
+  ],
+  "autoReferenced": true
+}
