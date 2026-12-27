@@ -72,6 +72,9 @@ namespace PoseKnight.Application.Runs
 
         public int Multiplier => _combo.Multiplier;
 
+        /// <summary>Hits in a row without a miss.</summary>
+        public int Streak => _combo.Streak;
+
         public bool IsOver => _health.IsEmpty;
 
         public void Tick(float deltaSeconds, ActionReading reading)

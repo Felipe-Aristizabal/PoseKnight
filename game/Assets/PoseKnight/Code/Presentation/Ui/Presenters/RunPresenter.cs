@@ -3,7 +3,7 @@ using PoseKnight.Application.Ports;
 using PoseKnight.Application.Runs;
 using PoseKnight.Domain.Actions;
 using PoseKnight.Domain.Combat;
-using PoseKnight.Presentation.Ui.Panels;
+using PoseKnight.Domain.Runs;
 using PoseKnight.Presentation.Ui.Parts;
 using PoseKnight.Presentation.Ui.Screens;
 using PoseKnight.Presentation.Ui.Theme;
@@ -12,16 +12,15 @@ using UnityEngine;
 
 namespace PoseKnight.Presentation.Ui.Presenters
 {
-    /// <summary>Turns the events of a run into hearts, numbers, praise and signs above the enemies.</summary>
+    /// <summary>Turns the events of a run into pennons, numbers, gold, praise and signs above the enemies.</summary>
     public sealed class RunPresenter
     {
         private const float SignSeconds = 2.6f;
-        private const float FadeSeconds = 0.4f;
+        private const float GrowSeconds = 0.25f;
         private const float SignHeight = 0.55f;
         private const int SignCount = 3;
 
         private readonly RunScreen _screen;
-        private readonly CameraPanel _panel;
         private readonly RunWorld _world;
         private readonly Camera _camera;
         private readonly HitJudge _judge;
@@ -32,11 +31,9 @@ namespace PoseKnight.Presentation.Ui.Presenters
 
         private RunSession _session;
         private int _shownMetres;
-        private PlayerAction _hinted;
 
         public RunPresenter(
             RunScreen screen,
-            CameraPanel panel,
             RunWorld world,
             Camera camera,
             HitJudge judge,
@@ -44,7 +41,6 @@ namespace PoseKnight.Presentation.Ui.Presenters
             UiTheme theme)
         {
             _screen = screen;
-            _panel = panel;
             _world = world;
             _camera = camera;
             _judge = judge;
@@ -52,7 +48,9 @@ namespace PoseKnight.Presentation.Ui.Presenters
             _theme = theme;
             for (int i = 0; i < SignCount; i++)
             {
+                // The sign of the nearest enemy, the first one, has to be on top.
                 _signs[i] = screen.CreateMarker();
+                _signs[i].transform.SetAsFirstSibling();
                 _signs[i].gameObject.SetActive(false);
             }
         }
@@ -60,15 +58,17 @@ namespace PoseKnight.Presentation.Ui.Presenters
         public void Follow(RunSession session)
         {
             _session = session;
-            session.HeartsChanged += _screen.ShowHearts;
+            session.HeartsChanged += _screen.ShowLives;
             session.ScoreChanged += score => _screen.ShowScore(_texts.Text("run.number", score));
             session.ThreatResolved += Praise;
             session.Ended += _ => Clear();
 
-            _screen.ShowHearts(session.Hearts);
+            _screen.ShowLives(session.Hearts);
             _screen.ShowScore(_texts.Text("run.number", 0));
             _screen.ShowDistance(_texts.Text("run.distance", 0));
             _screen.ShowMultiplier(string.Empty);
+            _screen.ShowCombo(0f);
+            _screen.Hush();
             _shownMetres = 0;
             Clear();
         }
@@ -98,12 +98,10 @@ namespace PoseKnight.Presentation.Ui.Presenters
                 _signOwners[i] = -1;
             }
 
-            Hint(PlayerAction.Idle);
         }
 
         private void PlaceSigns(IReadOnlyList<ThreatView> threats)
         {
-            PlayerAction wanted = PlayerAction.Idle;
             for (int i = 0; i < SignCount; i++)
             {
                 if (i >= threats.Count)
@@ -125,7 +123,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
                 if (_signOwners[i] != threat.Threat.Id)
                 {
                     _signOwners[i] = threat.Threat.Id;
-                    _signs[i].Dress(counter);
+                    _signs[i].Dress(_theme.LookOf(counter));
                 }
 
                 bool isReady = -left >= ReadyFrom(threat.Threat.Kind);
@@ -138,11 +136,8 @@ namespace PoseKnight.Presentation.Ui.Presenters
                     position,
                     1f - Mathf.Clamp01(left / SignSeconds),
                     isReady,
-                    Mathf.Clamp01((SignSeconds - left) / FadeSeconds));
-                wanted = i == 0 && isReady ? counter : wanted;
+                    Mathf.Clamp01((SignSeconds - left) / GrowSeconds));
             }
-
-            Hint(wanted);
         }
 
         // The shield may be raised at any time, but a sign that is always ready would say nothing.
@@ -152,31 +147,18 @@ namespace PoseKnight.Presentation.Ui.Presenters
             return float.IsInfinity(window.Earliest) ? 2f * window.PerfectEarliest : window.Earliest;
         }
 
-        private void Hint(PlayerAction action)
-        {
-            if (action == _hinted)
-            {
-                return;
-            }
-
-            _hinted = action;
-            string hint = action == PlayerAction.Idle
-                ? string.Empty
-                : _texts.Text($"hint.{action.ToString().ToLowerInvariant()}");
-            _panel.ShowHint(hint, _theme.ColorOf(action));
-        }
-
         private void Praise(Threat threat, TimingGrade grade)
         {
             int multiplier = _session.Multiplier;
             _screen.ShowMultiplier(multiplier > 1 ? _texts.Text("run.multiplier", multiplier) : string.Empty);
+            _screen.ShowCombo((float)_session.Streak / Combo.Longest);
             switch (grade)
             {
                 case TimingGrade.Perfect:
-                    _screen.Say(_texts.Text("run.perfect"), _theme.ColorOf(ThemeColor.Gold));
+                    _screen.Say(_texts.Text("run.perfect"), _theme.Of(Pigment.Vermilion));
                     break;
                 case TimingGrade.Good:
-                    _screen.Say(_texts.Text("run.good"), _theme.ColorOf(ThemeColor.Light));
+                    _screen.Say(_texts.Text("run.good"), _theme.Of(Pigment.Ink));
                     break;
             }
         }

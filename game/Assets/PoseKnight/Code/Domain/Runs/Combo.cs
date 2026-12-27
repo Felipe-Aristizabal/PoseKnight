@@ -3,6 +3,9 @@ namespace PoseKnight.Domain.Runs
     /// <summary>Rewards hitting without a miss.</summary>
     public sealed class Combo
     {
+        /// <summary>The streak with the highest multiplier.</summary>
+        public const int Longest = 20;
+
         public int Streak { get; private set; }
 
         public int Best { get; private set; }
@@ -11,7 +14,7 @@ namespace PoseKnight.Domain.Runs
         {
             get
             {
-                if (Streak >= 20)
+                if (Streak >= Longest)
                 {
                     return 4;
                 }
