@@ -23,6 +23,11 @@ namespace PoseKnight.Presentation.Audio
 
         public void SetVolume(float volume)
         {
+            if (Mathf.Approximately(_volume, volume))
+            {
+                return;
+            }
+
             _volume = volume;
             Tween.StopAll(_current);
             _current.volume = Loudness;
@@ -32,8 +37,7 @@ namespace PoseKnight.Presentation.Audio
         public void Duck(bool isQuiet)
         {
             _duck = isQuiet ? DuckedShare : 1f;
-            Tween.StopAll(_current);
-            Tween.AudioVolume(_current, Loudness, FadeSeconds * 0.4f, useUnscaledTime: true);
+            Fade(_current, Loudness, FadeSeconds * 0.4f);
         }
 
         public void Play(AudioClip music)
@@ -44,16 +48,24 @@ namespace PoseKnight.Presentation.Audio
             }
 
             (_current, _other) = (_other, _current);
+            Fade(_other, 0f, FadeSeconds);
             Tween.StopAll(_current);
-            Tween.StopAll(_other);
-            Tween.AudioVolume(_other, 0f, FadeSeconds, useUnscaledTime: true).OnComplete(_other, source => source.Stop());
             _current.clip = music;
             _current.volume = 0f;
             _current.Play();
-            Tween.AudioVolume(_current, Loudness, FadeSeconds, useUnscaledTime: true);
+            Fade(_current, Loudness, FadeSeconds);
         }
 
         private float Loudness => _volume * _duck * Headroom;
+
+        private static void Fade(AudioSource source, float volume, float seconds)
+        {
+            Tween.StopAll(source);
+            if (!Mathf.Approximately(source.volume, volume))
+            {
+                Tween.AudioVolume(source, volume, seconds, useUnscaledTime: true);
+            }
+        }
 
         private AudioSource CreateSource()
         {
