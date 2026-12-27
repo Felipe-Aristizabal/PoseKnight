@@ -11,6 +11,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
     public sealed class SettingsPresenter
     {
         private static readonly RecogniserChoice[] Recognisers = { RecogniserChoice.Network, RecogniserChoice.Rules };
+        private static readonly bool[] YesAndNo = { true, false };
 
         private readonly SettingsScreen _screen;
         private readonly SettingsKeeper _settings;
@@ -35,7 +36,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
             screen.Music.Changed += volume => settings.Change(s => s.WithMusicVolume(volume));
             screen.Effects.Changed += volume => settings.Change(s => s.WithEffectsVolume(volume));
             screen.Camera.Chosen += index => settings.Change(s => s.WithCameraName(camera.Names[index]));
-            screen.Mirror.Changed += isOn => settings.Change(s => s.WithMirrorView(isOn));
+            screen.Mirror.Chosen += index => settings.Change(s => s.WithMirrorView(YesAndNo[index]));
             screen.Recogniser.Chosen += index => settings.Change(s => s.WithRecogniser(Recognisers[index]));
             settings.Changed += _ => Refresh();
             texts.LanguageChanged += Refresh;
@@ -49,7 +50,8 @@ namespace PoseKnight.Presentation.Ui.Presenters
             _screen.Language.Show(languages, IndexOf(_languages.Codes, current.LanguageCode));
             _screen.Music.Show(current.MusicVolume);
             _screen.Effects.Show(current.EffectsVolume);
-            _screen.Mirror.Show(current.MirrorView);
+            string[] answers = { _texts.Text("settings.yes"), _texts.Text("settings.no") };
+            _screen.Mirror.Show(answers, Array.IndexOf(YesAndNo, current.MirrorView));
 
             IReadOnlyList<string> cameras = _camera.Names.Count > 0
                 ? _camera.Names

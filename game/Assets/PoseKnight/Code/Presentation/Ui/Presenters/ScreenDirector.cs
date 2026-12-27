@@ -1,23 +1,30 @@
 using System.Collections.Generic;
 using PoseKnight.Application.Navigation;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PoseKnight.Presentation.Ui.Screens;
 
 namespace PoseKnight.Presentation.Ui.Presenters
 {
-    /// <summary>Shows the screen that belongs to the state of the game, and pages such as settings on top.</summary>
+    /// <summary>
+    /// Shows the page that belongs to the state of the game, or one such as the settings in its place, and holds the lance
+    /// the way that page needs it.
+    /// </summary>
     public sealed class ScreenDirector
     {
         private readonly GameFlow _flow;
         private readonly IReadOnlyDictionary<GameState, ScreenView> _screens;
+        private readonly Lance _lance;
         private ScreenView _page;
 
         public ScreenDirector(
             GameFlow flow,
             IReadOnlyDictionary<GameState, ScreenView> screens,
-            IEnumerable<ScreenView> pages)
+            IEnumerable<ScreenView> pages,
+            Lance lance)
         {
             _flow = flow;
             _screens = screens;
+            _lance = lance;
             foreach (ScreenView screen in screens.Values)
             {
                 screen.Prepare();
@@ -29,6 +36,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
             }
 
             flow.Changed += (from, to) => Move(from, to);
+            lance.Hold(screens[flow.State].Lance);
             screens[flow.State].Show();
         }
 
@@ -39,7 +47,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
             ClosePage();
             _screens[_flow.State].Hide();
             _page = page;
-            _page.Show();
+            Open(page);
         }
 
         public void ClosePage()
@@ -48,7 +56,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
             {
                 _page.Hide();
                 _page = null;
-                _screens[_flow.State].Show();
+                Open(_screens[_flow.State]);
             }
         }
 
@@ -61,7 +69,13 @@ namespace PoseKnight.Presentation.Ui.Presenters
             }
 
             _screens[from].Hide();
-            _screens[to].Show();
+            Open(_screens[to]);
+        }
+
+        private void Open(ScreenView screen)
+        {
+            _lance.Swing(screen.Lance);
+            screen.Show();
         }
     }
 }
