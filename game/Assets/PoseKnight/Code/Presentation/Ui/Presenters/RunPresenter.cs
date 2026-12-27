@@ -30,7 +30,6 @@ namespace PoseKnight.Presentation.Ui.Presenters
         private readonly int[] _signOwners = new int[SignCount];
 
         private RunSession _session;
-        private int _shownMetres;
 
         public RunPresenter(
             RunScreen screen,
@@ -65,11 +64,9 @@ namespace PoseKnight.Presentation.Ui.Presenters
 
             _screen.ShowLives(session.Hearts);
             _screen.ShowScore(_texts.Text("run.number", 0));
-            _screen.ShowDistance(_texts.Text("run.distance", 0));
             _screen.ShowMultiplier(string.Empty);
             _screen.ShowCombo(0f);
             _screen.Hush();
-            _shownMetres = 0;
             Clear();
         }
 
@@ -78,13 +75,6 @@ namespace PoseKnight.Presentation.Ui.Presenters
             if (_session == null || _session.IsOver)
             {
                 return;
-            }
-
-            int metres = (int)_session.Distance;
-            if (metres != _shownMetres)
-            {
-                _shownMetres = metres;
-                _screen.ShowDistance(_texts.Text("run.distance", metres));
             }
 
             PlaceSigns(_world.Threats);

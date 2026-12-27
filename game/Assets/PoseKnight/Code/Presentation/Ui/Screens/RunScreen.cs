@@ -15,7 +15,6 @@ namespace PoseKnight.Presentation.Ui.Screens
 
         [SerializeField] private LifePennons _lives;
         [SerializeField] private TMP_Text _score;
-        [SerializeField] private TMP_Text _distance;
         [SerializeField] private TMP_Text _multiplier;
         [SerializeField] private FloatingWord _word;
         [SerializeField] private RectTransform _markerArea;
@@ -38,11 +37,6 @@ namespace PoseKnight.Presentation.Ui.Screens
         public void ShowScore(string score)
         {
             _score.text = score;
-        }
-
-        public void ShowDistance(string distance)
-        {
-            _distance.text = distance;
         }
 
         /// <summary>An empty text hides the multiplier.</summary>
