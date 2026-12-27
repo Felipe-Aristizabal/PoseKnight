@@ -16,6 +16,7 @@ namespace PoseKnight.Application.Recognition
         private readonly ActionTrigger _trigger;
         private readonly float[] _window = new float[MotionWindow.Length];
         private readonly float[] _probabilities = new float[ActionCount];
+        private readonly JointPoint[] _body = new JointPoint[MotionWindow.JointCount];
 
         private IRecogniser _recogniser;
         private PlayerAction _started;
@@ -29,6 +30,12 @@ namespace PoseKnight.Application.Recognition
         }
 
         public bool SeesPlayer { get; private set; }
+
+        /// <summary>The body in the newest picture that showed a player.</summary>
+        public ReadOnlySpan<JointPoint> Body => _body;
+
+        /// <summary>How many pictures showed a player so far.</summary>
+        public int BodiesSeen { get; private set; }
 
         /// <summary>How likely each action is right now, in the order of the enum.</summary>
         public ReadOnlySpan<float> Probabilities => _probabilities;
@@ -52,6 +59,8 @@ namespace PoseKnight.Application.Recognition
             SeesPlayer = true;
             _lastSeen = time;
             _movement.Add(time, joints);
+            joints.CopyTo(_body);
+            BodiesSeen++;
 
             // The recognisers learned from 30 samples per second, whatever this camera delivers.
             for (; _nextSample <= time; _nextSample += SecondsPerSample)
