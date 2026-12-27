@@ -26,10 +26,15 @@ SENSITIVITIES = tuple(TriggerSettings(enter=level, exit=level - 0.2) for level i
 
 @dataclass(frozen=True)
 class Graduate:
-    """A trained network and the sensitivity that suited it best on the validation clips."""
+    """A trained network, the sensitivity that suited it best on the validation clips, and its score there."""
 
     network: MotionNetwork
     trigger: TriggerSettings
+    validation_f1: float
+
+    @property
+    def recogniser(self) -> NetworkRecogniser:
+        return NetworkRecogniser(self.network)
 
 
 def choose_trigger(
@@ -75,9 +80,19 @@ class Classroom:
             network.load_state_dict(self._graduated_from_synthetic(seed))
         elif method.lesson == "masked":
             learn_to_fill_gaps(network, self._windows_without_labels(split, train), self._settings, generator)
-        if not method.real:
-            return Graduate(network, TriggerSettings())
+        if method.real:
+            self._learn_real_clips(network, method, split, train, generator)
+        trigger, reactions = self._validate(network, split)
+        return Graduate(network, trigger, reactions.macro_f1)
 
+    def _learn_real_clips(
+        self,
+        network: MotionNetwork,
+        method: Method,
+        split: Split,
+        train: np.ndarray,
+        generator: torch.Generator,
+    ) -> None:
         learn_clips(
             network,
             self._real,
@@ -89,7 +104,6 @@ class Classroom:
             also=self._moments if method.synthetic else None,
             rate=None if method.lesson == "none" else self._settings.fine_tuning_rate,
         )
-        return Graduate(network, self._validate(network, split)[0])
 
     def examine(self, method: Method, folds: Sequence[Split], seed: int, share: float = 1.0) -> Reactions:
         """Train once per fold. Every clip is judged by the network that never saw its person or film.
