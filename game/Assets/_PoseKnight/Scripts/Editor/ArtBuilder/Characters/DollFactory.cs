@@ -56,10 +56,12 @@ namespace PoseKnight.Editor.ArtBuilder.Characters
             carried.localScale = Vector3.one * 0.75f;
             Transform bow = SharedArt.Model("Bow", _shared.Bow, _materials.Solid, doll.LeftArm);
             bow.localPosition = new Vector3(0f, -0.47f, 0f);
-            bow.localRotation = Quaternion.Euler(90f, 0f, 0f);
+
+            // The bow stands upright when the arm points to the side.
+            bow.localRotation = Quaternion.Euler(0f, 0f, 90f) * Quaternion.LookRotation(Vector3.left, Vector3.up);
 
             CharacterView character = Finish(doll, headTop: 0.95f, hand: doll.LeftArm, handPlace: Vector3.down * 0.47f);
-            return AddKnight(character, doll.Body, doll.Head, sword, carried, bow, _shared, _materials);
+            return FigureAssembly.AddKnight(character, doll.Body, doll.Head, sword, carried, bow, _shared, _materials);
         }
 
         public CharacterView Raider()
@@ -93,44 +95,6 @@ namespace PoseKnight.Editor.ArtBuilder.Characters
             Doll doll = Build("Flyer", animator, DollMeshes.FlyerBody(), null, 0.9f, wing, new Vector3(0.36f, 0.55f, -0.05f));
             doll.LeftArm.localRotation = Quaternion.Euler(0f, 180f, 0f);
             return _prefabs.SavePrefab(Finish(doll, 0.35f, doll.Body, new Vector3(0f, 0.5f, 0.4f)));
-        }
-
-        /// <summary>Gives a figure the abilities of the player's knight and saves it.</summary>
-        public static KnightView AddKnight(
-            CharacterView character,
-            Transform spine,
-            Transform neck,
-            Transform sword,
-            Transform carriedShield,
-            Transform bow,
-            SharedArt shared,
-            MaterialLibrary materials)
-        {
-            Transform root = character.transform;
-            Transform raised = SharedArt.Model("RaisedShield", shared.Shield, materials.Solid, root);
-            raised.localPosition = new Vector3(-0.18f, 1.05f, 0.62f);
-            raised.localScale = Vector3.one * 1.35f;
-            raised.gameObject.SetActive(false);
-            bow.gameObject.SetActive(false);
-
-            Transform trail = SharedArt.Model("SwordTrail", null, materials.Flat, root);
-            trail.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var sweep = trail.gameObject.AddComponent<BladeTrail>();
-            AssetFolder.Fill(sweep, ("_blade", sword), ("_inner", Palette.Vermilion), ("_outer", Palette.White));
-
-            var turn = root.gameObject.AddComponent<ArcherTurn>();
-            AssetFolder.Fill(turn, ("_spine", spine), ("_neck", neck));
-            var knight = root.gameObject.AddComponent<KnightView>();
-            AssetFolder.Fill(
-                knight,
-                ("_character", character),
-                ("_sword", sword.gameObject),
-                ("_carriedShield", carriedShield.gameObject),
-                ("_raisedShield", raised.gameObject),
-                ("_bow", bow.gameObject),
-                ("_archerTurn", turn),
-                ("_swordTrail", sweep));
-            return knight;
         }
 
         private MoveClip Move(CharacterMove move)
@@ -174,25 +138,13 @@ namespace PoseKnight.Editor.ArtBuilder.Characters
             return doll;
         }
 
+        /// <summary>The places are measured from the neck and from the hand.</summary>
         private static CharacterView Finish(Doll doll, float headTop, Transform hand, Vector3 handPlace)
         {
-            var view = doll.Root.gameObject.AddComponent<CharacterView>();
-            AssetFolder.Fill(
-                view,
-                ("_animator", doll.Root.GetComponent<Animator>()),
-                ("_head", Marker("AboveHead", doll.Head, Vector3.up * headTop)),
-                ("_chest", Marker("Chest", doll.Body, Vector3.up * (doll.Head.localPosition.y * 0.75f))),
-                ("_hand", Marker("Hand", hand, handPlace)));
-            return view;
-        }
-
-        /// <summary>An empty point that moves with a part of the figure.</summary>
-        public static Transform Marker(string name, Transform parent, Vector3 place)
-        {
-            Transform marker = new GameObject(name).transform;
-            marker.SetParent(parent, false);
-            marker.localPosition = place;
-            return marker;
+            Transform head = FigureAssembly.Marker("AboveHead", doll.Head, doll.Head.position + (Vector3.up * headTop));
+            Transform chest = FigureAssembly.Marker("Chest", doll.Body, doll.Head.position * 0.75f);
+            Transform grip = FigureAssembly.Marker("Hand", hand, hand.TransformPoint(handPlace));
+            return FigureAssembly.AddView(doll.Root.gameObject, doll.Root.GetComponent<Animator>(), head, chest, grip);
         }
 
         private Mesh SaveMesh(Mesh mesh)

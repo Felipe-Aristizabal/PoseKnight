@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using PoseKnight.Editor.ArtBuilder.Assets;
 using PoseKnight.Editor.ArtBuilder.Characters;
 using PoseKnight.Editor.ArtBuilder.Environment;
@@ -25,7 +24,7 @@ namespace PoseKnight.Editor.ArtBuilder
 
             AssetFolder figures = prefabs.Inside("Characters");
             var dolls = new DollFactory(art.Inside("Characters"), figures, materials, shared);
-            return SaveSet(
+            return ArtSetFile.Save(
                 new AssetFolder(Root + "Data"),
                 "StandInArt.asset",
                 shared,
@@ -34,28 +33,6 @@ namespace PoseKnight.Editor.ArtBuilder
                 dolls.Raider(),
                 dolls.Mage(),
                 dolls.Flyer());
-        }
-
-        /// <summary>Writes the list from which the game takes its figures, roads and effects.</summary>
-        public static ArtSet SaveSet(
-            AssetFolder folder, string file, SharedArt shared, GameObject[] road, params Component[] figures)
-        {
-            ArtSet set = folder.Save(ScriptableObject.CreateInstance<ArtSet>(), file);
-            AssetFolder.Fill(
-                set,
-                ("_knight", figures[0]),
-                ("_raider", figures[1]),
-                ("_mage", figures[2]),
-                ("_flyer", figures[3]),
-                ("_roadPieces", road.Cast<Object>().ToArray()),
-                ("_roadPieceLength", RoadPieceFactory.Length),
-                ("_bolt", shared.Bolt),
-                ("_arrow", shared.Arrow),
-                ("_swordHit", shared.SwordHit),
-                ("_shieldHit", shared.ShieldHit),
-                ("_arrowHit", shared.ArrowHit),
-                ("_knightHit", shared.KnightHit));
-            return set;
         }
 
         private static GameObject[] BuildRoad(AssetFolder art, AssetFolder prefabs, Material paint)
