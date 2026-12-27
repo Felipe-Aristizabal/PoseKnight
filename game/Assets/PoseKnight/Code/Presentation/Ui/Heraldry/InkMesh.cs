@@ -64,9 +64,52 @@ namespace PoseKnight.Presentation.Ui.Heraldry
             }
         }
 
-        private static void Grow(IReadOnlyList<Vector2> shape, float distance, List<Vector2> result)
+        /// <summary>A shape with a contour, both cut off where the window ends. Shape and window have to be convex.</summary>
+        public void Inlay(IReadOnlyList<Vector2> shape, IReadOnlyList<Vector2> window, Color color)
+        {
+            Grow(shape, Pen, _outer);
+            Clip(_outer, window, _faded);
+            Fill(_faded, Ink);
+            Clip(shape, window, _faded);
+            Fill(_faded, color);
+        }
+
+        /// <summary>The part of a convex shape that lies inside a convex window.</summary>
+        public static void Clip(IReadOnlyList<Vector2> shape, IReadOnlyList<Vector2> window, List<Vector2> result)
         {
             result.Clear();
+            result.AddRange(shape);
+            float turn = Turn(window);
+            var rest = new List<Vector2>(shape.Count + window.Count);
+            for (int side = 0; side < window.Count && result.Count > 0; side++)
+            {
+                Vector2 from = window[side];
+                Vector2 way = (window[(side + 1) % window.Count] - from) * turn;
+                rest.Clear();
+                for (int i = 0; i < result.Count; i++)
+                {
+                    Vector2 a = result[i];
+                    Vector2 b = result[(i + 1) % result.Count];
+                    float insideA = way.x * (a.y - from.y) - way.y * (a.x - from.x);
+                    float insideB = way.x * (b.y - from.y) - way.y * (b.x - from.x);
+                    if (insideA >= 0f)
+                    {
+                        rest.Add(a);
+                    }
+
+                    if (insideA >= 0f != insideB >= 0f)
+                    {
+                        rest.Add(Vector2.Lerp(a, b, insideA / (insideA - insideB)));
+                    }
+                }
+
+                result.Clear();
+                result.AddRange(rest);
+            }
+        }
+
+        private static float Turn(IReadOnlyList<Vector2> shape)
+        {
             float area = 0f;
             for (int i = 0; i < shape.Count; i++)
             {
@@ -75,7 +118,13 @@ namespace PoseKnight.Presentation.Ui.Heraldry
                 area += a.x * b.y - b.x * a.y;
             }
 
-            float turn = area >= 0f ? 1f : -1f;
+            return area >= 0f ? 1f : -1f;
+        }
+
+        private static void Grow(IReadOnlyList<Vector2> shape, float distance, List<Vector2> result)
+        {
+            result.Clear();
+            float turn = Turn(shape);
             for (int i = 0; i < shape.Count; i++)
             {
                 Vector2 before = (shape[i] - shape[(i + shape.Count - 1) % shape.Count]).normalized;
