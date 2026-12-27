@@ -22,7 +22,7 @@ from poseknight_vision.recognition.rules import Thresholds
 from poseknight_vision.training.graduates import NETWORKS, load_graduate
 from poseknight_vision.training.settings import TrainingPlan
 
-GAME = PROJECT.parent / "game" / "Assets" / "PoseKnight"
+GAME = PROJECT.parent / "game" / "Assets" / "_PoseKnight"
 NETWORK = "gesture.onnx"
 
 
@@ -33,8 +33,8 @@ def main() -> None:
     graduate = max(candidates, key=lambda candidate: candidate.validation_f1)
 
     write_onnx(graduate.network, MODELS / NETWORK)
-    (GAME / "Models").mkdir(exist_ok=True)
-    shutil.copyfile(MODELS / NETWORK, GAME / "Models" / NETWORK)
+    (GAME / "NeuralNetworks").mkdir(exist_ok=True)
+    shutil.copyfile(MODELS / NETWORK, GAME / "NeuralNetworks" / NETWORK)
 
     # Made-up movements, because people from the datasets do not belong into this repository.
     rng = np.random.default_rng(7)

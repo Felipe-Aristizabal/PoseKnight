@@ -314,8 +314,8 @@ translated word by word.
   most enemies, the arrangement shows the best combo, gold stands for a record. In the credits everybody whose work is in
   the game has arms of their own.
 
-Every component is a prefab in `game/Assets/PoseKnight/Ui/Prefabs`. All colours and letterings come from
-`game/Assets/PoseKnight/Ui/Theme.asset`, and a test compares that asset with the values at the top of this file.
+Every component is a prefab in `game/Assets/_PoseKnight/Prefabs/UI`. All colours and letterings come from
+`game/Assets/_PoseKnight/Data/UiTheme.asset`, and a test compares that asset with the values at the top of this file.
 
 ## Do's and Don'ts
 
