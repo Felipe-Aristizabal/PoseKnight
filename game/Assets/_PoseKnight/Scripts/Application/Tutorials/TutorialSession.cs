@@ -21,6 +21,8 @@ namespace PoseKnight.Application.Tutorials
 
         public TutorialStep Step { get; private set; } = TutorialStep.FindBody;
 
+        public bool WasSkipped { get; private set; }
+
         /// <summary>0 to 1 for the current step.</summary>
         public float Progress
         {
@@ -69,6 +71,7 @@ namespace PoseKnight.Application.Tutorials
         {
             if (Step != TutorialStep.Done)
             {
+                WasSkipped = true;
                 MoveTo(TutorialStep.Done);
             }
         }
