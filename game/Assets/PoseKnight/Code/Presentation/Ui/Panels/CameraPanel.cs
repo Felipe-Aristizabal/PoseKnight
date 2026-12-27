@@ -1,29 +1,30 @@
 using System;
 using PoseKnight.Application.Recognition;
+using PoseKnight.Domain.Actions;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PoseKnight.Presentation.Ui.Parts;
+using PoseKnight.Presentation.Ui.Theme;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Panels
 {
     /// <summary>
-    /// Always beside the game: the camera picture, the body points in it, and what the recogniser makes of
-    /// them. Players trust a camera control only if they can see what it sees.
+    /// The standard beside the game, on which the camera paints the player as a knight. The cloth takes the colour of the
+    /// move that was recognised and the signs below fill up with pigment. Players trust a camera only if they can see what
+    /// it sees.
     /// </summary>
     public sealed class CameraPanel : MonoBehaviour
     {
-        [SerializeField] private RectTransform _mirror;
-        [SerializeField] private RawImage _picture;
-        [SerializeField] private AspectRatioFitter _shape;
-        [SerializeField] private SkeletonGraphic _skeleton;
-        [SerializeField] private GameObject _offNote;
-        [SerializeField] private TMP_Text _offText;
-        [SerializeField] private TMP_Text _status;
-        [SerializeField] private GameObject _offControls;
-        [SerializeField] private GameObject _onControls;
-        [SerializeField] private ActionMeter[] _meters;
-        [SerializeField] private TMP_Text _hint;
+        [SerializeField] private UiTheme _theme;
+        [SerializeField] private ClothGraphic _cloth;
+        [SerializeField] private TMP_Text _word;
+        [SerializeField] private PaintedPlayer _player;
+        [SerializeField] private KnightFigure _armour;
+        [SerializeField] private SignMeter[] _signs;
+        [SerializeField] private GameObject _whileOn;
+        [SerializeField] private GameObject _whileOff;
+        [SerializeField] private KnightFigure _emptyArmour;
         [SerializeField] private GameButton _turnOn;
         [SerializeField] private GameButton _turnOff;
 
@@ -31,61 +32,55 @@ namespace PoseKnight.Presentation.Ui.Panels
 
         public event Action TurnOffClicked;
 
-        public void ShowOff(string reason, bool canTurnOn)
+        public void ShowOff(bool canTurnOn)
         {
-            _offText.text = reason;
-            _offNote.SetActive(true);
-            _offControls.SetActive(true);
-            _onControls.SetActive(false);
-            _picture.enabled = false;
+            _whileOn.SetActive(false);
+            _whileOff.SetActive(true);
             _turnOn.gameObject.SetActive(canTurnOn);
-            _skeleton.Clear();
-            _status.text = string.Empty;
-            ShowHint(string.Empty, Color.white);
+            _emptyArmour.ShowEmpty();
+            _player.Hide();
+            _armour.Hide();
         }
 
         public void ShowOn()
         {
-            _offNote.SetActive(false);
-            _offControls.SetActive(false);
-            _onControls.SetActive(true);
-            _picture.enabled = true;
+            _whileOn.SetActive(true);
+            _whileOff.SetActive(false);
         }
 
-        public void ShowPicture(Texture picture, bool isMirrored)
+        /// <summary>The player as the camera sees them, painted, in a helm and with golden arms.</summary>
+        public void ShowPlayer(Texture picture, Texture silhouette, ReadOnlySpan<JointPoint> joints, bool mirrored)
         {
-            _picture.texture = picture;
-            _shape.aspectRatio = (float)picture.width / picture.height;
-            _mirror.localScale = new Vector3(isMirrored ? -1f : 1f, 1f, 1f);
+            _player.Show(picture, silhouette, joints, mirrored);
+            _armour.Show(joints, (float)picture.width / picture.height, mirrored);
         }
 
-        public void ShowBody(ReadOnlySpan<JointPoint> joints, float pictureAspect)
+        /// <summary>An empty suit of armour, as long as nobody stands in front of the camera.</summary>
+        public void ShowNobody()
         {
-            _skeleton.Show(joints, pictureAspect);
+            _player.Hide();
+            _armour.ShowEmpty();
         }
 
-        public void HideBody()
+        /// <summary>Gives the cloth the colour and the pattern of a move.</summary>
+        public void ShowAction(PlayerAction action, string word)
         {
-            _skeleton.Clear();
-        }
-
-        public void ShowStatus(string status)
-        {
-            _status.text = status;
+            _theme.Dress(_cloth, action);
+            _word.text = word;
         }
 
         public void ShowProbabilities(ReadOnlySpan<float> probabilities)
         {
-            foreach (ActionMeter meter in _meters)
+            foreach (SignMeter sign in _signs)
             {
-                meter.Show(probabilities[(int)meter.Action]);
+                sign.Show(probabilities[(int)sign.Action]);
             }
         }
 
-        public void ShowHint(string hint, Color color)
+        /// <summary>The switch would only be in the way during a run.</summary>
+        public void ShowSwitch(bool isVisible)
         {
-            _hint.text = hint;
-            _hint.color = color;
+            _turnOff.gameObject.SetActive(isVisible);
         }
 
         private void Awake()

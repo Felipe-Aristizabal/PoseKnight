@@ -2,15 +2,17 @@ using System;
 using PoseKnight.Application.Ports;
 using PoseKnight.Application.Recognition;
 using PoseKnight.Application.Settings;
+using PoseKnight.Domain.Actions;
 using PoseKnight.Presentation.Ui.Panels;
 using UnityEngine;
 
 namespace PoseKnight.Presentation.Ui.Presenters
 {
-    /// <summary>Keeps the camera panel in step with the camera and the recogniser.</summary>
+    /// <summary>Keeps the standard in step with the camera and with the moves of the player.</summary>
     public sealed class CameraPanelPresenter
     {
-        private const float SecondsPerCount = 1f;
+        // A swing or a shot is over in a moment. Its colour stays long enough to be noticed.
+        private const float ColorSeconds = 0.6f;
 
         private readonly CameraPanel _panel;
         private readonly ICameraSwitch _camera;
@@ -18,11 +20,11 @@ namespace PoseKnight.Presentation.Ui.Presenters
         private readonly SettingsKeeper _settings;
         private readonly ITranslator _texts;
         private readonly Func<Texture> _picture;
+        private readonly Func<Texture> _silhouette;
 
-        private float _counting;
-        private int _seenAtLastCount;
-        private int _rate;
-        private bool _sawPlayer;
+        private PlayerAction _shown;
+        private float _left;
+        private string _word;
 
         public CameraPanelPresenter(
             CameraPanel panel,
@@ -30,7 +32,8 @@ namespace PoseKnight.Presentation.Ui.Presenters
             BodyActionSource body,
             SettingsKeeper settings,
             ITranslator texts,
-            Func<Texture> picture)
+            Func<Texture> picture,
+            Func<Texture> silhouette)
         {
             _panel = panel;
             _camera = camera;
@@ -38,7 +41,7 @@ namespace PoseKnight.Presentation.Ui.Presenters
             _settings = settings;
             _texts = texts;
             _picture = picture;
-
+            _silhouette = silhouette;
             panel.TurnOnClicked += () => camera.TurnOn(settings.Current.CameraName);
             panel.TurnOffClicked += camera.TurnOff;
             camera.StateChanged += ShowState;
@@ -46,65 +49,82 @@ namespace PoseKnight.Presentation.Ui.Presenters
             ShowState(camera.State);
         }
 
-        public void Tick(float deltaSeconds)
+        public void Tick(float deltaSeconds, ActionReading reading)
         {
+            Follow(deltaSeconds, reading);
             if (_camera.State != CameraState.On)
             {
+                ShowMove(NoteOf(_camera.State));
                 return;
             }
 
-            Texture picture = _picture();
-            _panel.ShowPicture(picture, _settings.Current.MirrorView);
             _panel.ShowProbabilities(_body.Probabilities);
             if (_body.SeesPlayer)
             {
-                _panel.ShowBody(_body.Body, (float)picture.width / picture.height);
+                _panel.ShowPlayer(_picture(), _silhouette(), _body.Body, _settings.Current.MirrorView);
+                ShowMove("camera.ready");
             }
             else
             {
-                _panel.HideBody();
+                _panel.ShowNobody();
+                ShowMove("camera.nobody");
             }
-
-            Count(deltaSeconds);
         }
 
-        private void Count(float deltaSeconds)
+        private void Follow(float deltaSeconds, ActionReading reading)
         {
-            _counting += deltaSeconds;
-            bool changed = _body.SeesPlayer != _sawPlayer;
-            if (_counting >= SecondsPerCount)
+            _left -= deltaSeconds;
+            if (reading.Started != PlayerAction.Idle)
             {
-                _rate = Mathf.RoundToInt((_body.BodiesSeen - _seenAtLastCount) / _counting);
-                _seenAtLastCount = _body.BodiesSeen;
-                _counting = 0f;
-                changed = true;
+                _shown = reading.Started;
+                _left = ColorSeconds;
             }
-
-            if (changed)
+            else if (reading.IsBlocking)
             {
-                _sawPlayer = _body.SeesPlayer;
-                _panel.ShowStatus(_sawPlayer
-                    ? _texts.Text("camera.rate", _rate)
-                    : _texts.Text("camera.nobody"));
+                _shown = PlayerAction.Block;
+                _left = 0f;
+            }
+            else if (_left <= 0f)
+            {
+                _shown = PlayerAction.Idle;
+            }
+        }
+
+        private void ShowMove(string wordWithoutMove)
+        {
+            string word = _shown == PlayerAction.Idle ? wordWithoutMove : $"action.{_shown.ToString().ToLowerInvariant()}";
+            if (word != _word)
+            {
+                _word = word;
+                _panel.ShowAction(_shown, _texts.Text(word));
             }
         }
 
         private void ShowState(CameraState state)
         {
+            _word = null;
+            if (state == CameraState.On)
+            {
+                _panel.ShowOn();
+            }
+            else
+            {
+                _panel.ShowOff(state != CameraState.Starting);
+            }
+
+            ShowMove(state == CameraState.On ? "camera.nobody" : NoteOf(state));
+        }
+
+        private static string NoteOf(CameraState state)
+        {
             switch (state)
             {
-                case CameraState.On:
-                    _panel.ShowOn();
-                    break;
                 case CameraState.Starting:
-                    _panel.ShowOff(_texts.Text("camera.starting"), false);
-                    break;
+                    return "camera.starting";
                 case CameraState.NotFound:
-                    _panel.ShowOff(_texts.Text("camera.missing"), true);
-                    break;
+                    return "camera.missing";
                 default:
-                    _panel.ShowOff(_texts.Text("camera.off"), true);
-                    break;
+                    return "camera.off";
             }
         }
     }
