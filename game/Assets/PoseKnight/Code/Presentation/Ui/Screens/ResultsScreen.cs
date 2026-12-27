@@ -19,6 +19,7 @@ namespace PoseKnight.Presentation.Ui.Screens
         [SerializeField] private UiTheme _theme;
         [SerializeField] private TMP_Text _score;
         [SerializeField] private GameObject _record;
+        [SerializeField] private Unfurling _recordCloth;
         [SerializeField] private TMP_Text _distance;
         [SerializeField] private TMP_Text _combo;
         [SerializeField] private TMP_Text _bySword;
@@ -46,6 +47,10 @@ namespace PoseKnight.Presentation.Ui.Screens
         public void ShowRecord(bool isRecord)
         {
             _record.SetActive(isRecord);
+            if (isRecord)
+            {
+                _recordCloth.Open();
+            }
         }
 
         public void ShowDetails(string distance, string combo, string bySword, string byShield, string byBow)

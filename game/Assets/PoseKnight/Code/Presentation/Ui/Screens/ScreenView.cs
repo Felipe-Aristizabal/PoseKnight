@@ -43,7 +43,10 @@ namespace PoseKnight.Presentation.Ui.Screens
             Listen(true);
             foreach (Unfurling cloth in _cloths)
             {
-                cloth.Open();
+                if (cloth.gameObject.activeInHierarchy)
+                {
+                    cloth.Open();
+                }
             }
 
             EventSystem.current.SetSelectedGameObject(_firstSelected);
@@ -60,7 +63,10 @@ namespace PoseKnight.Presentation.Ui.Screens
             Listen(false);
             foreach (Unfurling cloth in _cloths)
             {
-                cloth.Close();
+                if (cloth.gameObject.activeInHierarchy)
+                {
+                    cloth.Close();
+                }
             }
 
             _leaving = Tween.Delay(
