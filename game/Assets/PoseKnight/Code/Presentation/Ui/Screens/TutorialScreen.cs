@@ -1,33 +1,43 @@
 using System;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PoseKnight.Presentation.Ui.Parts;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Screens
 {
-    /// <summary>One card per lesson, at the bottom, so that the knight stays in sight.</summary>
+    /// <summary>One scroll per lesson at the bottom of the page, so that the knight who shows the move stays in sight.</summary>
     public sealed class TutorialScreen : ScreenView
     {
-        [SerializeField] private ProgressRing _ring;
+        [SerializeField] private Unfurling _scroll;
         [SerializeField] private TMP_Text _step;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _detail;
+        [SerializeField] private Image _sign;
+        [SerializeField] private LozengeBand _progress;
         [SerializeField] private GameButton _skip;
 
         public event Action SkipClicked;
 
-        public void ShowLesson(string step, string title, string detail, Sprite icon, Color color)
+        public void ShowLesson(string step, string title, string detail, Sprite sign)
         {
             _step.text = step;
             _title.text = title;
             _detail.text = detail;
-            _ring.Dress(icon, color);
-            _ring.Clear();
+            _sign.sprite = sign;
+            _progress.Share = 0f;
+        }
+
+        /// <summary>Rolls the next lesson out.</summary>
+        public void TurnPage()
+        {
+            _scroll.Open();
         }
 
         public void ShowProgress(float progress)
         {
-            _ring.Show(progress);
+            _progress.Share = progress;
         }
 
         private void Awake()

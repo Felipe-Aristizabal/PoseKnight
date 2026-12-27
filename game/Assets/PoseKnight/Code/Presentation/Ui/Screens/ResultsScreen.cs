@@ -1,21 +1,31 @@
 using System;
+using PoseKnight.Domain.Heraldry;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PoseKnight.Presentation.Ui.Parts;
+using PoseKnight.Presentation.Ui.Theme;
 using PrimeTween;
 using TMPro;
 using UnityEngine;
 
 namespace PoseKnight.Presentation.Ui.Screens
 {
-    /// <summary>What the player achieved, and the way back into the next run.</summary>
+    /// <summary>What the player achieved, the arms that were earned with it, and the way back into the next run.</summary>
     public sealed class ResultsScreen : ScreenView
     {
+        private const float StampDelay = 0.75f;
+        private const float StampSeconds = 0.22f;
+        private const float StampFrom = 1.5f;
+
+        [SerializeField] private UiTheme _theme;
         [SerializeField] private TMP_Text _score;
         [SerializeField] private GameObject _record;
         [SerializeField] private TMP_Text _distance;
         [SerializeField] private TMP_Text _combo;
-        [SerializeField] private TMP_Text _raiders;
-        [SerializeField] private TMP_Text _mages;
-        [SerializeField] private TMP_Text _flyers;
+        [SerializeField] private TMP_Text _bySword;
+        [SerializeField] private TMP_Text _byShield;
+        [SerializeField] private TMP_Text _byBow;
+        [SerializeField] private CoatOfArms _arms;
+        [SerializeField] private TMP_Text _blazon;
         [SerializeField] private GameButton _again;
         [SerializeField] private GameButton _menu;
 
@@ -23,9 +33,10 @@ namespace PoseKnight.Presentation.Ui.Screens
 
         public event Action MenuClicked;
 
-        public GameButton Again => _again;
+        /// <summary>The moment in which the arms are granted.</summary>
+        public event Action ArmsGranted;
 
-        public GameButton Menu => _menu;
+        public GameButton Again => _again;
 
         public void ShowScore(string score)
         {
@@ -35,19 +46,35 @@ namespace PoseKnight.Presentation.Ui.Screens
         public void ShowRecord(bool isRecord)
         {
             _record.SetActive(isRecord);
-            if (isRecord)
-            {
-                Tween.PunchScale(_record.transform, Vector3.one * 0.4f, 0.6f, startDelay: 1f);
-            }
         }
 
-        public void ShowDetails(string distance, string combo, string raiders, string mages, string flyers)
+        public void ShowDetails(string distance, string combo, string bySword, string byShield, string byBow)
         {
             _distance.text = distance;
             _combo.text = combo;
-            _raiders.text = raiders;
-            _mages.text = mages;
-            _flyers.text = flyers;
+            _bySword.text = bySword;
+            _byShield.text = byShield;
+            _byBow.text = byBow;
+        }
+
+        public void ShowBlazon(string blazon)
+        {
+            _blazon.text = blazon;
+        }
+
+        /// <summary>Stamps the coat of arms onto the page.</summary>
+        public void Grant(Arms arms)
+        {
+            _arms.Show(arms, _theme.Of);
+            Transform shield = _arms.transform;
+            Tween.StopAll(shield);
+            shield.localScale = Vector3.zero;
+            Sequence.Create()
+                .ChainDelay(StampDelay)
+                .ChainCallback(shield, place => place.localScale = Vector3.one * StampFrom)
+                .Chain(Tween.Scale(shield, StampFrom, 1f, StampSeconds, Ease.InQuad))
+                .ChainCallback(this, screen => screen.ArmsGranted?.Invoke())
+                .Chain(Tween.PunchScale(shield, Vector3.one * -0.08f, 0.25f));
         }
 
         private void Awake()

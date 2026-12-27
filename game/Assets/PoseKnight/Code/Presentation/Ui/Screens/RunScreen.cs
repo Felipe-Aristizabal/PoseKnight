@@ -1,31 +1,38 @@
 using System;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PoseKnight.Presentation.Ui.Parts;
 using PrimeTween;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Screens
 {
-    /// <summary>The few things a player needs to see while running.</summary>
+    /// <summary>The few things a player needs to see while running, big enough to be read from two metres away.</summary>
     public sealed class RunScreen : ScreenView
     {
-        [SerializeField] private HeartRow _hearts;
+        private const float GildSeconds = 0.3f;
+
+        [SerializeField] private LifePennons _lives;
         [SerializeField] private TMP_Text _score;
         [SerializeField] private TMP_Text _distance;
         [SerializeField] private TMP_Text _multiplier;
         [SerializeField] private FloatingWord _word;
         [SerializeField] private RectTransform _markerArea;
         [SerializeField] private ThreatMarker _markerPrefab;
-        [SerializeField] private GameButton _pause;
+        [SerializeField] private Button _pause;
+        [SerializeField] private PageFrame _frame;
+
+        private float _gilding;
 
         public event Action PauseClicked;
 
         /// <summary>The part of the screen that shows the world.</summary>
         public RectTransform MarkerArea => _markerArea;
 
-        public void ShowHearts(int hearts)
+        public void ShowLives(int lives)
         {
-            _hearts.Show(hearts);
+            _lives.Show(lives);
         }
 
         public void ShowScore(string score)
@@ -52,9 +59,22 @@ namespace PoseKnight.Presentation.Ui.Screens
             Tween.PunchScale(_multiplier.transform, Vector3.one * 0.5f, 0.35f);
         }
 
+        /// <summary>Gilds the frame of the page.</summary>
+        /// <param name="share">From 0 to 1, the highest combo.</param>
+        public void ShowCombo(float share)
+        {
+            Tween.StopAll(_frame);
+            Tween.Custom(this, _gilding, share, GildSeconds, (screen, gilding) => screen.Gild(gilding), Ease.OutQuad);
+        }
+
         public void Say(string word, Color color)
         {
             _word.Say(word, color);
+        }
+
+        public void Hush()
+        {
+            _word.Hush();
         }
 
         public ThreatMarker CreateMarker()
@@ -64,7 +84,13 @@ namespace PoseKnight.Presentation.Ui.Screens
 
         private void Awake()
         {
-            _pause.Clicked += () => PauseClicked?.Invoke();
+            _pause.onClick.AddListener(() => PauseClicked?.Invoke());
+        }
+
+        private void Gild(float share)
+        {
+            _gilding = share;
+            _frame.Gild(share);
         }
     }
 }

@@ -2,18 +2,27 @@ using System;
 using PoseKnight.Presentation.Ui.Parts;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Screens
 {
-    /// <summary>Everybody whose work is in this game.</summary>
-    public sealed class CreditsScreen : ScreenView
+    /// <summary>
+    /// The roll of arms: everybody whose work is in this game. It rolls on by itself until somebody takes hold of it.
+    /// </summary>
+    public sealed class CreditsScreen : ScreenView, IScrollHandler, IBeginDragHandler
     {
+        private const float RollSpeed = 46f;
+        private const float RestSeconds = 1.6f;
+
         [SerializeField] private RectTransform _list;
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private TMP_Text _headingPrefab;
         [SerializeField] private CreditRow _rowPrefab;
         [SerializeField] private GameButton _close;
+
+        private float _rest;
+        private bool _isHeld;
 
         public event Action CloseClicked;
 
@@ -23,8 +32,6 @@ namespace PoseKnight.Presentation.Ui.Screens
             {
                 Destroy(_list.GetChild(i).gameObject);
             }
-
-            _scroll.verticalNormalizedPosition = 1f;
         }
 
         public void AddHeading(string text)
@@ -37,9 +44,36 @@ namespace PoseKnight.Presentation.Ui.Screens
             Instantiate(_rowPrefab, _list).Show(work, author, licence);
         }
 
+        public void OnScroll(PointerEventData eventData)
+        {
+            _isHeld = true;
+        }
+
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            _isHeld = true;
+        }
+
         private void Awake()
         {
             _close.Clicked += () => CloseClicked?.Invoke();
+        }
+
+        private void OnEnable()
+        {
+            _isHeld = false;
+            _rest = RestSeconds;
+            _scroll.verticalNormalizedPosition = 1f;
+        }
+
+        private void Update()
+        {
+            _rest -= Time.unscaledDeltaTime;
+            float hidden = _list.rect.height - _scroll.viewport.rect.height;
+            if (!_isHeld && _rest <= 0f && _list.anchoredPosition.y < hidden)
+            {
+                _list.anchoredPosition += Vector2.up * (RollSpeed * Time.unscaledDeltaTime);
+            }
         }
     }
 }

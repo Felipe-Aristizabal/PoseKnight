@@ -11,7 +11,7 @@ namespace PoseKnight.Presentation.Ui.Screens
         [SerializeField] private VolumeSlider _music;
         [SerializeField] private VolumeSlider _effects;
         [SerializeField] private OptionStepper _camera;
-        [SerializeField] private SwitchToggle _mirror;
+        [SerializeField] private SegmentedChoice _mirror;
         [SerializeField] private SegmentedChoice _recogniser;
         [SerializeField] private GameButton _close;
 
@@ -25,7 +25,7 @@ namespace PoseKnight.Presentation.Ui.Screens
 
         public OptionStepper Camera => _camera;
 
-        public SwitchToggle Mirror => _mirror;
+        public SegmentedChoice Mirror => _mirror;
 
         public SegmentedChoice Recogniser => _recogniser;
 

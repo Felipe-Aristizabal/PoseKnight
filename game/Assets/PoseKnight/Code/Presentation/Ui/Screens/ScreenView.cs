@@ -1,23 +1,34 @@
+using System;
+using PoseKnight.Presentation.Ui.Heraldry;
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace PoseKnight.Presentation.Ui.Screens
 {
-    /// <summary>What all screens share: they fade and slide in, and only the visible one takes clicks.</summary>
+    /// <summary>What all pages share: their cloths unfurl, and only the open page takes clicks.</summary>
     [RequireComponent(typeof(CanvasGroup))]
     public abstract class ScreenView : MonoBehaviour
     {
-        private const float InSeconds = 0.28f;
-        private const float OutSeconds = 0.14f;
-        private const float Slide = 40f;
-
         [SerializeField] private CanvasGroup _group;
-        [SerializeField] private RectTransform _content;
+        [Tooltip("Empty while running, where the same keys fight.")]
         [SerializeField] private GameObject _firstSelected;
+        [SerializeField] private LancePose _lance;
 
-        private Vector2 _home;
+        private Unfurling[] _cloths = Array.Empty<Unfurling>();
+        private Tween _leaving;
 
         public bool IsVisible { get; private set; }
+
+        public LancePose Lance => _lance;
+
+        /// <summary>Call once at the start, before anything is shown.</summary>
+        public void Prepare()
+        {
+            _cloths = GetComponentsInChildren<Unfurling>(true);
+            Listen(false);
+            gameObject.SetActive(false);
+        }
 
         public void Show()
         {
@@ -27,17 +38,15 @@ namespace PoseKnight.Presentation.Ui.Screens
             }
 
             IsVisible = true;
+            _leaving.Stop();
             gameObject.SetActive(true);
-            _group.blocksRaycasts = true;
-            _group.interactable = true;
-            Stop();
-            _content.anchoredPosition = _home + (Vector2.down * Slide);
-            Tween.Alpha(_group, 1f, InSeconds, Ease.OutQuad, useUnscaledTime: true);
-            Tween.UIAnchoredPosition(_content, _home, InSeconds, Ease.OutCubic, useUnscaledTime: true);
-            if (_firstSelected != null && UnityEngine.EventSystems.EventSystem.current != null)
+            Listen(true);
+            foreach (Unfurling cloth in _cloths)
             {
-                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(_firstSelected);
+                cloth.Open();
             }
+
+            EventSystem.current.SetSelectedGameObject(_firstSelected);
         }
 
         public void Hide()
@@ -48,27 +57,20 @@ namespace PoseKnight.Presentation.Ui.Screens
             }
 
             IsVisible = false;
-            _group.blocksRaycasts = false;
-            _group.interactable = false;
-            Stop();
-            Tween.Alpha(_group, 0f, OutSeconds, Ease.InQuad, useUnscaledTime: true)
-                .OnComplete(this, screen => screen.gameObject.SetActive(false));
+            Listen(false);
+            foreach (Unfurling cloth in _cloths)
+            {
+                cloth.Close();
+            }
+
+            _leaving = Tween.Delay(
+                this, Unfurling.CloseSeconds, screen => screen.gameObject.SetActive(false), useUnscaledTime: true);
         }
 
-        /// <summary>Call once at the start, before anything is shown.</summary>
-        public void Prepare()
+        private void Listen(bool isListening)
         {
-            _home = _content.anchoredPosition;
-            _group.alpha = 0f;
-            _group.blocksRaycasts = false;
-            _group.interactable = false;
-            gameObject.SetActive(false);
-        }
-
-        private void Stop()
-        {
-            Tween.StopAll(_group);
-            Tween.StopAll(_content);
+            _group.blocksRaycasts = isListening;
+            _group.interactable = isListening;
         }
     }
 }
