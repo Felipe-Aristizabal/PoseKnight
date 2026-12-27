@@ -1,0 +1,46 @@
+# The kinds of training that are compared. They all train the same small network on the same clips.
+
+[settings]
+epochs = 40
+clips_per_epoch = 1280
+clips_per_batch = 64
+learning_rate = 2e-3
+fine_tuning_rate = 7e-4 # gentler, so that the first lesson is not forgotten
+weight_decay = 0.02
+idle_share = 0.4 # share of clips in a batch without any action, the rest is split evenly
+sharpness = 3.0 # how strongly the clearest moment of a clip outweighs the others
+synthetic_recordings = 2400
+synthetic_epochs = 12
+synthetic_weight = 0.5 # weight of made-up movements when both kinds are mixed
+masked_epochs = 20
+
+[methods.real]
+title = "Real clips"
+real = true
+
+[methods.real_varied]
+title = "Real clips, varied"
+real = true
+varied = true
+
+[methods.synthetic]
+title = "Made-up movements"
+synthetic = true
+
+[methods.mixed]
+title = "Real and made-up together"
+real = true
+varied = true
+synthetic = true
+
+[methods.synthetic_first]
+title = "Made-up first, then real"
+real = true
+varied = true
+lesson = "synthetic"
+
+[methods.masked_first]
+title = "Self-supervised first, then real"
+real = true
+varied = true
+lesson = "masked"
