@@ -17,10 +17,10 @@ namespace PoseKnight.Presentation.Ui.Theme
         [SerializeField] private Pigment _weave;
         [SerializeField] private ClothPattern _pattern;
 
-        /// <summary>The coloured sign. There is none for doing nothing.</summary>
+        /// <summary>The coloured sign. A knight who does nothing yet has the helm.</summary>
         public Sprite Sign => _sign;
 
-        /// <summary>The same sign in black and white, as engravers printed it.</summary>
+        /// <summary>The same sign in black and white, as engravers printed it. The helm has none.</summary>
         public Sprite Engraving => _engraving;
 
         public Pigment Field => _field;

@@ -9,7 +9,6 @@ namespace PoseKnight.Presentation.Ui.Theme
         LeadWhite,
         Parchment,
         Gold,
-        Ochre,
         Vermilion,
         VermilionWeave,
         Azurite,
