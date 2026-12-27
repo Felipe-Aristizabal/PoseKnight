@@ -14,6 +14,7 @@ import numpy as np
 from poseknight_vision.data.clips import ClipFile
 from poseknight_vision.domain.actions import Action
 from poseknight_vision.domain.track import PoseTrack
+from poseknight_vision.paths import DATA
 from poseknight_vision.pose.base import PoseModel
 
 FEWEST_FRAMES = 8  # less than this is no movement
@@ -79,6 +80,11 @@ def follow_all(files: list[ClipFile], make_model: Callable[[], PoseModel], worke
     """Turn many videos into movements. Videos in which nobody was found are dropped."""
     with ProcessPoolExecutor(workers, initializer=_prepare, initargs=(make_model,)) as pool:
         return [clip for clip in pool.map(_follow, files, chunksize=8) if clip is not None]
+
+
+def store(pose_model: str, dataset: str) -> Path:
+    """Where the movements of a dataset are kept."""
+    return DATA / "tracks" / pose_model / f"{dataset}.npz"
 
 
 def save(clips: Iterable[Clip], path: Path) -> None:
