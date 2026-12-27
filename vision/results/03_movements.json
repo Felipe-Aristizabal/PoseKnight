@@ -1,0 +1,15 @@
+{
+  "utd_mhad": {
+    "videos": 734,
+    "usable": 734,
+    "people_or_films": 8,
+    "per_action": {
+      "idle": 542,
+      "slash": 160,
+      "block": 32
+    },
+    "lookalikes": 256,
+    "minutes": 41.25333333333333,
+    "frames_with_person": 1.0
+  }
+}
