@@ -16,7 +16,7 @@ MonoBehaviour:
   m_GUID: c92dadb38f9a5b4489f580b56515d997
   m_SerializeEntries:
   - m_GUID: 137c8b0a5d0eab54a9bdcfe12d6f704d
-    m_Address: Assets/PoseKnight/Localisation/Game Shared Data.asset
+    m_Address: Assets/_PoseKnight/Localization/StringTables/GameSharedData.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
