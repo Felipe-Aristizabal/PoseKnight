@@ -18,8 +18,8 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 1080471552
-    m_Localized: Tu cuerpo es el control.
+  - m_Id: 14623359545349
+    m_Localized: "{0}, un cabrio acompa\xF1ado de tres {1} {2}"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997504
@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1134997505
-    m_Localized: Tutorial
+    m_Localized: Aprende a luchar
     m_Metadata:
       m_Items: []
   - m_Id: 1134997506
@@ -42,20 +42,20 @@ MonoBehaviour:
     m_Localized: Salir
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997509
-    m_Localized: "C\xE1mara"
+  - m_Id: 14623359545348
+    m_Localized: "{0}, una faja acompa\xF1ada de tres {1} {2}"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997510
-    m_Localized: "La c\xE1mara est\xE1 apagada"
+    m_Localized: "\xBFQui\xE9n eres?"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997511
-    m_Localized: "Encendiendo la c\xE1mara\u2026"
+    m_Localized: "Abriendo\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997512
-    m_Localized: "No encuentro una c\xE1mara"
+    m_Localized: "Sin c\xE1mara"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997513
@@ -67,15 +67,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1134997515
-    m_Localized: La imagen nunca sale de tu computador.
+    m_Localized: La imagen nunca sale de este computador.
     m_Metadata:
       m_Items: []
   - m_Id: 1134997516
-    m_Localized: "\xBFSin c\xE1mara? Tambi\xE9n sirven las teclas J, K y L."
+    m_Localized: "Tambi\xE9n sirven las teclas J, K y L."
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997517
-    m_Localized: '{0} fps'
+  - m_Id: 14623359545347
+    m_Localized: '{0}, tres {1} {2}'
     m_Metadata:
       m_Items: []
   - m_Id: 1134997518
@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1134997522
-    m_Localized: "Prep\xE1rate"
+    m_Localized: Ponte la armadura
     m_Metadata:
       m_Items: []
   - m_Id: 1134997523
@@ -158,16 +158,16 @@ MonoBehaviour:
     m_Localized: "\xA1Bien!"
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997538
-    m_Localized: "\xA1Corta ahora!"
+  - m_Id: 14623359545346
+    m_Localized: '{0}, {1} {2}'
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997539
-    m_Localized: "\xA1Sube el escudo!"
+  - m_Id: 14623359545345
+    m_Localized: Tus armas
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997540
-    m_Localized: "\xA1Dispara ahora!"
+  - m_Id: 14623359545344
+    m_Localized: Listo
     m_Metadata:
       m_Items: []
   - m_Id: 1134997541
@@ -178,8 +178,8 @@ MonoBehaviour:
     m_Localized: Continuar
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997543
-    m_Localized: "\xA1Bien peleado!"
+  - m_Id: 14623330185216
+    m_Localized: "Por tus armas te conocer\xE1n"
     m_Metadata:
       m_Items: []
   - m_Id: 1134997544
@@ -280,6 +280,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1117679693824
     m_Localized: "Men\xFA principal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545350
+    m_Localized: '{0}, una cruz cantonada de cuatro {1} {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545351
+    m_Localized: de oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545352
+    m_Localized: de plata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545353
+    m_Localized: En campo de gules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545354
+    m_Localized: En campo de azur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545355
+    m_Localized: En campo de sinople
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545356
+    m_Localized: En campo de sable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545357
+    m_Localized: una espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545358
+    m_Localized: espadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545359
+    m_Localized: un escudete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545360
+    m_Localized: escudetes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545361
+    m_Localized: un arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545362
+    m_Localized: arcos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545363
+    m_Localized: un losange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545364
+    m_Localized: "S\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545365
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545366
+    m_Localized: Volver
     m_Metadata:
       m_Items: []
   references:

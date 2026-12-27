@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: Game
   m_TableCollectionNameGuidString: 137c8b0a5d0eab54a9bdcfe12d6f704d
   m_Entries:
-  - m_Id: 1080471552
-    m_Key: menu.tagline
-    m_Metadata:
-      m_Items: []
   - m_Id: 1134997504
     m_Key: menu.play
     m_Metadata:
@@ -37,10 +33,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1134997508
     m_Key: menu.quit
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1134997509
-    m_Key: camera.title
     m_Metadata:
       m_Items: []
   - m_Id: 1134997510
@@ -69,10 +61,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1134997516
     m_Key: camera.keys
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1134997517
-    m_Key: camera.rate
     m_Metadata:
       m_Items: []
   - m_Id: 1134997518
@@ -155,28 +143,12 @@ MonoBehaviour:
     m_Key: run.good
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997538
-    m_Key: hint.slash
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1134997539
-    m_Key: hint.block
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1134997540
-    m_Key: hint.shoot
-    m_Metadata:
-      m_Items: []
   - m_Id: 1134997541
     m_Key: pause.title
     m_Metadata:
       m_Items: []
   - m_Id: 1134997542
     m_Key: pause.resume
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1134997543
-    m_Key: results.title
     m_Metadata:
       m_Items: []
   - m_Id: 1134997544
@@ -277,6 +249,102 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1117679693824
     m_Key: pause.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623330185216
+    m_Key: menu.motto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545344
+    m_Key: camera.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545345
+    m_Key: results.arms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545346
+    m_Key: blazon.single
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545347
+    m_Key: blazon.three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545348
+    m_Key: blazon.fess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545349
+    m_Key: blazon.chevron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545350
+    m_Key: blazon.cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545351
+    m_Key: blazon.gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545352
+    m_Key: blazon.silver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545353
+    m_Key: blazon.red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545354
+    m_Key: blazon.blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545355
+    m_Key: blazon.green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545356
+    m_Key: blazon.black
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545357
+    m_Key: blazon.sword.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545358
+    m_Key: blazon.sword.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545359
+    m_Key: blazon.shield.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545360
+    m_Key: blazon.shield.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545361
+    m_Key: blazon.bow.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545362
+    m_Key: blazon.bow.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545363
+    m_Key: blazon.lozenge.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545364
+    m_Key: settings.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545365
+    m_Key: settings.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14623359545366
+    m_Key: settings.back
     m_Metadata:
       m_Items: []
   m_Metadata:
