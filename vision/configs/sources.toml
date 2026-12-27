@@ -23,7 +23,7 @@ file = "datasets/hmdb51/hmdb51_org.rar"
 size = 2124008126
 sha256 = "9e714a0d8b76104d76e932764a7ca636f929fff66279cda3f2e326fa912a328e"
 connections = 4
-chunk_mb = 32
+chunk_mb = 4
 home = "https://serre.lab.brown.edu/hmdb51.html"
 licence = "CC BY 4.0. Official release by the Serre Lab, Brown University."
 
@@ -33,7 +33,7 @@ file = "datasets/utd_mhad/data_001.zip"
 size = 1110214914
 sha256 = "5dbab3fbd55ac5bc048552a911fbebfcc5d5bb5db5ec77e64c017befd633707c"
 connections = 4
-chunk_mb = 32
+chunk_mb = 4
 home = "https://personal.utdallas.edu/~kehtar/UTD-MHAD.html"
 licence = "No licence stated by the authors. Used locally for research, nothing derived is republished."
 
@@ -99,4 +99,28 @@ file = "models/movenet/thunder.onnx"
 size = 25067197
 sha256 = "3dca9f6e5f8a64dc9935a5be06fd8bf81bf01e696c9c05c6f2a650e0a401b763"
 home = "https://www.tensorflow.org/hub/tutorials/movenet"
+licence = "Apache-2.0"
+
+[rtmpose_tiny]
+url = "https://huggingface.co/Tau-J/RTMPose/resolve/main/rtmposev1/onnx_sdk/rtmpose-t_simcc-body7_pt-body7_420e-256x192-026a1439_20230504.zip"
+file = "models/rtmpose/tiny.zip"
+size = 12547710
+sha256 = "937003a70832d9cc34ea16927f504792f3133e92dda1b9c626236bbbe9e805cb"
+home = "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
+licence = "Apache-2.0"
+
+[rtmpose_small]
+url = "https://huggingface.co/Tau-J/RTMPose/resolve/main/rtmposev1/onnx_sdk/rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.zip"
+file = "models/rtmpose/small.zip"
+size = 20496303
+sha256 = "7673922e531014906ca4f0f239b7e233b740146a10b632deaa2a28d45470d802"
+home = "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
+licence = "Apache-2.0"
+
+[rtmpose_medium]
+url = "https://huggingface.co/Tau-J/RTMPose/resolve/main/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip"
+file = "models/rtmpose/medium.zip"
+size = 50799818
+sha256 = "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741"
+home = "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
 licence = "Apache-2.0"
