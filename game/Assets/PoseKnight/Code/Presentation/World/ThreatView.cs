@@ -1,5 +1,4 @@
 using PoseKnight.Domain.Combat;
-using PrimeTween;
 using UnityEngine;
 
 namespace PoseKnight.Presentation.World
@@ -18,13 +17,18 @@ namespace PoseKnight.Presentation.World
         private const float FlyerSpeed = 2f;
         private const float RoadHalfWidth = 2.2f;
         private const float StrikeLead = 0.25f;
+        private const float CastLead = 0.3f;
+        private const float Gravity = 22f;
 
         /// <summary>Seconds that a bolt needs from the mage to the shield.</summary>
         public const float BoltSeconds = 0.9f;
 
         private readonly CharacterView _character;
         private readonly Transform _transform;
+        private bool _hasLiftedArm;
         private bool _hasAttacked;
+        private Vector3 _flight;
+        private float _spin;
 
         public ThreatView(Threat threat, CharacterView character)
         {
@@ -32,7 +36,6 @@ namespace PoseKnight.Presentation.World
             _character = character;
             _transform = character.transform;
             _transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-            _transform.localScale = Vector3.one;
             character.SetPace(1f);
             character.Play(threat.Kind == ThreatKind.Mage ? CharacterMove.Idle : CharacterMove.Run, 0f);
         }
@@ -46,26 +49,33 @@ namespace PoseKnight.Presentation.World
         /// <summary>Seconds since the enemy was beaten or got through.</summary>
         public float Age { get; private set; }
 
-        public bool IsResolved { get; private set; }
+        /// <summary>Until the enemy reaches the knight. The player should act at zero.</summary>
+        public float SecondsLeft { get; private set; }
 
         /// <summary>True exactly once, when the enemy starts to attack.</summary>
         public bool Approach(float secondsLeft, float worldSpeed)
         {
+            SecondsLeft = secondsLeft;
             _transform.localPosition = PlaceAt(secondsLeft, worldSpeed);
-            float lead = Threat.Kind == ThreatKind.Mage ? BoltSeconds : StrikeLead;
+            float lead = Threat.Kind == ThreatKind.Mage ? BoltSeconds : 0f;
+            float armLead = Threat.Kind == ThreatKind.Mage ? CastLead : StrikeLead;
+            if (!_hasLiftedArm && secondsLeft <= lead + armLead)
+            {
+                _hasLiftedArm = true;
+                _character.Play(CharacterMove.Slash);
+            }
+
             if (_hasAttacked || secondsLeft > lead)
             {
                 return false;
             }
 
             _hasAttacked = true;
-            _character.Play(CharacterMove.Slash);
             return true;
         }
 
         public void Resolve(bool isBeaten)
         {
-            IsResolved = true;
             IsBeaten = isBeaten;
             if (!isBeaten)
             {
@@ -73,9 +83,17 @@ namespace PoseKnight.Presentation.World
             }
 
             _character.Play(CharacterMove.Die, 0.05f);
-            if (Threat.Kind != ThreatKind.Mage)
+            float side = Threat.LaneOffset < 0f ? -1f : 1f;
+            switch (Threat.Kind)
             {
-                Tween.PunchScale(_transform, new Vector3(0.25f, -0.25f, 0.25f), 0.25f);
+                case ThreatKind.Raider:
+                    _flight = new Vector3(side * 5f, 7.5f, 13f);
+                    _spin = side * -280f;
+                    break;
+                case ThreatKind.Flyer:
+                    _flight = new Vector3(side * 2f, 3f, 10f);
+                    _spin = side * -160f;
+                    break;
             }
         }
 
@@ -84,9 +102,16 @@ namespace PoseKnight.Presentation.World
         {
             Age += deltaSeconds;
             Vector3 place = _transform.localPosition + (Vector3.back * metres);
-            if (Threat.Kind == ThreatKind.Flyer && IsBeaten)
+            if (_flight != Vector3.zero)
             {
-                place.y = Mathf.Max(0f, place.y - (6f * Age * deltaSeconds * 2f));
+                place += _flight * deltaSeconds;
+                _flight += Vector3.down * (Gravity * deltaSeconds);
+                _transform.Rotate(Vector3.forward, _spin * deltaSeconds, Space.Self);
+                if (place.y <= 0f)
+                {
+                    place.y = 0f;
+                    _flight = Vector3.zero;
+                }
             }
 
             _transform.localPosition = place;
