@@ -46,7 +46,7 @@ namespace PoseKnight.Presentation.UI.Components
             Paint();
             Tween.StopAll(this);
             float grown = isRaised && _grows ? 1f : 0f;
-            if (gameObject.activeInHierarchy)
+            if (gameObject.activeInHierarchy && !Mathf.Approximately(_grown, grown))
             {
                 Tween.Custom(this, _grown, grown, Seconds, (pennon, now) => pennon.Fit(now), Ease.OutQuad, useUnscaledTime: true);
             }

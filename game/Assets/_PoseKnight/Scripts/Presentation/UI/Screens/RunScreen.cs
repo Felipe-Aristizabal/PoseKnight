@@ -57,8 +57,11 @@ namespace PoseKnight.Presentation.UI.Screens
         /// <param name="share">From 0 to 1, the highest combo.</param>
         public void ShowCombo(float share)
         {
-            Tween.StopAll(_frame);
-            Tween.Custom(this, _gilding, share, GildSeconds, (screen, gilding) => screen.Gild(gilding), Ease.OutQuad);
+            Tween.StopAll(this);
+            if (!Mathf.Approximately(_gilding, share))
+            {
+                Tween.Custom(this, _gilding, share, GildSeconds, (screen, gilding) => screen.Gild(gilding), Ease.OutQuad);
+            }
         }
 
         public void Say(string word, Color color)

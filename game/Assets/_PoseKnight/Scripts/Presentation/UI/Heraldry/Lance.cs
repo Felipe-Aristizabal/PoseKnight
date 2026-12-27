@@ -14,31 +14,38 @@ namespace PoseKnight.Presentation.UI.Heraldry
         [Tooltip("Its pivot is the point of the lance, the shaft is a child.")]
         [SerializeField] private RectTransform _tip;
 
+        private LancePose _now;
+        private LancePose _from;
+        private LancePose _to;
+
         /// <summary>Takes the pose without a movement, for the first page.</summary>
         public void Hold(LancePose pose)
         {
-            Tween.StopAll(_tip);
-            _tip.anchoredPosition = pose.Point;
-            _tip.localRotation = Turned(pose);
-            _tip.localScale = Vector3.one * pose.Size;
+            Tween.StopAll(this);
+            Take(pose);
         }
 
         public void Swing(LancePose pose)
         {
-            Tween.StopAll(_tip);
-            if (_tip.anchoredPosition == pose.Point)
-            {
-                return;
-            }
-
-            Tween.UIAnchoredPosition(_tip, pose.Point, Seconds, Ease.InOutCubic, useUnscaledTime: true);
-            Tween.LocalRotation(_tip, Turned(pose), Seconds, Ease.InOutCubic, useUnscaledTime: true);
-            Tween.Scale(_tip, pose.Size, Seconds, Ease.InOutCubic, useUnscaledTime: true);
+            Tween.StopAll(this);
+            _from = _now;
+            _to = pose;
+            Tween.Custom(
+                this,
+                0f,
+                1f,
+                Seconds,
+                (lance, share) => lance.Take(LancePose.Between(lance._from, lance._to, share)),
+                Ease.InOutCubic,
+                useUnscaledTime: true);
         }
 
-        private static Quaternion Turned(LancePose pose)
+        private void Take(LancePose pose)
         {
-            return Quaternion.Euler(0f, 0f, pose.Angle);
+            _now = pose;
+            _tip.anchoredPosition = pose.Point;
+            _tip.localRotation = Quaternion.Euler(0f, 0f, pose.Angle);
+            _tip.localScale = Vector3.one * pose.Size;
         }
     }
 }

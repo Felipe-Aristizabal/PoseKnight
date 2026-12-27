@@ -31,7 +31,10 @@ namespace PoseKnight.Presentation.UI.Heraldry
         public void Close()
         {
             Tween.StopAll(transform);
-            Tween.Scale(transform, Rolled, CloseSeconds, Ease.InQuad, useUnscaledTime: true);
+            if (transform.localScale != Rolled)
+            {
+                Tween.Scale(transform, Rolled, CloseSeconds, Ease.InQuad, useUnscaledTime: true);
+            }
         }
     }
 }

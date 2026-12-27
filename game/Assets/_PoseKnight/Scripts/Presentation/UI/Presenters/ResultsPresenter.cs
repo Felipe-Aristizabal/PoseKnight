@@ -46,7 +46,11 @@ namespace PoseKnight.Presentation.UI.Presenters
             _screen.ShowRecord(result.IsNewRecord);
             _screen.Grant(_arms);
             Tween.StopAll(this);
-            Tween.Custom(this, 0f, result.Score, CountSeconds, (self, value) => self.ShowScore((int)value), Ease.OutCubic);
+            if (result.Score > 0)
+            {
+                Tween.Custom(
+                    this, 0f, result.Score, CountSeconds, (self, value) => self.ShowScore((int)value), Ease.OutCubic);
+            }
         }
 
         private void ShowTexts(int score)
