@@ -22,6 +22,7 @@ from poseknight_vision.domain.skeleton import Joint
 from poseknight_vision.evaluation.joints import joint_similarity, mean_with_interval
 from poseknight_vision.paths import DATA, write_result
 from poseknight_vision.pose.catalogue import CATALOGUE
+from poseknight_vision.pose.runtime import limit_threads
 
 PICTURES = DATA / "datasets" / "coco" / "val2017.zip"
 ANNOTATIONS = DATA / "datasets" / "coco" / "annotations_trainval2017.zip"
@@ -72,7 +73,7 @@ def main() -> None:
 
     portraits = find_portraits(ANNOTATIONS)
     print(f"{len(portraits)} pictures of one person")
-    with ProcessPoolExecutor(options.workers) as pool:
+    with ProcessPoolExecutor(options.workers, initializer=limit_threads, initargs=(1,)) as pool:
         accuracy = pool.map(partial(measure_accuracy, portraits=portraits), options.models)
         rows = dict(zip(options.models, accuracy, strict=True))
 

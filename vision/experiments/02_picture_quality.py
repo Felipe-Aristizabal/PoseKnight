@@ -19,6 +19,7 @@ from poseknight_vision.evaluation.damage import DAMAGES
 from poseknight_vision.evaluation.joints import joint_similarity, mean_with_interval
 from poseknight_vision.paths import DATA, write_result
 from poseknight_vision.pose.catalogue import CATALOGUE
+from poseknight_vision.pose.runtime import limit_threads
 
 PICTURES = DATA / "datasets" / "coco" / "val2017.zip"
 ANNOTATIONS = DATA / "datasets" / "coco" / "annotations_trainval2017.zip"
@@ -54,7 +55,7 @@ def main() -> None:
     portraits = find_portraits(ANNOTATIONS)
     cases: list[Case] = [(model, None, 0) for model in MODELS]
     cases += list(product(MODELS, DAMAGES, range(3)))
-    with ProcessPoolExecutor(options.workers) as pool:
+    with ProcessPoolExecutor(options.workers, initializer=limit_threads, initargs=(1,)) as pool:
         scores = dict(zip(cases, pool.map(partial(measure, portraits=portraits), cases), strict=True))
 
     write_result(
