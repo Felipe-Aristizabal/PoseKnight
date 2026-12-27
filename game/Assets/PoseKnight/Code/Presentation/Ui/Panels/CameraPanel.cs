@@ -16,9 +16,13 @@ namespace PoseKnight.Presentation.Ui.Panels
     /// </summary>
     public sealed class CameraPanel : MonoBehaviour
     {
+        private const float FollowSpeed = 5f;
+
         [SerializeField] private UiTheme _theme;
         [SerializeField] private ClothGraphic _cloth;
         [SerializeField] private TMP_Text _word;
+        [Tooltip("Player and armour. It follows the shoulders, so that the player always stands in the middle.")]
+        [SerializeField] private RectTransform _stage;
         [SerializeField] private PaintedPlayer _player;
         [SerializeField] private KnightFigure _armour;
         [SerializeField] private SignMeter[] _signs;
@@ -51,8 +55,11 @@ namespace PoseKnight.Presentation.Ui.Panels
         /// <summary>The player as the camera sees them, painted, in a helm and with golden arms.</summary>
         public void ShowPlayer(Texture picture, Texture silhouette, ReadOnlySpan<JointPoint> joints, bool mirrored)
         {
+            float shape = (float)picture.width / picture.height;
             _player.Show(picture, silhouette, joints, mirrored);
-            _armour.Show(joints, (float)picture.width / picture.height, mirrored);
+            _armour.Show(joints, shape, mirrored);
+            float shoulders = (joints[(int)BodyJoint.LeftShoulder].X + joints[(int)BodyJoint.RightShoulder].X) * 0.5f;
+            Follow((shoulders - (shape * 0.5f)) * (mirrored ? 1f : -1f) * _stage.rect.height);
         }
 
         /// <summary>An empty suit of armour, as long as nobody stands in front of the camera.</summary>
@@ -60,6 +67,7 @@ namespace PoseKnight.Presentation.Ui.Panels
         {
             _player.Hide();
             _armour.ShowEmpty();
+            Follow(0f);
         }
 
         /// <summary>Gives the cloth the colour and the pattern of a move.</summary>
@@ -81,6 +89,12 @@ namespace PoseKnight.Presentation.Ui.Panels
         public void ShowSwitch(bool isVisible)
         {
             _turnOff.gameObject.SetActive(isVisible);
+        }
+
+        private void Follow(float place)
+        {
+            float now = Mathf.Lerp(_stage.anchoredPosition.x, place, 1f - Mathf.Exp(-FollowSpeed * Time.unscaledDeltaTime));
+            _stage.anchoredPosition = new Vector2(now, _stage.anchoredPosition.y);
         }
 
         private void Awake()
