@@ -42,4 +42,4 @@ class Network:
         return {"tensor(float)": np.float32, "tensor(int32)": np.int32}[self._input.type]
 
     def run(self, tensor: np.ndarray) -> list[np.ndarray]:
-        return self._session.run(None, {self._input.name: tensor})
+        return [np.asarray(output) for output in self._session.run(None, {self._input.name: tensor})]
