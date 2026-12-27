@@ -1,0 +1,10 @@
+{
+  "name": "PoseKnight.Vision",
+  "rootNamespace": "PoseKnight.Vision",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "Unity.InferenceEngine"
+  ],
+  "autoReferenced": true
+}
