@@ -77,7 +77,7 @@ GameObject:
   - component: {fileID: 8082253430366257300}
   - component: {fileID: 3650569648447210822}
   m_Layer: 5
-  m_Name: Pause Page
+  m_Name: PausePage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: acbbc06d5d279e64aa9c8d97ebc8a2ef, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Screens.PauseScreen
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Screens.PauseScreen
   _group: {fileID: 8082253430366257300}
   _firstSelected: {fileID: 3538278641485032973}
   _lance:
@@ -196,7 +196,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c446c2601c807094d90cdc3456cee8a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Heraldry.ClothGraphic
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothGraphic
   m_Material: {fileID: 2100000, guid: 5bc95af490113a84f8db22e6f2b342d7, type: 2}
   m_Color: {r: 0.101960786, g: 0.32156864, b: 0.53333336, a: 1}
   m_RaycastTarget: 0
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe51330e322db944aff17c3651c0135, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.ThemedColor
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedColor
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _pigment: 5
   _second: 6
@@ -239,7 +239,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af03fb05188fd78488a6e694f285dfe1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Heraldry.Unfurling
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.Unfurling
   _fastening: 0
   _delay: 0.2
 --- !u!1 &8518955016066051921
@@ -393,7 +393,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18bcae97c913ddc4a80a0fce868432cb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.ThemedText
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 0
   _pigment: 2
@@ -408,7 +408,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Heraldry.ClothText
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
   _cloth: {fileID: 828552829523955929}
 --- !u!114 &5871977226161160172
 MonoBehaviour:
@@ -577,7 +577,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 866d74c262c3a0c439a9097b849614d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Parts.GameButton
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.GameButton
 --- !u!224 &1513069324388481520 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
@@ -715,7 +715,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 866d74c262c3a0c439a9097b849614d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Parts.GameButton
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.GameButton
 --- !u!224 &2028803433061705656 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
@@ -848,7 +848,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 866d74c262c3a0c439a9097b849614d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Parts.GameButton
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.GameButton
 --- !u!224 &2126835062836950740 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e74e49af294fbc409770ad137545d9f, type: 3}
-  m_Name: Theme
+  m_Name: UiTheme
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.UiTheme
   _pigments:
   - Pigment: 0

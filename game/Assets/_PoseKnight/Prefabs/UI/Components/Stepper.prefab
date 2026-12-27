@@ -58,7 +58,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c446c2601c807094d90cdc3456cee8a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Heraldry.ClothGraphic
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothGraphic
   m_Material: {fileID: 2100000, guid: 5bc95af490113a84f8db22e6f2b342d7, type: 2}
   m_Color: {r: 0.76862746, g: 0.21960784, b: 0.12156863, a: 1}
   m_RaycastTarget: 1
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe51330e322db944aff17c3651c0135, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.ThemedColor
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedColor
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _pigment: 3
   _second: 4
@@ -192,7 +192,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c446c2601c807094d90cdc3456cee8a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Heraldry.ClothGraphic
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothGraphic
   m_Material: {fileID: 2100000, guid: 5bc95af490113a84f8db22e6f2b342d7, type: 2}
   m_Color: {r: 0.76862746, g: 0.21960784, b: 0.12156863, a: 1}
   m_RaycastTarget: 1
@@ -220,7 +220,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe51330e322db944aff17c3651c0135, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.ThemedColor
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedColor
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _pigment: 3
   _second: 4
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46972c21b75a4c349b665f5a00c8e194, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Parts.OptionStepper
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.OptionStepper
   _previous: {fileID: 6658833533500392121}
   _next: {fileID: 6622826008121837740}
   _label: {fileID: 4103668420995537503}
@@ -471,7 +471,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18bcae97c913ddc4a80a0fce868432cb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.ThemedText
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 6
   _pigment: 14

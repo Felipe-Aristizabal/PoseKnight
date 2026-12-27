@@ -74,5 +74,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 107c4b9d16167bd4cad3f8bf7d5fe859, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Parts.SegmentedChoice
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.SegmentedChoice
   _optionPrefab: {fileID: 8445488821393436167, guid: 5679c14e44f1acb43a52f5f25a083127, type: 3}
