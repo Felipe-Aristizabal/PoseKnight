@@ -1,0 +1,34 @@
+# Which of the game's four actions each public class stands for.
+#
+# No public dataset was made for this game, so this table is the most important decision of the study.
+#   slash, block, shoot   the movement the player makes for that action
+#   idle                  everything the game must NOT react to
+#   lookalike             also idle, but easy to confuse with an action, so it is reported separately
+#   ignored               too close to two actions to be a fair example of either
+
+# 27 actions by 8 people, filmed from the front at 30 frames per second.
+[utd_mhad]
+slash = ["a1", "a2", "a14", "a15", "a17"] # swipe left, swipe right, baseball swing, tennis forehand, tennis serve
+block = ["a6"] # cross arms in the chest
+shoot = []
+idle = ["a3", "a4", "a19", "a22", "a23", "a24", "a25", "a26", "a27"] # wave, clap, knock, jog, walk, sit, stand, lunge, squat
+lookalike = ["a7", "a9", "a10", "a11", "a13", "a16", "a18", "a20"] # basketball, circles, triangle, boxing, arm curl, push, catch
+ignored = ["a5", "a8", "a12", "a21"] # throw, draw X, bowling, pick up and throw
+
+# Clips from films and web videos.
+[hmdb51]
+slash = ["sword", "sword_exercise", "swing_baseball"]
+block = []
+shoot = ["shoot_bow"]
+idle = ["brush_hair", "chew", "clap", "drink", "eat", "laugh", "pour", "shake_hands", "sit", "smile", "smoke", "stand", "talk", "turn", "walk", "wave"]
+lookalike = ["shoot_gun", "punch", "catch", "push"]
+ignored = ["draw_sword", "fencing", "hit", "throw", "golf"]
+
+# Clips from YouTube. Never used for training or for choosing anything: only for the final, unseen test.
+[ucf101]
+slash = ["TennisSwing"]
+block = []
+shoot = ["Archery"]
+idle = ["ApplyEyeMakeup", "ApplyLipstick", "BlowDryHair", "BrushingTeeth", "CuttingInKitchen", "HeadMassage", "MixingBatter", "PlayingFlute", "PlayingGuitar", "ShavingBeard", "Typing", "WritingOnBoard"]
+lookalike = ["PlayingViolin", "JugglingBalls", "BoxingSpeedBag"]
+ignored = ["Fencing", "BaseballPitch", "CricketShot"]
