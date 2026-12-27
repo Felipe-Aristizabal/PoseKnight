@@ -12,17 +12,15 @@ namespace PoseKnight.Presentation.Ui.Parts
     {
         [SerializeField] private GameObject _mark;
 
-        private IAdjustable _value;
-
         public override void OnMove(AxisEventData eventData)
         {
             switch (eventData.moveDir)
             {
                 case MoveDirection.Left:
-                    _value.Step(-1);
+                    Change(-1);
                     break;
                 case MoveDirection.Right:
-                    _value.Step(1);
+                    Change(1);
                     break;
                 default:
                     base.OnMove(eventData);
@@ -48,11 +46,9 @@ namespace PoseKnight.Presentation.Ui.Parts
             _mark.SetActive(false);
         }
 
-        protected override void Awake()
+        private void Change(int direction)
         {
-            base.Awake();
-            _value = GetComponentInChildren<IAdjustable>(true);
-            _mark.SetActive(false);
+            GetComponentInChildren<IAdjustable>().Step(direction);
         }
     }
 }

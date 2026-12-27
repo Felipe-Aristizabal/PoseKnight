@@ -22,6 +22,7 @@ namespace PoseKnight.Presentation.Ui.Parts
         [SerializeField] private UiTheme _theme;
         [SerializeField] private ClothGraphic _cloth;
         [SerializeField] private TMP_Text _label;
+        [Tooltip("Empty for a small flag that hangs at a fixed place.")]
         [SerializeField] private LayoutElement _place;
         [Tooltip("1 is the size in the menu.")]
         [SerializeField] private float _size = 1f;
@@ -44,9 +45,15 @@ namespace PoseKnight.Presentation.Ui.Parts
             _isRaised = isRaised;
             Paint();
             Tween.StopAll(this);
-            Tween.Custom(
-                this, _grown, isRaised && _grows ? 1f : 0f, Seconds, (pennon, grown) => pennon.Fit(grown), Ease.OutQuad,
-                useUnscaledTime: true);
+            float grown = isRaised && _grows ? 1f : 0f;
+            if (gameObject.activeInHierarchy)
+            {
+                Tween.Custom(this, _grown, grown, Seconds, (pennon, now) => pennon.Fit(now), Ease.OutQuad, useUnscaledTime: true);
+            }
+            else
+            {
+                Fit(grown);
+            }
         }
 
         private void Awake()
@@ -82,8 +89,11 @@ namespace PoseKnight.Presentation.Ui.Parts
         {
             _grown = grown;
             _label.fontSize = Mathf.Lerp(_letters, _chosenLetters, grown) * _size;
-            _place.preferredHeight = Mathf.Lerp(Height, ChosenHeight, grown) * _size;
-            _place.preferredWidth = _label.preferredWidth + ((BeforeWords + BehindWords) * _size * (1f + (0.15f * grown)));
+            if (_place != null)
+            {
+                _place.preferredHeight = Mathf.Lerp(Height, ChosenHeight, grown) * _size;
+                _place.preferredWidth = _label.preferredWidth + ((BeforeWords + BehindWords) * _size * (1f + (0.15f * grown)));
+            }
         }
     }
 }

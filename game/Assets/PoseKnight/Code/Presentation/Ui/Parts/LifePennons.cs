@@ -1,3 +1,4 @@
+using System;
 using PoseKnight.Presentation.Ui.Heraldry;
 using PrimeTween;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace PoseKnight.Presentation.Ui.Parts
 
         public void Show(int lives)
         {
+            _places ??= Array.ConvertAll(_pennons, pennon => pennon.rectTransform.anchoredPosition);
             for (int i = 0; i < _pennons.Length; i++)
             {
                 bool isLost = i >= lives;
@@ -37,11 +39,6 @@ namespace PoseKnight.Presentation.Ui.Parts
             }
 
             _shown = lives;
-        }
-
-        private void Awake()
-        {
-            _places = System.Array.ConvertAll(_pennons, pennon => pennon.rectTransform.anchoredPosition);
         }
 
         private void Hoist(int index)
