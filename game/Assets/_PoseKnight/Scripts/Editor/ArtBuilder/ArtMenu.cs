@@ -1,5 +1,5 @@
+using System.IO;
 using UnityEditor;
-using UnityEngine;
 
 namespace PoseKnight.Editor.ArtBuilder
 {
@@ -11,7 +11,22 @@ namespace PoseKnight.Editor.ArtBuilder
         {
             Selection.activeObject = StandInArt.Build();
             AssetDatabase.SaveAssets();
-            Debug.Log("The stand-in art is ready.");
+        }
+
+        /// <summary>Needs the free packages that Assets/ThirdParty/README.md lists.</summary>
+        [MenuItem("PoseKnight/Use the Asset Store art")]
+        public static void UseStoreArt()
+        {
+            try
+            {
+                Selection.activeObject = StoreArt.Build();
+                StoreSounds.Build();
+                AssetDatabase.SaveAssets();
+            }
+            catch (FileNotFoundException missing)
+            {
+                EditorUtility.DisplayDialog("PoseKnight", missing.Message, "OK");
+            }
         }
     }
 }
