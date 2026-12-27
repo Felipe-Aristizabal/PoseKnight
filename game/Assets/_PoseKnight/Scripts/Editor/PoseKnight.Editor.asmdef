@@ -1,0 +1,19 @@
+{
+    "name": "PoseKnight.Editor",
+    "rootNamespace": "PoseKnight.Editor",
+    "references": [
+        "PoseKnight.Domain",
+        "PoseKnight.Presentation"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
