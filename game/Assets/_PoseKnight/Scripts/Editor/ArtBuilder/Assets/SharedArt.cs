@@ -10,6 +10,7 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
     {
         private const float SplinterSeconds = 0.45f;
         private const float StarSeconds = 0.14f;
+        private const float ArrowScale = 1.6f;
 
         private readonly MaterialLibrary _materials;
         private readonly Mesh _splinter;
@@ -29,7 +30,7 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
             _star = effects.Save(WeaponMeshes.Star(), "Star.asset");
 
             AssetFolder projectiles = prefabs.Inside("Weapons");
-            Arrow = projectiles.SavePrefab(Model("Arrow", arrow, materials.Solid)).gameObject;
+            Arrow = projectiles.SavePrefab(BuildArrow(arrow)).gameObject;
             Bolt = projectiles.SavePrefab(BuildBolt(bolt)).gameObject;
             AssetFolder hits = prefabs.Inside("Effects");
             SwordHit = hits.SavePrefab(Burst("SwordHit", 18, 1f, Palette.Vermilion, Palette.White, Palette.Gold));
@@ -65,13 +66,28 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
             return model.transform;
         }
 
+        private Transform BuildArrow(Mesh mesh)
+        {
+            var root = new GameObject("Arrow").transform;
+            Transform shaft = Model("Shaft", mesh, _materials.Solid, root);
+            shaft.localScale = Vector3.one * ArrowScale;
+            AddWake(root, 0.05f, Palette.White, Palette.Gold);
+            return root;
+        }
+
         private Transform BuildBolt(Mesh mesh)
         {
             var root = new GameObject("Bolt").transform;
             Transform star = Model("Star", mesh, _materials.Glowing, root);
             star.gameObject.AddComponent<Spin>();
+            AddWake(root, 0.2f, Palette.Spell, Palette.White);
+            return root;
+        }
 
-            ParticleSystem wake = Particles("Wake", root, _splinter, Palette.Spell, Palette.White);
+        /// <summary>Splinters that stay behind and show which way something came.</summary>
+        private void AddWake(Transform root, float radius, params Color[] colors)
+        {
+            ParticleSystem wake = Particles("Wake", root, _splinter, colors);
             ParticleSystem.MainModule main = wake.main;
             main.loop = true;
             main.playOnAwake = true;
@@ -83,8 +99,7 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
             emission.rateOverTime = 45f;
             ParticleSystem.ShapeModule shape = wake.shape;
             shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = 0.2f;
-            return root;
+            shape.radius = radius;
         }
 
         private ParticleSystem Burst(string name, short count, float size, params Color[] colors)

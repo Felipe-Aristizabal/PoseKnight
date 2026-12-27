@@ -62,7 +62,6 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
             public static readonly StoreAsset TallTree = new StoreAsset(Essentials, "a693a12506736c54dae9175f1c04ac3e");
             public static readonly StoreAsset Oak = new StoreAsset(Essentials, "f092fcd3cb640fd4885a0887618a20d8");
             public static readonly StoreAsset Grass = new StoreAsset(Forest, "d71fb8fdd7564124591ae9173367da6e");
-            public static readonly StoreAsset Flower = new StoreAsset(Forest, "473e58a45cf2c5b46a6172709dec44b5");
             public static readonly StoreAsset Bush = new StoreAsset(Essentials, "5e3ef3d165fc94440b844484f7abd524");
             public static readonly StoreAsset Stone = new StoreAsset(Essentials, "db1a1ba10891cdc4cac435945dcc40b0");
             public static readonly StoreAsset Ruin = new StoreAsset(Essentials, "b7e72b2b99e757143846e12dc66116f2");

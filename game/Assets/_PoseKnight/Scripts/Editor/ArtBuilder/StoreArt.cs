@@ -4,6 +4,7 @@ using System.Linq;
 using PoseKnight.Editor.ArtBuilder.Assets;
 using PoseKnight.Editor.ArtBuilder.Characters;
 using PoseKnight.Editor.ArtBuilder.Environment;
+using PoseKnight.Editor.ArtBuilder.Meshes;
 using PoseKnight.Presentation.World;
 using UnityEditor;
 using UnityEngine;
@@ -82,7 +83,9 @@ namespace PoseKnight.Editor.ArtBuilder
                     SmallThings = new[]
                     {
                         Sample(StoreAssets.Nature.Grass),
-                        Sample(StoreAssets.Nature.Flower),
+
+                        // The flowers of the package are pink, a colour that is not in our palette.
+                        SharedArt.Model("Flowers", NatureMeshes.Flowers(), ground, samples).gameObject,
                         Sample(StoreAssets.Nature.Bush),
                         Sample(StoreAssets.Nature.Stone)
                     },
