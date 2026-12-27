@@ -132,3 +132,13 @@ file = "models/mediapipe/pose_landmarker_full.task"
 size = 9398198
 home = "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
 licence = "Apache-2.0"
+
+# The video network of experiment 7. The url is S3D_Weights.KINETICS400_V1.url of torchvision.
+[s3d_kinetics400]
+url = "https://download.pytorch.org/models/s3d-d76dad2f.pth"
+file = "models/s3d/kinetics400.pth"
+size = 33524997
+sha256 = "d76dad2f4b2a6701ad7f64e85b294b2d1989f1ea0d3f8b240446ed2152850bbb"
+connections = 4
+home = "https://docs.pytorch.org/vision/stable/models/video_s3d.html"
+licence = "BSD-3-Clause (torchvision). Trained on Kinetics-400."
