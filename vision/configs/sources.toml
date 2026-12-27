@@ -1,0 +1,102 @@
+# Every external file the study uses: where it comes from and under which terms.
+# None of these files is stored in the repository. `home` and `licence` are documentation for the reader.
+
+[coco_images]
+url = "http://images.cocodataset.org/zips/val2017.zip"
+file = "datasets/coco/val2017.zip"
+size = 815585330
+connections = 6
+home = "https://cocodataset.org"
+licence = "Flickr terms per image. Used to measure pose models, never republished."
+
+[coco_annotations]
+url = "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+file = "datasets/coco/annotations_trainval2017.zip"
+size = 252907541
+connections = 4
+home = "https://cocodataset.org"
+licence = "CC BY 4.0"
+
+[hmdb51]
+url = "https://huggingface.co/datasets/Serrelab/hmdb51/resolve/main/hmdb51_org.rar"
+file = "datasets/hmdb51/hmdb51_org.rar"
+size = 2124008126
+sha256 = "9e714a0d8b76104d76e932764a7ca636f929fff66279cda3f2e326fa912a328e"
+connections = 4
+chunk_mb = 32
+home = "https://serre.lab.brown.edu/hmdb51.html"
+licence = "CC BY 4.0. Official release by the Serre Lab, Brown University."
+
+[utd_mhad]
+url = "https://huggingface.co/datasets/34data/utd-mhad/resolve/main/data_001.zip"
+file = "datasets/utd_mhad/data_001.zip"
+size = 1110214914
+sha256 = "5dbab3fbd55ac5bc048552a911fbebfcc5d5bb5db5ec77e64c017befd633707c"
+connections = 4
+chunk_mb = 32
+home = "https://personal.utdallas.edu/~kehtar/UTD-MHAD.html"
+licence = "No licence stated by the authors. Used locally for research, nothing derived is republished."
+
+# Only the classes the study needs are read out of this archive, see data/remote_zip.py.
+[ucf101]
+url = "https://huggingface.co/datasets/quchenyuan/UCF101-ZIP/resolve/main/UCF-101.zip"
+file = "datasets/ucf101/UCF-101.zip"
+size = 6957373664
+connections = 4
+home = "https://www.crcv.ucf.edu/research/data-sets/ucf101/"
+licence = "No licence stated, clips come from YouTube. Used locally as an unseen test set, never republished."
+
+[blazepose_detector]
+url = "https://huggingface.co/unity/inference-engine-blaze-pose/resolve/main/models/pose_detection.onnx"
+file = "models/blazepose/pose_detection.onnx"
+size = 15058101
+sha256 = "72081da8481170bc6d8fafa716455ee210b61a8cefed84c67fcbbf889a4c38cf"
+home = "https://huggingface.co/unity/inference-engine-blaze-pose"
+licence = "Apache-2.0"
+
+[blazepose_lite]
+url = "https://huggingface.co/unity/inference-engine-blaze-pose/resolve/main/models/pose_landmarks_detector_lite.onnx"
+file = "models/blazepose/pose_landmarks_detector_lite.onnx"
+size = 5533849
+sha256 = "c9661bfb07f5baf0638cd67263d16b71d6512ae94908a069be0ade7f529b7248"
+home = "https://huggingface.co/unity/inference-engine-blaze-pose"
+licence = "Apache-2.0"
+
+[blazepose_full]
+url = "https://huggingface.co/unity/inference-engine-blaze-pose/resolve/main/models/pose_landmarks_detector_full.onnx"
+file = "models/blazepose/pose_landmarks_detector_full.onnx"
+size = 12765405
+sha256 = "ae17ee8f076a5bbc28f65b939f46139c10f10c51ec4392a011e56d06d3f76c5d"
+home = "https://huggingface.co/unity/inference-engine-blaze-pose"
+licence = "Apache-2.0"
+
+[blazepose_heavy]
+url = "https://huggingface.co/unity/inference-engine-blaze-pose/resolve/main/models/pose_landmarks_detector_heavy.onnx"
+file = "models/blazepose/pose_landmarks_detector_heavy.onnx"
+size = 55181539
+sha256 = "717c32b11d95e214612e2ff0edf825c38a8dd24c9b7c99f34f52f89431c68453"
+home = "https://huggingface.co/unity/inference-engine-blaze-pose"
+licence = "Apache-2.0"
+
+[blazepose_anchors]
+url = "https://huggingface.co/unity/inference-engine-blaze-pose/resolve/main/data/anchors.csv"
+file = "models/blazepose/anchors.csv"
+size = 81144
+home = "https://huggingface.co/unity/inference-engine-blaze-pose"
+licence = "Apache-2.0"
+
+[movenet_lightning]
+url = "https://huggingface.co/Xenova/movenet-singlepose-lightning/resolve/main/onnx/model.onnx"
+file = "models/movenet/lightning.onnx"
+size = 9413268
+sha256 = "1ad4f8d6c2f776a9967db3993c9ca740bc350104f9d37c151dc183fc29a464ad"
+home = "https://www.tensorflow.org/hub/tutorials/movenet"
+licence = "Apache-2.0"
+
+[movenet_thunder]
+url = "https://huggingface.co/Xenova/movenet-singlepose-thunder/resolve/main/onnx/model.onnx"
+file = "models/movenet/thunder.onnx"
+size = 25067197
+sha256 = "3dca9f6e5f8a64dc9935a5be06fd8bf81bf01e696c9c05c6f2a650e0a401b763"
+home = "https://www.tensorflow.org/hub/tutorials/movenet"
+licence = "Apache-2.0"
