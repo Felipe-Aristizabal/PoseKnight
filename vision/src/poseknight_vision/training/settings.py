@@ -8,6 +8,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, PositiveFloat, PositiveInt
 
+from poseknight_vision.paths import read_result
+
 
 class _Strict(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -45,3 +47,8 @@ class TrainingPlan(_Strict):
     @staticmethod
     def read(path: Path) -> TrainingPlan:
         return TrainingPlan.model_validate(tomllib.loads(path.read_text(encoding="utf-8")))
+
+    def winner(self) -> str:
+        """The kind of training that did best in experiment 4."""
+        scores = read_result("04_training_methods")["recognisers"]
+        return max(self.methods, key=lambda name: scores[name]["macro_f1"])

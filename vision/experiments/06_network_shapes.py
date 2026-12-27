@@ -19,7 +19,7 @@ from poseknight_vision.data.study import load_study
 from poseknight_vision.evaluation.notebook import Notebook
 from poseknight_vision.evaluation.scoreboard import Scoreboard
 from poseknight_vision.motion.window import CHANNELS, SAMPLES
-from poseknight_vision.paths import CONFIGS, DATA, read_result, write_result
+from poseknight_vision.paths import CONFIGS, DATA, write_result
 from poseknight_vision.recognition.network import BODIES, MotionNetwork, NetworkRecogniser
 from poseknight_vision.training.classroom import Classroom
 from poseknight_vision.training.settings import TrainingPlan
@@ -45,8 +45,7 @@ def main() -> None:
     options = parser.parse_args()
 
     plan, study = TrainingPlan.read(CONFIGS / "training.toml"), load_study()
-    recognisers = read_result("04_training_methods")["recognisers"]
-    best = max(plan.methods, key=lambda name: recognisers[name]["macro_f1"])
+    best = plan.winner()
     folds, board = group_folds(study.clips), Scoreboard(study.groups)
     done = Notebook(
         DATA / "runs" / "06", {"plan": plan.model_dump(), "clips": len(study.clips), "best": best}
