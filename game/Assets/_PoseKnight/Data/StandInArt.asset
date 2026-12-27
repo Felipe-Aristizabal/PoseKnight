@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ba5afbdd664335449bcc65796ed322f, type: 3}
+  m_Name: StandInArt
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.World.ArtSet
+  _knight: {fileID: 6652856502365304926, guid: a73dbc8c5f1ca0e4099b303298ab914a, type: 3}
+  _raider: {fileID: 7104025021742915831, guid: 0f8ae6f903344cc4e861238a540a22b8, type: 3}
+  _mage: {fileID: 8113599720447289447, guid: e2250f23124b3384cb2474747304460c, type: 3}
+  _flyer: {fileID: 1956306264021173243, guid: 9ef1bee16dce0c24b85fcb4ae4f63d5b, type: 3}
+  _roadPieces:
+  - {fileID: 3353733904569259905, guid: 37888fb9fc225ea4ea96bc5c52b3fbb3, type: 3}
+  - {fileID: 7267392648314292892, guid: 45296ca24bb584e4fa0cf9d55bd74677, type: 3}
+  - {fileID: 7795232534838222344, guid: 46a9b267fab769e43ba178e877f6b5ed, type: 3}
+  - {fileID: 607126455225408424, guid: 3c533f07daa6d9e47b586dd9003cc555, type: 3}
+  - {fileID: 2600704601517694966, guid: 0abd92d07f04727468e8b63d1822d648, type: 3}
+  _roadPieceLength: 20
+  _bolt: {fileID: 180430209695056105, guid: da3a1999380a64e438dc105ce13bd446, type: 3}
+  _arrow: {fileID: 90657795982880431, guid: 0c55df025e9c764499558182708b82f5, type: 3}
+  _swordHit: {fileID: 8308884604664248125, guid: 8d52f146a7656094ba9dba4a2e4f4110, type: 3}
+  _shieldHit: {fileID: 3515231036104730942, guid: 7576089a6fb1b3f4c92b090fc8c1f34d, type: 3}
+  _arrowHit: {fileID: 5021433852261800233, guid: d3c857f13caae3747ac4a2ff9af3b0dc, type: 3}
+  _knightHit: {fileID: 8259814137803339152, guid: 636abc54f9d980848b4abeaeedb98562, type: 3}
