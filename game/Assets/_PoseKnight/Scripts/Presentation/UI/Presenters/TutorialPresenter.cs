@@ -14,22 +14,19 @@ namespace PoseKnight.Presentation.UI.Presenters
         private readonly TutorialScreen _screen;
         private readonly ITranslator _texts;
         private readonly UiTheme _theme;
+        private readonly ICameraSwitch _camera;
 
         private TutorialSession _session;
 
-        public TutorialPresenter(TutorialScreen screen, ITranslator texts, UiTheme theme)
+        public TutorialPresenter(TutorialScreen screen, ITranslator texts, UiTheme theme, ICameraSwitch camera)
         {
             _screen = screen;
             _texts = texts;
             _theme = theme;
+            _camera = camera;
             screen.SkipClicked += () => _session?.Skip();
-            texts.LanguageChanged += () =>
-            {
-                if (_session != null)
-                {
-                    ShowLesson(_session.Step);
-                }
-            };
+            texts.LanguageChanged += Repeat;
+            camera.StateChanged += _ => Repeat();
         }
 
         public void Follow(TutorialSession session)
@@ -54,32 +51,52 @@ namespace PoseKnight.Presentation.UI.Presenters
             }
         }
 
+        private void Repeat()
+        {
+            if (_session != null)
+            {
+                ShowLesson(_session.Step);
+            }
+        }
+
         private void ShowLesson(TutorialStep step)
         {
             switch (step)
             {
                 case TutorialStep.FindBody:
-                    Show(_texts.Text("tutorial.welcome"), "body", PlayerAction.Idle);
+                    ShowWelcome(UsesCamera ? "tutorial.body" : "tutorial.camera");
                     break;
                 case TutorialStep.Slash:
-                    Show(_texts.Text("tutorial.step", 1, Lessons), "slash", PlayerAction.Slash);
+                    ShowMove(1, "slash", PlayerAction.Slash);
                     break;
                 case TutorialStep.Block:
-                    Show(_texts.Text("tutorial.step", 2, Lessons), "block", PlayerAction.Block);
+                    ShowMove(2, "block", PlayerAction.Block);
                     break;
                 case TutorialStep.Shoot:
-                    Show(_texts.Text("tutorial.step", 3, Lessons), "shoot", PlayerAction.Shoot);
+                    ShowMove(3, "shoot", PlayerAction.Shoot);
                     break;
             }
         }
 
-        private void Show(string step, string lesson, PlayerAction action)
+        private void ShowWelcome(string lesson)
         {
             _screen.ShowLesson(
-                step,
-                _texts.Text($"tutorial.{lesson}.title"),
-                _texts.Text($"tutorial.{lesson}.detail"),
+                _texts.Text("tutorial.welcome"),
+                _texts.Text($"{lesson}.title"),
+                _texts.Text($"{lesson}.detail"),
+                _theme.LookOf(PlayerAction.Idle).Sign);
+        }
+
+        // Whoever plays without the camera reads the name of the move and its key.
+        private void ShowMove(int number, string move, PlayerAction action)
+        {
+            _screen.ShowLesson(
+                _texts.Text("tutorial.step", number, Lessons),
+                _texts.Text(UsesCamera ? $"tutorial.{move}.title" : $"action.{move}"),
+                _texts.Text(UsesCamera ? $"tutorial.{move}.detail" : $"tutorial.{move}.keys"),
                 _theme.LookOf(action).Sign);
         }
+
+        private bool UsesCamera => _camera.State == CameraState.On || _camera.State == CameraState.Starting;
     }
 }

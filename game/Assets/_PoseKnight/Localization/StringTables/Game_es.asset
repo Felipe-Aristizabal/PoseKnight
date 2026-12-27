@@ -350,6 +350,26 @@ MonoBehaviour:
     m_Localized: Volver
     m_Metadata:
       m_Items: []
+  - m_Id: 81413649379328
+    m_Localized: "Enciende la c\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265408
+    m_Localized: O aprende con las teclas J, K y L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265409
+    m_Localized: Pulsa J dos veces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265410
+    m_Localized: "Mant\xE9n pulsada la K"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265411
+    m_Localized: Pulsa L dos veces
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

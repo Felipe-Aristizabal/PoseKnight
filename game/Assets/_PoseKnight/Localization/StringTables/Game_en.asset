@@ -350,6 +350,26 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
+  - m_Id: 81413649379328
+    m_Localized: Turn on the camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265408
+    m_Localized: Or learn with the keys J, K and L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265409
+    m_Localized: Press J twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265410
+    m_Localized: Hold K down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81413733265411
+    m_Localized: Press L twice
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
