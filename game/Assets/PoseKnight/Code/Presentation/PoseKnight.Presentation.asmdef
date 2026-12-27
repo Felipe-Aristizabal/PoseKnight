@@ -1,0 +1,13 @@
+{
+  "name": "PoseKnight.Presentation",
+  "rootNamespace": "PoseKnight.Presentation",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.Cinemachine",
+    "PrimeTween.Runtime"
+  ],
+  "autoReferenced": true
+}
