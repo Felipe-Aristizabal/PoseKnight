@@ -9,7 +9,8 @@ namespace PoseKnight.Presentation.World
     /// </summary>
     public sealed class RoadView : MonoBehaviour
     {
-        private const int PiecesAhead = 7;
+        // The last piece ends behind the painted castle, so nobody sees new ones arrive.
+        private const int PiecesAhead = 8;
         private const int PiecesBehind = 1;
 
         private readonly Queue<Transform> _road = new Queue<Transform>();
