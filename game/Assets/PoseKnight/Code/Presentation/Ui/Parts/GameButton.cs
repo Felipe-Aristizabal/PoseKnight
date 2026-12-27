@@ -6,21 +6,21 @@ using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Parts
 {
-    /// <summary>Every button of the game: reacts to mouse, keyboard and gamepad in the same way.</summary>
+    /// <summary>
+    /// Every button of the game. Pointing at one chooses it, exactly as the arrow keys do, so there is always one raised
+    /// pennon and never two.
+    /// </summary>
     [RequireComponent(typeof(Button))]
-    public sealed class GameButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler,
-        IPointerUpHandler, ISelectHandler, IDeselectHandler
+    public sealed class GameButton : MonoBehaviour, IPointerEnterHandler, ISelectHandler, IDeselectHandler
     {
-        private const float Seconds = 0.12f;
-        private const float Hovered = 1.04f;
-        private const float Pressed = 0.96f;
+        private static readonly Vector3 Tug = new Vector3(0.07f, -0.05f, 0f);
 
-        [SerializeField] private RectTransform _face;
+        [SerializeField] private Pennon _pennon;
         [SerializeField] private GameObject _bodyShortcut;
 
         public event Action Clicked;
 
-        /// <summary>Shows the small sign that a movement can press this button too.</summary>
+        /// <summary>Shows the sign of the move that presses this button too.</summary>
         public void ShowBodyShortcut(bool isVisible)
         {
             if (_bodyShortcut != null)
@@ -31,37 +31,35 @@ namespace PoseKnight.Presentation.Ui.Parts
 
         public void Press()
         {
-            Tween.PunchScale(_face, Vector3.one * -0.08f, 0.2f, useUnscaledTime: true);
+            Tween.PunchScale(_pennon.transform, Tug, 0.25f, useUnscaledTime: true);
             Clicked?.Invoke();
         }
 
-        public void OnPointerEnter(PointerEventData eventData) => ScaleTo(Hovered);
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            EventSystem.current.SetSelectedGameObject(gameObject, eventData);
+        }
 
-        public void OnPointerExit(PointerEventData eventData) => ScaleTo(1f);
+        public void OnSelect(BaseEventData eventData)
+        {
+            _pennon.Raise(true);
+        }
 
-        public void OnPointerDown(PointerEventData eventData) => ScaleTo(Pressed);
-
-        public void OnPointerUp(PointerEventData eventData) => ScaleTo(1f);
-
-        public void OnSelect(BaseEventData eventData) => ScaleTo(Hovered);
-
-        public void OnDeselect(BaseEventData eventData) => ScaleTo(1f);
+        public void OnDeselect(BaseEventData eventData)
+        {
+            _pennon.Raise(false);
+        }
 
         private void Awake()
         {
-            GetComponent<Button>().onClick.AddListener(() => Clicked?.Invoke());
+            GetComponent<Button>().onClick.AddListener(Press);
         }
 
         private void OnDisable()
         {
-            Tween.StopAll(_face);
-            _face.localScale = Vector3.one;
-        }
-
-        private void ScaleTo(float scale)
-        {
-            Tween.StopAll(_face);
-            Tween.Scale(_face, scale, Seconds, Ease.OutQuad, useUnscaledTime: true);
+            Tween.StopAll(_pennon.transform);
+            _pennon.transform.localScale = Vector3.one;
+            _pennon.Raise(false);
         }
     }
 }
