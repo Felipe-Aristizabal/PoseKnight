@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 137c8b0a5d0eab54a9bdcfe12d6f704d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1080471552
+    m_Localized: Tu cuerpo es el control.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997504
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997505
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997506
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997507
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997508
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997509
+    m_Localized: "C\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997510
+    m_Localized: "La c\xE1mara est\xE1 apagada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997511
+    m_Localized: "Encendiendo la c\xE1mara\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997512
+    m_Localized: "No encuentro una c\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997513
+    m_Localized: "Encender c\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997514
+    m_Localized: Apagar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997515
+    m_Localized: La imagen nunca sale de tu computador.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997516
+    m_Localized: "\xBFSin c\xE1mara? Tambi\xE9n sirven las teclas J, K y L."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997517
+    m_Localized: '{0} fps'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997518
+    m_Localized: No te veo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997519
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997520
+    m_Localized: Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997521
+    m_Localized: Arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997522
+    m_Localized: "Prep\xE1rate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997523
+    m_Localized: Paso {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997524
+    m_Localized: "Al\xE9jate hasta que vea tus brazos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997525
+    m_Localized: Cabeza, hombros y manos en la imagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997526
+    m_Localized: Mueve el brazo como una espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997527
+    m_Localized: "Dos veces, en cualquier direcci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997528
+    m_Localized: Sube los antebrazos como un escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997529
+    m_Localized: "Frente al pecho, y mantenlos ah\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997530
+    m_Localized: Tensa un arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997531
+    m_Localized: Un brazo estirado, la otra mano en la barbilla. Dos veces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997532
+    m_Localized: Saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997533
+    m_Localized: '{0:N0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997534
+    m_Localized: '{0:N0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997535
+    m_Localized: "\xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997536
+    m_Localized: "\xA1Perfecto!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997537
+    m_Localized: "\xA1Bien!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997538
+    m_Localized: "\xA1Corta ahora!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997539
+    m_Localized: "\xA1Sube el escudo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997540
+    m_Localized: "\xA1Dispara ahora!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997541
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997542
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997543
+    m_Localized: "\xA1Bien peleado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997544
+    m_Localized: "Nuevo r\xE9cord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997545
+    m_Localized: Distancia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997546
+    m_Localized: Mejor racha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997547
+    m_Localized: Correr otra vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997548
+    m_Localized: "Men\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997549
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997550
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997551
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997552
+    m_Localized: Efectos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997553
+    m_Localized: "C\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997554
+    m_Localized: Vista de espejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997555
+    m_Localized: Reconocimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997556
+    m_Localized: Entrenado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997557
+    m_Localized: Reglas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997558
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997559
+    m_Localized: Juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997560
+    m_Localized: Personajes y armas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997561
+    m_Localized: Bosque y efectos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997562
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997563
+    m_Localized: Efectos de sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997564
+    m_Localized: Seguimiento corporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997565
+    m_Localized: Datos de estudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997566
+    m_Localized: "Tipograf\xEDas e iconos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997567
+    m_Localized: Herramientas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117679693824
+    m_Localized: "Men\xFA principal"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

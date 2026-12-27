@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Game Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Game
+  m_TableCollectionNameGuidString: 137c8b0a5d0eab54a9bdcfe12d6f704d
+  m_Entries:
+  - m_Id: 1080471552
+    m_Key: menu.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997504
+    m_Key: menu.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997505
+    m_Key: menu.tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997506
+    m_Key: menu.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997507
+    m_Key: menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997508
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997509
+    m_Key: camera.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997510
+    m_Key: camera.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997511
+    m_Key: camera.starting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997512
+    m_Key: camera.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997513
+    m_Key: camera.turnon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997514
+    m_Key: camera.turnoff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997515
+    m_Key: camera.privacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997516
+    m_Key: camera.keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997517
+    m_Key: camera.rate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997518
+    m_Key: camera.nobody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997519
+    m_Key: action.slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997520
+    m_Key: action.block
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997521
+    m_Key: action.shoot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997522
+    m_Key: tutorial.welcome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997523
+    m_Key: tutorial.step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997524
+    m_Key: tutorial.body.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997525
+    m_Key: tutorial.body.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997526
+    m_Key: tutorial.slash.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997527
+    m_Key: tutorial.slash.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997528
+    m_Key: tutorial.block.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997529
+    m_Key: tutorial.block.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997530
+    m_Key: tutorial.shoot.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997531
+    m_Key: tutorial.shoot.detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997532
+    m_Key: tutorial.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997533
+    m_Key: run.number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997534
+    m_Key: run.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997535
+    m_Key: run.multiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997536
+    m_Key: run.perfect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997537
+    m_Key: run.good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997538
+    m_Key: hint.slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997539
+    m_Key: hint.block
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997540
+    m_Key: hint.shoot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997541
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997542
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997543
+    m_Key: results.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997544
+    m_Key: results.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997545
+    m_Key: results.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997546
+    m_Key: results.combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997547
+    m_Key: results.again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997548
+    m_Key: results.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997549
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997550
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997551
+    m_Key: settings.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997552
+    m_Key: settings.effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997553
+    m_Key: settings.camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997554
+    m_Key: settings.mirror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997555
+    m_Key: settings.recognition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997556
+    m_Key: settings.trained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997557
+    m_Key: settings.rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997558
+    m_Key: credits.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997559
+    m_Key: credits.game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997560
+    m_Key: credits.characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997561
+    m_Key: credits.world
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997562
+    m_Key: credits.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997563
+    m_Key: credits.sounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997564
+    m_Key: credits.tracking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997565
+    m_Key: credits.data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997566
+    m_Key: credits.interface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997567
+    m_Key: credits.tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117679693824
+    m_Key: pause.menu
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6482489183867240674
+  references:
+    version: 2
+    RefIds:
+    - rid: 6482489183867240674
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798375859751

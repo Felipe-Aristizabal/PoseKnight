@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 137c8b0a5d0eab54a9bdcfe12d6f704d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1080471552
+    m_Localized: Your body is the controller.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997504
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997505
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997506
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997507
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997508
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997509
+    m_Localized: Camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997510
+    m_Localized: Camera is off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997511
+    m_Localized: "Starting the camera\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997512
+    m_Localized: No camera found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997513
+    m_Localized: Turn on camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997514
+    m_Localized: Turn off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997515
+    m_Localized: The picture never leaves your computer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997516
+    m_Localized: No camera? The keys J, K and L work too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997517
+    m_Localized: '{0} fps'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997518
+    m_Localized: "I can\u2019t see you"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997519
+    m_Localized: Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997520
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997521
+    m_Localized: Bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997522
+    m_Localized: Get ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997523
+    m_Localized: Step {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997524
+    m_Localized: Step back until I see your arms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997525
+    m_Localized: Head, shoulders and hands in the picture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997526
+    m_Localized: Swing your arm like a sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997527
+    m_Localized: Two times, in any direction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997528
+    m_Localized: Raise your forearms like a shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997529
+    m_Localized: In front of your chest, and hold them there
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997530
+    m_Localized: Draw a bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997531
+    m_Localized: One arm out, the other hand at your chin. Two times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997532
+    m_Localized: Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997533
+    m_Localized: '{0:N0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997534
+    m_Localized: '{0:N0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997535
+    m_Localized: "\xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997536
+    m_Localized: Perfect!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997537
+    m_Localized: Good!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997538
+    m_Localized: Swing now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997539
+    m_Localized: Shield up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997540
+    m_Localized: Shoot now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997541
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997542
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997543
+    m_Localized: Well fought!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997544
+    m_Localized: New record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997545
+    m_Localized: Distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997546
+    m_Localized: Best combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997547
+    m_Localized: Run again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997548
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997549
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997550
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997551
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997552
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997553
+    m_Localized: Camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997554
+    m_Localized: Mirror view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997555
+    m_Localized: Recognition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997556
+    m_Localized: Trained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997557
+    m_Localized: Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997558
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997559
+    m_Localized: Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997560
+    m_Localized: Characters and weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997561
+    m_Localized: Forest and effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997562
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997563
+    m_Localized: Sound effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997564
+    m_Localized: Body tracking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997565
+    m_Localized: Research data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997566
+    m_Localized: Fonts and icons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134997567
+    m_Localized: Tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117679693824
+    m_Localized: Main menu
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
