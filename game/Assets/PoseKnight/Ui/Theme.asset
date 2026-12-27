@@ -12,54 +12,91 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e74e49af294fbc409770ad137545d9f, type: 3}
   m_Name: Theme
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.Ui.Theme.UiTheme
-  _colors:
-  - Role: 0
-    Color: {r: 0.12156863, g: 0.16470589, b: 0.26666668, a: 1}
-  - Role: 1
-    Color: {r: 0.36078432, g: 0.39215687, b: 0.47058824, a: 1}
-  - Role: 2
-    Color: {r: 1, g: 0.972549, b: 0.91764706, a: 1}
-  - Role: 3
-    Color: {r: 0.91764706, g: 0.8745098, b: 0.78431374, a: 1}
-  - Role: 4
-    Color: {r: 1, g: 0.75686276, b: 0.27058825, a: 1}
-  - Role: 5
-    Color: {r: 0.09019608, g: 0.1254902, b: 0.21176471, a: 1}
-  - Role: 6
-    Color: {r: 0.17254902, g: 0.21960784, b: 0.34901962, a: 1}
-  - Role: 7
-    Color: {r: 1, g: 1, b: 1, a: 1}
-  - Role: 8
-    Color: {r: 0.9490196, g: 0.36078432, b: 0.32941177, a: 1}
-  - Role: 9
-    Color: {r: 0.23921569, g: 0.54509807, b: 0.99215686, a: 1}
-  - Role: 10
-    Color: {r: 0.18431373, g: 0.70980394, b: 0.4862745, a: 1}
-  _texts:
-  - Role: 0
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
-    Size: 134
-  - Role: 1
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
-    Size: 78
-  - Role: 2
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
+  _pigments:
+  - Pigment: 0
+    Color: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+  - Pigment: 1
+    Color: {r: 0.8901961, g: 0.8392157, b: 0.7058824, a: 1}
+  - Pigment: 2
+    Color: {r: 0.92941177, g: 0.73333335, b: 0.20784314, a: 1}
+  - Pigment: 3
+    Color: {r: 0.76862746, g: 0.21960784, b: 0.12156863, a: 1}
+  - Pigment: 4
+    Color: {r: 0.6313726, g: 0.17254902, b: 0.08627451, a: 1}
+  - Pigment: 5
+    Color: {r: 0.101960786, g: 0.32156864, b: 0.53333336, a: 1}
+  - Pigment: 6
+    Color: {r: 0.078431375, g: 0.24705882, b: 0.4117647, a: 1}
+  - Pigment: 7
+    Color: {r: 0.1764706, g: 0.47058824, b: 0.2627451, a: 1}
+  - Pigment: 8
+    Color: {r: 0.13333334, g: 0.3764706, b: 0.21176471, a: 1}
+  - Pigment: 9
+    Color: {r: 0.2, g: 0.14901961, b: 0.22745098, a: 1}
+  - Pigment: 10
+    Color: {r: 0.2901961, g: 0.22745098, b: 0.3137255, a: 1}
+  - Pigment: 11
+    Color: {r: 0.54901963, g: 0.2627451, b: 0.3137255, a: 1}
+  - Pigment: 12
+    Color: {r: 0.52156866, g: 0.5372549, b: 0.5411765, a: 1}
+  - Pigment: 13
+    Color: {r: 0.45490196, g: 0.3137255, b: 0.22745098, a: 1}
+  - Pigment: 14
+    Color: {r: 0.11372549, g: 0.07450981, b: 0.05490196, a: 1}
+  _letterings:
+  - Lettering: 0
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: 2100000, guid: 53c9a2d921677034db51a826259f8af3, type: 2}
+    Size: 176
+  - Lettering: 1
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: 2100000, guid: 53c9a2d921677034db51a826259f8af3, type: 2}
+    Size: 120
+  - Lettering: 2
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Size: 80
+  - Lettering: 3
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Size: 62
+  - Lettering: 4
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: 2100000, guid: b0a9b00bb7af0264aaa2462bc9249d2c, type: 2}
+    Size: 88
+  - Lettering: 5
+    Font: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+    Ink: {fileID: 2100000, guid: b0a9b00bb7af0264aaa2462bc9249d2c, type: 2}
+    Size: 72
+  - Lettering: 6
+    Font: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+    Ink: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
     Size: 50
-  - Role: 3
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
-    Size: 150
-  - Role: 4
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
-    Size: 86
-  - Role: 5
-    Font: {fileID: 11400000, guid: 5a1e599df48147f46b265da722da756d, type: 2}
-    Size: 48
-  - Role: 6
-    Font: {fileID: 11400000, guid: ed912657f021ad546bff97c0290558e2, type: 2}
-    Size: 36
-  - Role: 7
-    Font: {fileID: 11400000, guid: ed912657f021ad546bff97c0290558e2, type: 2}
-    Size: 31
-  _sword: {fileID: 21300000, guid: e4f33106826d20542ae57a4a9588a85c, type: 3}
-  _shield: {fileID: 21300000, guid: e319400e9f69b0846bebc3bd182b2521, type: 3}
-  _bow: {fileID: 21300000, guid: a9d5f9a7cd2b67a48a59c716e49f0276, type: 3}
+  - Lettering: 7
+    Font: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+    Ink: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+    Size: 38
+  _nothing:
+    _sign: {fileID: 21300000, guid: 88b1c7488c7a10a40bb1f155c4908ec3, type: 3}
+    _engraving: {fileID: 0}
+    _field: 9
+    _weave: 10
+    _pattern: 4
+  _sword:
+    _sign: {fileID: 21300000, guid: 076a5b9cd4dafa3489f177d03605462a, type: 3}
+    _engraving: {fileID: 21300000, guid: e3f3937d603847b4ba77ebb8a7f79a5b, type: 3}
+    _field: 3
+    _weave: 4
+    _pattern: 1
+  _shield:
+    _sign: {fileID: 21300000, guid: f50fbb0d1eac80d4bae842437af27a42, type: 3}
+    _engraving: {fileID: 21300000, guid: cbe08ae4dd23b484084439edd42defa4, type: 3}
+    _field: 5
+    _weave: 6
+    _pattern: 2
+  _bow:
+    _sign: {fileID: 21300000, guid: ee41530fe38623b48b74af6da2967236, type: 3}
+    _engraving: {fileID: 21300000, guid: 65325d04e98603b4787dc1ea81ed3682, type: 3}
+    _field: 7
+    _weave: 8
+    _pattern: 3
