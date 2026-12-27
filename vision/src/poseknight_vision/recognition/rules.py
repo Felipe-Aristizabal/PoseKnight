@@ -12,7 +12,7 @@ import numpy as np
 
 from poseknight_vision.domain.actions import ACTION_COUNT, Action
 from poseknight_vision.domain.skeleton import JOINT_COUNT, Joint
-from poseknight_vision.motion.window import RATE_HZ, SAMPLES
+from poseknight_vision.motion.window import RATE_HZ
 
 SWING = 9  # samples: a cut is judged on the last 0.3 seconds
 HOLD = 6  # samples: guard and bow are poses, they have to last for 0.2 seconds
@@ -43,6 +43,48 @@ class Thresholds:
         )
 
 
+@dataclass(frozen=True)
+class Measures:
+    """What the rules look at, one row per window. The thresholds are not needed to measure it."""
+
+    swing_length: np.ndarray  # way of each hand from every earlier moment until now
+    swing_speed: np.ndarray
+    swing_rise: np.ndarray  # share of that way that goes up
+    guard_height: np.ndarray
+    guard_width: np.ndarray
+    guard_forearm: np.ndarray
+    guard_travel: np.ndarray
+    bow_reach: np.ndarray  # for each hand as the one that holds the bow
+    bow_height: np.ndarray
+    chin_distance: np.ndarray
+
+    @staticmethod
+    def of(windows: np.ndarray) -> Measures:
+        recent = windows[:, : 2 * JOINT_COUNT, -SWING:]
+        joints = np.swapaxes(recent, 1, 2).reshape(-1, SWING, JOINT_COUNT, 2)
+        path = joints[:, :, LEFT_RIGHT]
+        way = path[:, -1:] - path[:, :-1]
+        length = np.linalg.norm(way, axis=-1)
+        seconds = np.arange(SWING - 1, 0, -1)[None, :, None] / RATE_HZ
+
+        held = joints[:, -HOLD:]
+        hands, elbows = held[:, :, LEFT_RIGHT], held[:, :, [Joint.LEFT_ELBOW, Joint.RIGHT_ELBOW]]
+        shoulders = held[:, :, [Joint.LEFT_SHOULDER, Joint.RIGHT_SHOULDER]]
+        chin = held[:, :, Joint.NOSE] * np.array([1.0, 0.75])
+        return Measures(
+            swing_length=length,
+            swing_speed=length / seconds,
+            swing_rise=-way[..., 1] / np.maximum(length, 1e-9),
+            guard_height=np.abs(hands[..., 1]).max(axis=(1, 2)),
+            guard_width=np.linalg.norm(hands[:, :, 0] - hands[:, :, 1], axis=-1).max(axis=1),
+            guard_forearm=(elbows[..., 1] - hands[..., 1]).mean(axis=(1, 2)),
+            guard_travel=np.linalg.norm(hands[:, -1] - hands[:, 0], axis=-1).max(axis=1),
+            bow_reach=np.linalg.norm(hands - shoulders, axis=-1).min(axis=1),
+            bow_height=np.abs(hands[..., 1] - shoulders[..., 1]).max(axis=1),
+            chin_distance=np.linalg.norm(hands - chin[:, :, None], axis=-1).max(axis=1)[:, ::-1],
+        )
+
+
 class RuleRecogniser:
     name = "Hand-written rules"
 
@@ -50,45 +92,32 @@ class RuleRecogniser:
         self._limits = thresholds or Thresholds()
 
     def probabilities(self, windows: np.ndarray) -> np.ndarray:
-        joints = np.swapaxes(windows[:, : 2 * JOINT_COUNT], 1, 2).reshape(-1, SAMPLES, JOINT_COUNT, 2)
+        return self.judge(Measures.of(windows))
+
+    def judge(self, measures: Measures) -> np.ndarray:
         # The rarest pose wins: archers also move fast, and swings pass through the guard.
         choice = np.select(
-            [self._shoots(joints), self._slashes(joints), self._blocks(joints)],
+            [self._shoots(measures), self._slashes(measures), self._blocks(measures)],
             [Action.SHOOT, Action.SLASH, Action.BLOCK],
             Action.IDLE,
         )
         return np.where(np.eye(ACTION_COUNT, dtype=bool)[choice], 0.91, 0.03).astype(np.float32)
 
-    def _slashes(self, joints: np.ndarray) -> np.ndarray:
+    def _slashes(self, seen: Measures) -> np.ndarray:
         """One hand covers a long way in a short time."""
         limits = self._limits
-        path = joints[:, -SWING:, LEFT_RIGHT]
-        way = path[:, -1:] - path[:, :-1]  # from every earlier moment until now
-        length = np.linalg.norm(way, axis=-1)
-        seconds = np.arange(SWING - 1, 0, -1)[None, :, None] / RATE_HZ
-        rises = -way[..., 1] > limits.swing_rise * length
-        return ((length > limits.swing_length) & (length / seconds > limits.swing_speed) & ~rises).any(
-            axis=(1, 2)
-        )
+        far, fast = seen.swing_length > limits.swing_length, seen.swing_speed > limits.swing_speed
+        return (far & fast & (seen.swing_rise <= limits.swing_rise)).any(axis=(1, 2))
 
-    def _blocks(self, joints: np.ndarray) -> np.ndarray:
+    def _blocks(self, seen: Measures) -> np.ndarray:
         """Both forearms are up in front of the chest, and stay there."""
         limits = self._limits
-        held = joints[:, -HOLD:]
-        hands, elbows = held[:, :, LEFT_RIGHT], held[:, :, [Joint.LEFT_ELBOW, Joint.RIGHT_ELBOW]]
-        high = (np.abs(hands[..., 1]) < limits.guard_height).all(axis=(1, 2))
-        together = (np.linalg.norm(hands[:, :, 0] - hands[:, :, 1], axis=-1) < limits.guard_width).all(axis=1)
-        raised = (elbows[..., 1] - hands[..., 1]).mean(axis=(1, 2)) > limits.guard_forearm
-        calm = (np.linalg.norm(hands[:, -1] - hands[:, 0], axis=-1) < limits.guard_travel).all(axis=1)
+        high, together = seen.guard_height < limits.guard_height, seen.guard_width < limits.guard_width
+        raised, calm = seen.guard_forearm > limits.guard_forearm, seen.guard_travel < limits.guard_travel
         return high & together & raised & calm
 
-    def _shoots(self, joints: np.ndarray) -> np.ndarray:
+    def _shoots(self, seen: Measures) -> np.ndarray:
         """One arm is stretched out at shoulder height while the other hand is at the chin."""
         limits = self._limits
-        held = joints[:, -HOLD:]
-        hands, shoulders = held[:, :, LEFT_RIGHT], held[:, :, [Joint.LEFT_SHOULDER, Joint.RIGHT_SHOULDER]]
-        chin = held[:, :, Joint.NOSE] * np.array([1.0, 0.75])
-        stretched = np.linalg.norm(hands - shoulders, axis=-1) > limits.bow_reach
-        level = np.abs(hands[..., 1] - shoulders[..., 1]) < limits.bow_height
-        at_chin = np.linalg.norm(hands - chin[:, :, None], axis=-1) < limits.chin_distance
-        return (stretched & level & at_chin[..., ::-1]).all(axis=1).any(axis=1)
+        stretched, level = seen.bow_reach > limits.bow_reach, seen.bow_height < limits.bow_height
+        return (stretched & level & (seen.chin_distance < limits.chin_distance)).any(axis=1)
