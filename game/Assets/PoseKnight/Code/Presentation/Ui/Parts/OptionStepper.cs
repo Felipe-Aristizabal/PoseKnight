@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Parts
 {
-    /// <summary>Lets the player step through a list of options with two arrows.</summary>
-    public sealed class OptionStepper : MonoBehaviour
+    /// <summary>Lets the player step through a list of any length with two arrows.</summary>
+    public sealed class OptionStepper : MonoBehaviour, IAdjustable
     {
-        [SerializeField] private GameButton _previous;
-        [SerializeField] private GameButton _next;
+        [SerializeField] private Button _previous;
+        [SerializeField] private Button _next;
         [SerializeField] private TMP_Text _label;
 
         private IReadOnlyList<string> _options = Array.Empty<string>();
@@ -27,21 +28,19 @@ namespace PoseKnight.Presentation.Ui.Parts
             _next.gameObject.SetActive(options.Count > 1);
         }
 
-        private void Awake()
+        public void Step(int direction)
         {
-            _previous.Clicked += () => Step(-1);
-            _next.Clicked += () => Step(1);
+            if (_options.Count > 1)
+            {
+                Show(_options, (_index + direction + _options.Count) % _options.Count);
+                Chosen?.Invoke(_index);
+            }
         }
 
-        private void Step(int direction)
+        private void Awake()
         {
-            if (_options.Count < 2)
-            {
-                return;
-            }
-
-            Show(_options, (_index + direction + _options.Count) % _options.Count);
-            Chosen?.Invoke(_index);
+            _previous.onClick.AddListener(() => Step(-1));
+            _next.onClick.AddListener(() => Step(1));
         }
     }
 }

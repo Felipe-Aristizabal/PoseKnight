@@ -1,50 +1,57 @@
 using System;
 using System.Collections.Generic;
-using PoseKnight.Presentation.Ui.Theme;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Parts
 {
-    /// <summary>A few options side by side, one of them chosen. For lists of open length use a stepper.</summary>
-    public sealed class SegmentedChoice : MonoBehaviour
+    /// <summary>A few pennons side by side, the chosen one is red. For lists of open length use a stepper.</summary>
+    public sealed class SegmentedChoice : MonoBehaviour, IAdjustable
     {
-        [SerializeField] private UiTheme _theme;
         [SerializeField] private Button _optionPrefab;
 
-        private readonly List<Button> _buttons = new List<Button>();
+        private readonly List<Button> _options = new List<Button>();
+        private int _count;
+        private int _chosen;
 
         /// <summary>Tells the number of the chosen option.</summary>
         public event Action<int> Chosen;
 
         public void Show(IReadOnlyList<string> options, int chosen)
         {
-            while (_buttons.Count < options.Count)
+            _count = options.Count;
+            _chosen = chosen;
+            while (_options.Count < _count)
             {
-                AddButton(_buttons.Count);
+                AddOption(_options.Count);
             }
 
-            for (int i = 0; i < _buttons.Count; i++)
+            for (int i = 0; i < _options.Count; i++)
             {
-                _buttons[i].gameObject.SetActive(i < options.Count);
-                if (i < options.Count)
+                _options[i].gameObject.SetActive(i < _count);
+                if (i < _count)
                 {
-                    TMP_Text label = _buttons[i].GetComponentInChildren<TMP_Text>(true);
-                    label.text = options[i];
-                    label.color = _theme.ColorOf(i == chosen ? ThemeColor.Light : ThemeColor.Ink);
-                    Color face = _theme.ColorOf(ThemeColor.Ink);
-                    face.a = i == chosen ? 1f : 0f;
-                    _buttons[i].image.color = face;
+                    _options[i].GetComponentInChildren<TMP_Text>(true).text = options[i];
+                    _options[i].GetComponent<Pennon>().Raise(i == chosen);
                 }
             }
         }
 
-        private void AddButton(int index)
+        public void Step(int direction)
         {
-            Button button = Instantiate(_optionPrefab, transform);
-            button.onClick.AddListener(() => Chosen?.Invoke(index));
-            _buttons.Add(button);
+            int next = Mathf.Clamp(_chosen + direction, 0, _count - 1);
+            if (next != _chosen)
+            {
+                Chosen?.Invoke(next);
+            }
+        }
+
+        private void AddOption(int index)
+        {
+            Button option = Instantiate(_optionPrefab, transform);
+            option.onClick.AddListener(() => Chosen?.Invoke(index));
+            _options.Add(option);
         }
     }
 }

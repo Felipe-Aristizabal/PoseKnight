@@ -1,13 +1,18 @@
 using System;
+using PoseKnight.Presentation.Ui.Heraldry;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.Ui.Parts
 {
-    /// <summary>A slider from silent to loud.</summary>
+    /// <summary>From silent to loud in ten lozenges.</summary>
     [RequireComponent(typeof(Slider))]
-    public sealed class VolumeSlider : MonoBehaviour
+    public sealed class VolumeSlider : MonoBehaviour, IAdjustable
     {
+        private const float StepSize = 0.1f;
+
+        [SerializeField] private LozengeBand _band;
+
         private Slider _slider;
 
         public event Action<float> Changed;
@@ -17,11 +22,21 @@ namespace PoseKnight.Presentation.Ui.Parts
         public void Show(float volume)
         {
             Slider.SetValueWithoutNotify(volume);
+            _band.Share = volume;
+        }
+
+        public void Step(int direction)
+        {
+            Slider.value = Mathf.Round((Slider.value + (direction * StepSize)) / StepSize) * StepSize;
         }
 
         private void Awake()
         {
-            Slider.onValueChanged.AddListener(volume => Changed?.Invoke(volume));
+            Slider.onValueChanged.AddListener(volume =>
+            {
+                _band.Share = volume;
+                Changed?.Invoke(volume);
+            });
         }
     }
 }
