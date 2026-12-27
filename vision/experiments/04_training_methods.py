@@ -32,10 +32,11 @@ RULE_TRIES = 200
 
 def main() -> None:
     plan = TrainingPlan.read(CONFIGS / "training.toml")
+    everything = ["rules", *plan.methods]
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--methods", nargs="*", default=list(plan.methods), choices=list(plan.methods))
+    parser.add_argument("--methods", nargs="+", default=everything, choices=everything)
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     options = parser.parse_args()
@@ -54,19 +55,19 @@ def main() -> None:
             parts.append((split.test, try_recogniser(RuleRecogniser(thresholds), room.data, split.test)))
         return gather(parts)
 
-    repeats = [done.once(f"rules-{seed}", partial(rules, seed)) for seed in range(options.seeds)]
-    board.add("rules", RuleRecogniser.name, repeats)
     for name in options.methods:
-        method, start = plan.methods[name], time.perf_counter()
-        repeats = [
-            done.once(f"{name}-{seed}", partial(room.examine, method, folds, seed))
-            for seed in range(options.seeds)
-        ]
-        row = board.add(name, method.title, repeats)
+        start = time.perf_counter()
+        if name == "rules":
+            title, examine = RuleRecogniser.name, rules
+        else:
+            title, examine = plan.methods[name].title, partial(room.examine, plan.methods[name], folds)
+        repeats = [done.once(f"{name}-{seed}", partial(examine, seed)) for seed in range(options.seeds)]
+        row = board.add(name, title, repeats)
         print(f"{name:16s} {row['macro_f1']:.3f}  ({time.perf_counter() - start:.0f} s)", flush=True)
 
-    clips = {"clips": len(study.clips), "people_or_films": len(set(study.groups)), "seeds": options.seeds}
-    write_result("04_training_methods", {**clips, "recognisers": board.rows()})
+    if set(options.methods) == set(everything):  # a part of them says nothing about which one is best
+        clips = {"clips": len(study.clips), "people_or_films": len(set(study.groups)), "seeds": options.seeds}
+        write_result("04_training_methods", {**clips, "recognisers": board.rows()})
 
 
 if __name__ == "__main__":
