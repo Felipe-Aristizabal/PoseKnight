@@ -1,0 +1,26 @@
+* text=auto eol=lf
+
+# Unity text assets keep their YAML and merge with Unity's own tool when it is configured
+*.unity text merge=unityyamlmerge
+*.prefab text merge=unityyamlmerge
+*.asset text merge=unityyamlmerge
+*.mat text merge=unityyamlmerge
+*.anim text merge=unityyamlmerge
+*.controller text merge=unityyamlmerge
+*.meta text merge=unityyamlmerge
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.fbx binary
+*.onnx binary
+*.sentis binary
+
+*.ipynb linguist-documentation
+uv.lock linguist-generated
