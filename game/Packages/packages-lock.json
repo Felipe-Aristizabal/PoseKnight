@@ -1,14 +1,14 @@
 {
   "dependencies": {
     "com.coffee.ui-particle": {
-      "version": "4.15.1",
+      "version": "https://github.com/mob-sakai/ParticleEffectForUGUI.git#d3d52f0ba9eff5e170cbea967154709965d1d61e",
       "depth": 0,
-      "source": "registry",
+      "source": "git",
       "dependencies": {
-        "com.unity.modules.particlesystem": "1.0.0",
-        "com.unity.ugui": "1.0.0"
+        "com.unity.ugui": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
       },
-      "url": "https://package.openupm.com"
+      "hash": "d3d52f0ba9eff5e170cbea967154709965d1d61e"
     },
     "com.kyrylokuzyk.primetween": {
       "version": "1.5.3",
@@ -313,18 +313,18 @@
       }
     },
     "com.wooshii.hierarchydecorator": {
-      "version": "0.12.0",
+      "version": "https://github.com/WooshiiDev/HierarchyDecorator.git#b8a1948fe3429412156dc8d2efc9d4df0aeddfd2",
       "depth": 0,
-      "source": "registry",
+      "source": "git",
       "dependencies": {},
-      "url": "https://package.openupm.com"
+      "hash": "b8a1948fe3429412156dc8d2efc9d4df0aeddfd2"
     },
     "jp.hadashikick.vcontainer": {
-      "version": "1.20.0",
+      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#71932d27fe56dc16dafa4b1edcde7e9dcace7955",
       "depth": 0,
-      "source": "registry",
+      "source": "git",
       "dependencies": {},
-      "url": "https://package.openupm.com"
+      "hash": "71932d27fe56dc16dafa4b1edcde7e9dcace7955"
     },
     "com.unity.modules.androidjni": {
       "version": "1.0.0",
