@@ -17,13 +17,22 @@ def _load_cuda() -> None:
     ort.preload_dlls(directory="")
 
 
+_threads = 4
+
+
+def limit_threads(threads: int) -> None:
+    """For all networks loaded from now on. Many processes at once are faster if each uses few threads."""
+    global _threads
+    _threads = threads
+
+
 class Network:
     """A network file with one input. ``device`` is ``cpu`` or ``cuda``."""
 
-    def __init__(self, path: Path, device: str = "cpu", threads: int = 4) -> None:
+    def __init__(self, path: Path, device: str = "cpu") -> None:
         options = ort.SessionOptions()
         options.log_severity_level = 3
-        options.intra_op_num_threads = threads
+        options.intra_op_num_threads = _threads
         providers = ["CPUExecutionProvider"]
         if device == "cuda":
             _load_cuda()

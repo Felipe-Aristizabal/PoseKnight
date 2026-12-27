@@ -16,6 +16,7 @@ from poseknight_vision.domain.actions import Action
 from poseknight_vision.domain.track import PoseTrack
 from poseknight_vision.paths import DATA
 from poseknight_vision.pose.base import PoseModel
+from poseknight_vision.pose.runtime import limit_threads
 
 FEWEST_FRAMES = 8  # less than this is no movement
 
@@ -63,6 +64,7 @@ def _prepare(make_model: Callable[[], PoseModel]) -> None:
     """Every worker process loads its own copy of the network once."""
     global _model
     cv2.setNumThreads(1)
+    limit_threads(1)
     _model = make_model()
 
 
