@@ -1,0 +1,21 @@
+{
+  "name": "PoseKnight.Tests.EditMode",
+  "rootNamespace": "PoseKnight.Tests.EditMode",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}
