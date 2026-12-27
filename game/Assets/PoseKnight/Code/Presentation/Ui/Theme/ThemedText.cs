@@ -3,12 +3,13 @@ using UnityEngine;
 
 namespace PoseKnight.Presentation.Ui.Theme
 {
-    /// <summary>Gives a label one of the text styles of the theme, also while editing a prefab.</summary>
+    /// <summary>Writes a label in one of the letterings of the theme, also while a prefab is being edited.</summary>
     [RequireComponent(typeof(TMP_Text))]
     public sealed class ThemedText : MonoBehaviour
     {
         [SerializeField] private UiTheme _theme;
-        [SerializeField] private ThemeText _role;
+        [SerializeField] private Lettering _lettering;
+        [SerializeField] private Pigment _pigment;
 
         private void Awake()
         {
@@ -24,7 +25,8 @@ namespace PoseKnight.Presentation.Ui.Theme
         {
             if (_theme != null && TryGetComponent(out TMP_Text label))
             {
-                _theme.Dress(label, _role);
+                _theme.Dress(label, _lettering);
+                label.color = _theme.Of(_pigment);
             }
         }
     }

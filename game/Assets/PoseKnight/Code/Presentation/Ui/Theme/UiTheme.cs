@@ -1,49 +1,56 @@
 using System;
 using PoseKnight.Domain.Actions;
+using PoseKnight.Domain.Heraldry;
+using PoseKnight.Presentation.Ui.Heraldry;
 using TMPro;
 using UnityEngine;
 
 namespace PoseKnight.Presentation.Ui.Theme
 {
-    /// <summary>Every colour and text style of the interface in one asset.</summary>
+    /// <summary>Every colour, letter and sign of the interface in one asset. DESIGN.md explains the choices.</summary>
     [CreateAssetMenu(fileName = "UiTheme", menuName = "PoseKnight/UI theme")]
     public sealed class UiTheme : ScriptableObject
     {
-        [SerializeField] private ColorRole[] _colors = Array.Empty<ColorRole>();
-        [SerializeField] private TextRole[] _texts = Array.Empty<TextRole>();
-        [SerializeField] private Sprite _sword;
-        [SerializeField] private Sprite _shield;
-        [SerializeField] private Sprite _bow;
+        [SerializeField] private PigmentValue[] _pigments = Array.Empty<PigmentValue>();
+        [SerializeField] private LetteringStyle[] _letterings = Array.Empty<LetteringStyle>();
+        [SerializeField] private ActionLook _nothing;
+        [SerializeField] private ActionLook _sword;
+        [SerializeField] private ActionLook _shield;
+        [SerializeField] private ActionLook _bow;
 
-        public Color ColorOf(ThemeColor role)
+        public Color Of(Pigment pigment)
         {
-            foreach (ColorRole entry in _colors)
+            foreach (PigmentValue entry in _pigments)
             {
-                if (entry.Role == role)
+                if (entry.Pigment == pigment)
                 {
                     return entry.Color;
                 }
             }
 
-            throw new ArgumentOutOfRangeException(nameof(role), role, "The theme has no such colour.");
+            throw new ArgumentOutOfRangeException(nameof(pigment), pigment, "The theme has no such pigment.");
         }
 
-        public Color ColorOf(PlayerAction action)
+        public Color Of(Tincture tincture)
         {
-            switch (action)
+            switch (tincture)
             {
-                case PlayerAction.Slash:
-                    return ColorOf(ThemeColor.Sword);
-                case PlayerAction.Block:
-                    return ColorOf(ThemeColor.Shield);
-                case PlayerAction.Shoot:
-                    return ColorOf(ThemeColor.Bow);
+                case Tincture.Gold:
+                    return Of(Pigment.Gold);
+                case Tincture.Silver:
+                    return Of(Pigment.LeadWhite);
+                case Tincture.Red:
+                    return Of(Pigment.Vermilion);
+                case Tincture.Blue:
+                    return Of(Pigment.Azurite);
+                case Tincture.Green:
+                    return Of(Pigment.Malachite);
                 default:
-                    return ColorOf(ThemeColor.Gold);
+                    return Of(Pigment.Night);
             }
         }
 
-        public Sprite IconOf(PlayerAction action)
+        public ActionLook LookOf(PlayerAction action)
         {
             switch (action)
             {
@@ -54,38 +61,45 @@ namespace PoseKnight.Presentation.Ui.Theme
                 case PlayerAction.Shoot:
                     return _bow;
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(action), action, "Idle has no icon.");
+                    return _nothing;
             }
         }
 
-        public void Dress(TMP_Text label, ThemeText role)
+        public void Dress(TMP_Text label, Lettering lettering)
         {
-            foreach (TextRole entry in _texts)
+            foreach (LetteringStyle style in _letterings)
             {
-                if (entry.Role == role)
+                if (style.Lettering == lettering)
                 {
-                    label.font = entry.Font;
-                    label.fontSize = entry.Size;
-                    label.fontSizeMax = entry.Size;
-                    label.fontSizeMin = entry.Size * 0.6f;
-                    label.enableAutoSizing = true;
+                    label.font = style.Font;
+                    label.fontSharedMaterial = style.Ink;
+                    label.fontSize = style.Size;
                     return;
                 }
             }
         }
 
-        [Serializable]
-        public struct ColorRole
+        public void Dress(ClothGraphic cloth, PlayerAction action)
         {
-            public ThemeColor Role;
+            ActionLook look = LookOf(action);
+            cloth.color = Of(look.Field);
+            cloth.Second = Of(look.Weave);
+            cloth.Pattern = look.Pattern;
+        }
+
+        [Serializable]
+        private struct PigmentValue
+        {
+            public Pigment Pigment;
             public Color Color;
         }
 
         [Serializable]
-        public struct TextRole
+        private struct LetteringStyle
         {
-            public ThemeText Role;
+            public Lettering Lettering;
             public TMP_FontAsset Font;
+            public Material Ink;
             public float Size;
         }
     }

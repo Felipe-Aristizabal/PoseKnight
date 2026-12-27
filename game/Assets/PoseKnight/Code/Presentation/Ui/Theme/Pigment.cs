@@ -1,18 +1,26 @@
 namespace PoseKnight.Presentation.Ui.Theme
 {
-    /// <summary>Colours by what they are for, so that a new look only needs a new theme.</summary>
-    public enum ThemeColor
+    /// <summary>
+    /// The colours of the interface, by the names of the pigments that painted the Codex Manesse. DESIGN.md says what each
+    /// one is for. A weave is the darker thread in a cloth of the same colour.
+    /// </summary>
+    public enum Pigment
     {
-        Ink,
-        Muted,
+        LeadWhite,
         Parchment,
-        Sand,
         Gold,
+        Ochre,
+        Vermilion,
+        VermilionWeave,
+        Azurite,
+        AzuriteWeave,
+        Malachite,
+        MalachiteWeave,
         Night,
-        NightTrack,
-        Light,
-        Sword,
-        Shield,
-        Bow
+        NightWeave,
+        Madder,
+        IronGrey,
+        Oak,
+        Ink
     }
 }
