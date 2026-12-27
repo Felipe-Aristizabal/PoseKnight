@@ -1,0 +1,9 @@
+{
+  "name": "PoseKnight.Application",
+  "rootNamespace": "PoseKnight.Application",
+  "references": [
+    "PoseKnight.Domain"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}
