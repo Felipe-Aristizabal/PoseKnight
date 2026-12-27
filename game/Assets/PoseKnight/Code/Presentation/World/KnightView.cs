@@ -10,25 +10,33 @@ namespace PoseKnight.Presentation.World
     {
         private const float RunClipSpeed = 9f;
         private const float BowSeconds = 0.7f;
+        private const float TrailSeconds = 0.26f;
         private const float FlashSeconds = 0.35f;
 
         [SerializeField] private CharacterView _character;
-        [SerializeField] private GameObject[] _swordAndShield;
+        [SerializeField] private GameObject _sword;
+        [SerializeField] private GameObject _carriedShield;
+        [SerializeField] private GameObject _raisedShield;
         [SerializeField] private GameObject _bow;
-        [SerializeField] private TrailRenderer _swordTrail;
+        [SerializeField] private ArcherTurn _archerTurn;
+        [SerializeField] private BladeTrail _swordTrail;
 
         private bool _isBlocking;
         private Tween _putBowAway;
-        private Tween _endTrail;
 
         public CharacterView Character => _character;
 
         public void Stand()
         {
-            HoldBow(false);
-            _isBlocking = false;
+            Rest();
             _character.SetPace(1f);
             _character.Play(CharacterMove.Idle, 0.25f);
+        }
+
+        public void StartRunning()
+        {
+            Rest();
+            _character.Play(CharacterMove.Run, 0.2f);
         }
 
         public void Run(float metresPerSecond)
@@ -36,39 +44,39 @@ namespace PoseKnight.Presentation.World
             _character.SetPace(metresPerSecond / RunClipSpeed);
         }
 
-        public void StartRunning()
+        /// <summary>Moves to a place in the world and turns the way it faces.</summary>
+        public void GoTo(Pose place, float seconds)
         {
-            HoldBow(false);
-            _character.Play(CharacterMove.Run, 0.2f);
+            Tween.StopAll(transform);
+            if (seconds <= 0f)
+            {
+                transform.SetLocalPositionAndRotation(place.position, place.rotation);
+                return;
+            }
+
+            Tween.LocalPosition(transform, place.position, seconds, Ease.OutCubic);
+            Tween.LocalRotation(transform, place.rotation, seconds, Ease.OutCubic);
         }
 
         public void Follow(ActionReading reading)
         {
+            if (reading.IsBlocking != _isBlocking)
+            {
+                _isBlocking = reading.IsBlocking;
+                RaiseShield(_isBlocking);
+            }
+
             switch (reading.Started)
             {
                 case PlayerAction.Slash:
                     HoldBow(false);
-                    _character.Play(CharacterMove.Slash);
-                    ShowTrail();
+                    _character.Play(CharacterMove.Slash, 0.05f);
+                    _swordTrail.Follow(TrailSeconds);
                     break;
                 case PlayerAction.Shoot:
                     HoldBow(true);
-                    _character.Play(CharacterMove.Shoot);
+                    _character.Play(CharacterMove.Shoot, 0.05f);
                     break;
-            }
-
-            if (reading.IsBlocking != _isBlocking)
-            {
-                _isBlocking = reading.IsBlocking;
-                if (_isBlocking)
-                {
-                    HoldBow(false);
-                    _character.Play(CharacterMove.Block);
-                }
-                else
-                {
-                    _character.RestArms();
-                }
             }
         }
 
@@ -80,36 +88,44 @@ namespace PoseKnight.Presentation.World
 
         public void Fall()
         {
-            HoldBow(false);
+            Rest();
             _character.Play(CharacterMove.Die, 0.15f);
         }
 
-        private void ShowTrail()
+        public void Cheer()
         {
-            if (_swordTrail == null)
-            {
-                return;
-            }
+            Rest();
+            _character.Play(CharacterMove.Victory, 0.25f);
+        }
 
-            _endTrail.Stop();
-            _swordTrail.Clear();
-            _swordTrail.emitting = true;
-            _endTrail = Tween.Delay(_swordTrail, FlashSeconds, trail => trail.emitting = false);
+        private void Rest()
+        {
+            _isBlocking = false;
+            HoldBow(false);
+        }
+
+        private void RaiseShield(bool isRaised)
+        {
+            HoldBow(false);
+            if (isRaised)
+            {
+                _character.Play(CharacterMove.Block);
+                Tween.PunchScale(_raisedShield.transform, Vector3.one * 0.35f, 0.2f);
+            }
+            else
+            {
+                _character.RestArms();
+            }
         }
 
         private void HoldBow(bool isHeld)
         {
             _putBowAway.Stop();
-            foreach (GameObject item in _swordAndShield)
-            {
-                item.SetActive(!isHeld);
-            }
-
-            if (_bow != null)
-            {
-                _bow.SetActive(isHeld);
-            }
-
+            _archerTurn.Turn(isHeld);
+            _bow.SetActive(isHeld);
+            _sword.SetActive(!isHeld);
+            _raisedShield.SetActive(!isHeld && _isBlocking);
+            _carriedShield.SetActive(!isHeld && !_isBlocking);
             if (isHeld)
             {
                 _putBowAway = Tween.Delay(this, BowSeconds, knight => knight.HoldBow(false));
