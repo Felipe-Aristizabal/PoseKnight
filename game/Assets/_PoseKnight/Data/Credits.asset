@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1087b25c22d141f4b8aad9ef5dc6df10, type: 3}
+  m_Name: Credits
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.CreditsList
+  _sections:
+  - _headingKey: credits.game
+    _entries:
+    - _work: PoseKnight
+      _author: "Andr\xE9s Felipe Aristiz\xE1bal Miranda"
+      _licence: MIT
+      _link: https://github.com/Felipe-Aristizabal/PoseKnight
+  - _headingKey: credits.characters
+    _entries:
+    - _work: RPG Hero PBR HP Polyart
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/121480
+    - _work: RPG Tiny Hero Duo PBR Polyart
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/225148
+    - _work: Mini Legion Grunt PBR HP Polyart
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/98187
+    - _work: Mini Legion Lich PBR HP Polyart
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/91497
+    - _work: RPG Monster Partners PBR Polyart
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/168251
+    - _work: Human Archer Animations FREE
+      _author: Kevin Iglesias
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/335880
+  - _headingKey: credits.world
+    _entries:
+    - _work: RPG Tiny Fantasy Forest PBR
+      _author: Dungeon Mason
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/309458
+    - _work: 'Low Poly Nature: Essentials'
+      _author: Vertex Rage Studio
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/266763
+  - _headingKey: credits.music
+    _entries:
+    - _work: Fantasy Soundtrack Pack Free for all
+      _author: SGDZ Interactive
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/207566
+  - _headingKey: credits.sounds
+    _entries:
+    - _work: RPG Essentials Sound Effects - FREE!
+      _author: leohpaz
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/227708
+    - _work: Bow and Hammer Sound Effects
+      _author: MGWSoundDesign
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/163948
+    - _work: Casual Jingles - 022420
+      _author: GWriterStudio
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/163758
+    - _work: FREE CASUAL PACK SFX
+      _author: mk.matheusklein
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/197054
+    - _work: Free UI Click Sound Pack
+      _author: SwishSwoosh
+      _licence: Standard Unity Asset Store EULA
+      _link: https://assetstore.unity.com/packages/slug/244644
+  - _headingKey: credits.tracking
+    _entries:
+    - _work: RTMPose
+      _author: OpenMMLab
+      _licence: Apache License 2.0
+      _link: https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose
+    - _work: MediaPipe Selfie Segmentation
+      _author: Google
+      _licence: Apache License 2.0
+      _link: https://huggingface.co/onnx-community/mediapipe_selfie_segmentation
+  - _headingKey: credits.data
+    _entries:
+    - _work: UTD-MHAD
+      _author: Chen, Jafari and Kehtarnavaz
+      _licence: Used for research only
+      _link: https://personal.utdallas.edu/~kehtar/UTD-MHAD.html
+    - _work: HMDB51
+      _author: Kuehne, Jhuang, Garrote, Poggio and Serre
+      _licence: CC BY 4.0
+      _link: https://serre.lab.brown.edu/hmdb51.html
+    - _work: UCF101
+      _author: Soomro, Zamir and Shah
+      _licence: Used for research only
+      _link: https://www.crcv.ucf.edu/research/data-sets/ucf101/
+    - _work: COCO
+      _author: COCO Consortium
+      _licence: CC BY 4.0
+      _link: https://cocodataset.org
+    - _work: S3D trained on Kinetics-400
+      _author: PyTorch team
+      _licence: BSD 3-Clause
+      _link: https://github.com/pytorch/vision
+  - _headingKey: credits.interface
+    _entries:
+    - _work: Grenze
+      _author: The Grenze Project Authors
+      _licence: SIL Open Font License 1.1
+      _link: https://github.com/Omnibus-Type/Grenze
+    - _work: Grenze Gotisch
+      _author: The Grenze Gotisch Project Authors
+      _licence: SIL Open Font License 1.1
+      _link: https://github.com/Omnibus-Type/Grenze-Gotisch
+    - _work: Colours after the Codex Manesse
+      _author: "Z\xFCrich, about 1300"
+      _licence: Public domain
+      _link: https://commons.wikimedia.org/wiki/File:Codex_Manesse_149v_Wolfram_von_Eschenbach.jpg
+  - _headingKey: credits.tools
+    _entries:
+    - _work: Unity 6.3 LTS
+      _author: Unity Technologies
+      _licence: Unity Personal
+      _link: https://unity.com
+    - _work: PrimeTween
+      _author: Kyrylo Kuzyk
+      _licence: PrimeTween License
+      _link: https://github.com/KyryloKuzyk/PrimeTween
+    - _work: VContainer
+      _author: hadashiA
+      _licence: MIT
+      _link: https://github.com/hadashiA/VContainer
+    - _work: UI Particle
+      _author: mob-sakai
+      _licence: MIT
+      _link: https://github.com/mob-sakai/ParticleEffectForUGUI
+    - _work: Hierarchy Decorator
+      _author: Damian Slocombe
+      _licence: MIT
+      _link: https://github.com/WooshiiDev/HierarchyDecorator
+    - _work: PyTorch
+      _author: PyTorch Contributors
+      _licence: BSD 3-Clause
+      _link: https://github.com/pytorch/pytorch
+    - _work: ONNX Runtime
+      _author: Microsoft
+      _licence: MIT
+      _link: https://github.com/microsoft/onnxruntime
+    - _work: OpenCV
+      _author: OpenCV team
+      _licence: Apache License 2.0
+      _link: https://github.com/opencv/opencv
+    - _work: scikit-learn
+      _author: scikit-learn developers
+      _licence: BSD 3-Clause
+      _link: https://github.com/scikit-learn/scikit-learn
