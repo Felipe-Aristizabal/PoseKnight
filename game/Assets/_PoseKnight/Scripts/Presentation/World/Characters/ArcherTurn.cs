@@ -16,18 +16,22 @@ namespace PoseKnight.Presentation.World.Characters
         [SerializeField] private float _degrees = 75f;
 
         private float _share;
-        private Tween _turning;
+        private float _target;
 
         public void Turn(bool isSideways)
         {
             float target = isSideways ? 1f : 0f;
-            if (Mathf.Approximately(target, _share) && !_turning.isAlive)
+            if (Mathf.Approximately(_target, target))
             {
                 return;
             }
 
-            _turning.Stop();
-            _turning = Tween.Custom(this, _share, target, TurnSeconds, (turn, share) => turn._share = share);
+            _target = target;
+            Tween.StopAll(this);
+            if (!Mathf.Approximately(_share, target))
+            {
+                Tween.Custom(this, _share, target, TurnSeconds, (turn, share) => turn._share = share);
+            }
         }
 
         private void LateUpdate()

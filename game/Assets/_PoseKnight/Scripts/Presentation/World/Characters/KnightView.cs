@@ -9,7 +9,7 @@ namespace PoseKnight.Presentation.World.Characters
     public sealed class KnightView : MonoBehaviour
     {
         private const float RunClipSpeed = 9f;
-        private const float BowSeconds = 0.7f;
+        private const float BowSeconds = 0.55f;
         private const float TrailSeconds = 0.26f;
         private const float FlashSeconds = 0.35f;
 
@@ -23,6 +23,8 @@ namespace PoseKnight.Presentation.World.Characters
 
         private bool _isBlocking;
         private Tween _putBowAway;
+        private Pose _from;
+        private Pose _to;
 
         public CharacterView Character => _character;
 
@@ -54,8 +56,9 @@ namespace PoseKnight.Presentation.World.Characters
                 return;
             }
 
-            Tween.LocalPosition(transform, place.position, seconds, Ease.OutCubic);
-            Tween.LocalRotation(transform, place.rotation, seconds, Ease.OutCubic);
+            _from = new Pose(transform.localPosition, transform.localRotation);
+            _to = place;
+            Tween.Custom(transform, 0f, 1f, seconds, (_, share) => Walk(share), Ease.OutCubic);
         }
 
         public void Follow(ActionReading reading)
@@ -104,6 +107,13 @@ namespace PoseKnight.Presentation.World.Characters
             HoldBow(false);
         }
 
+        private void Walk(float share)
+        {
+            transform.SetLocalPositionAndRotation(
+                Vector3.Lerp(_from.position, _to.position, share),
+                Quaternion.Slerp(_from.rotation, _to.rotation, share));
+        }
+
         private void RaiseShield(bool isRaised)
         {
             HoldBow(false);
@@ -118,6 +128,12 @@ namespace PoseKnight.Presentation.World.Characters
             }
         }
 
+        private void PutBowAway()
+        {
+            HoldBow(false);
+            _character.RestArms();
+        }
+
         private void HoldBow(bool isHeld)
         {
             _putBowAway.Stop();
@@ -128,7 +144,7 @@ namespace PoseKnight.Presentation.World.Characters
             _carriedShield.SetActive(!isHeld && !_isBlocking);
             if (isHeld)
             {
-                _putBowAway = Tween.Delay(this, BowSeconds, knight => knight.HoldBow(false));
+                _putBowAway = Tween.Delay(this, BowSeconds, knight => knight.PutBowAway());
             }
         }
     }

@@ -25,6 +25,7 @@ namespace PoseKnight.Presentation.World
         private const float SwordSeconds = 0.09f;
         private const float GoneAfterSeconds = 1.6f;
         private const float TurnSeconds = 0.7f;
+        private const float Braking = 22f;
 
         [SerializeField] private RoadView _road;
         [SerializeField] private Transform _enemies;
@@ -45,18 +46,17 @@ namespace PoseKnight.Presentation.World
         private EffectPool _effects;
         private SoundPlayer _sounds;
         private RunSession _session;
-        private float _recognitionDelay;
+        private float _speed;
 
         public KnightView Knight => _knight;
 
         /// <summary>The enemies that still have to be beaten, the nearest first.</summary>
         public IReadOnlyList<ThreatView> Threats => _active;
 
-        public void Construct(ArtSet art, SoundPlayer sounds, float recognitionDelay, int seed)
+        public void Construct(ArtSet art, SoundPlayer sounds, int seed)
         {
             _art = art;
             _sounds = sounds;
-            _recognitionDelay = recognitionDelay;
             _road.Build(art.RoadPieces, art.RoadPieceLength, seed);
             _knight = Instantiate(art.Knight, transform);
 
@@ -124,22 +124,19 @@ namespace PoseKnight.Presentation.World
 
         public void Tick(float deltaSeconds)
         {
-            if (_session == null || _session.IsOver)
+            if (_session == null)
             {
                 return;
             }
 
-            float metres = _session.Speed * deltaSeconds;
+            // Nobody stops at once, not even a knight who falls.
+            _speed = _session.IsOver ? Mathf.MoveTowards(_speed, 0f, Braking * deltaSeconds) : _session.Speed;
+            float metres = _speed * deltaSeconds;
             _road.Advance(metres);
-            _knight.Run(_session.Speed);
-
-            foreach (ThreatView threat in _active)
+            if (!_session.IsOver)
             {
-                float left = threat.Threat.ArrivalTime - _session.ElapsedSeconds;
-                if (threat.Approach(left, _session.Speed) && threat.Threat.Kind == ThreatKind.Mage)
-                {
-                    CastBolt(threat);
-                }
+                _knight.Run(_speed);
+                BringNearer();
             }
 
             for (int i = _leaving.Count - 1; i >= 0; i--)
@@ -149,6 +146,18 @@ namespace PoseKnight.Presentation.World
                 {
                     PutAway(_leaving[i]);
                     _leaving.RemoveAt(i);
+                }
+            }
+        }
+
+        private void BringNearer()
+        {
+            foreach (ThreatView threat in _active)
+            {
+                float left = threat.Threat.ArrivalTime - _session.ElapsedSeconds;
+                if (threat.Approach(left, _session.Speed) && threat.Threat.Kind == ThreatKind.Mage)
+                {
+                    CastBolt(threat);
                 }
             }
         }
@@ -186,7 +195,7 @@ namespace PoseKnight.Presentation.World
             _sounds.Play(SoundCue.Bolt);
 
             // The verdict comes one recognition delay after the arrival, and the bolt lands with it.
-            float seconds = ThreatView.BoltSeconds + _recognitionDelay;
+            float seconds = ThreatView.BoltSeconds + _session.RecognitionDelay;
             Projectile bolt = Free(_bolts);
             bolt?.Fly(mage.Character.Hand, () => _knight.Character.Chest + (Vector3.forward * 0.6f), seconds, null);
         }

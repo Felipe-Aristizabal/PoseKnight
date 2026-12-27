@@ -11,7 +11,8 @@ namespace PoseKnight.Presentation.World.Environment
     {
         // The last piece ends behind the painted castle, so nobody sees new ones arrive.
         private const int PiecesAhead = 8;
-        private const int PiecesBehind = 1;
+        // As many behind the knight, because the camera of the menu looks back.
+        private const int PiecesBehind = 8;
 
         private readonly Queue<Transform> _road = new Queue<Transform>();
         private readonly List<Transform> _spare = new List<Transform>();

@@ -9,12 +9,14 @@ namespace PoseKnight.Presentation.World.Characters
     /// </summary>
     public sealed class ThreatView
     {
-        private const float StrikeDistance = 1.7f;
+        private const float StrikeDistance = 2.5f;
         private const float RaiderSpeed = 4f;
         private const float MageDistance = 9f;
         private const float FlyerHeight = 2.6f;
         private const float FlyerDistance = 3f;
-        private const float FlyerSpeed = 2f;
+        private const float FlyerSpeed = 5f;
+        private const float SwoopSeconds = 2f;
+        private const float SwoopSteepness = 3f;
         private const float RoadHalfWidth = 2.2f;
         private const float StrikeLead = 0.25f;
         private const float CastLead = 0.3f;
@@ -28,6 +30,7 @@ namespace PoseKnight.Presentation.World.Characters
         private bool _hasLiftedArm;
         private bool _hasAttacked;
         private Vector3 _flight;
+        private Vector3 _drift;
         private float _spin;
 
         public ThreatView(Threat threat, CharacterView character)
@@ -77,13 +80,15 @@ namespace PoseKnight.Presentation.World.Characters
         public void Resolve(bool isBeaten)
         {
             IsBeaten = isBeaten;
+            float side = Threat.LaneOffset < 0f ? -1f : 1f;
             if (!isBeaten)
             {
+                // Whoever gets through passes beside or above the knight and never fills the picture.
+                _drift = Threat.Kind == ThreatKind.Flyer ? new Vector3(side, 7f, 0f) : new Vector3(side * 7f, 0f, 0f);
                 return;
             }
 
             _character.Play(CharacterMove.Die, 0.05f);
-            float side = Threat.LaneOffset < 0f ? -1f : 1f;
             switch (Threat.Kind)
             {
                 case ThreatKind.Raider:
@@ -101,7 +106,7 @@ namespace PoseKnight.Presentation.World.Characters
         public void LeaveBehind(float metres, float deltaSeconds)
         {
             Age += deltaSeconds;
-            Vector3 place = _transform.localPosition + (Vector3.back * metres);
+            Vector3 place = _transform.localPosition + (Vector3.back * metres) + (_drift * deltaSeconds);
             if (_flight != Vector3.zero)
             {
                 place += _flight * deltaSeconds;
@@ -127,11 +132,13 @@ namespace PoseKnight.Presentation.World.Characters
                     float side = Threat.LaneOffset < 0f ? -1f : 1f;
                     return new Vector3(side * RoadHalfWidth * 0.8f, 0f, MageDistance + (secondsLeft * worldSpeed));
                 case ThreatKind.Flyer:
+                    // It comes down from the sky and then keeps a distance at which an archer can aim, however fast the run.
                     float sway = Mathf.Sin((Threat.Id * 1.7f) + (secondsLeft * 2f));
+                    float swoop = Mathf.Max(0f, ahead - SwoopSeconds);
                     return new Vector3(
                         (Threat.LaneOffset * RoadHalfWidth * Mathf.Clamp01(ahead)) + (sway * 0.3f),
-                        FlyerHeight + (sway * 0.2f) + (late * 2f),
-                        FlyerDistance + (ahead * (worldSpeed + FlyerSpeed)) + (late * 4f));
+                        FlyerHeight + (sway * 0.2f) + (late * 2f) + (swoop * swoop * SwoopSteepness),
+                        FlyerDistance + (ahead * FlyerSpeed) + (late * 4f));
                 default:
                     // Enemies start in their own lane and meet the knight in the middle.
                     float lane = Threat.LaneOffset * RoadHalfWidth * Mathf.Clamp01((ahead - 0.3f) / 1.5f);
