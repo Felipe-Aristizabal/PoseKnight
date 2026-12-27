@@ -1,0 +1,7 @@
+{
+  "name": "PoseKnight.Domain",
+  "rootNamespace": "PoseKnight.Domain",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}
