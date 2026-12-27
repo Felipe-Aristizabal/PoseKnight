@@ -6,6 +6,11 @@ using System.Runtime.CompilerServices;
 using NUnit.Framework;
 using PoseKnight.Application.Recognition;
 using PoseKnight.Domain.Actions;
+using PoseKnight.Infrastructure.Storage;
+using PoseKnight.Vision.Recognition;
+using Unity.InferenceEngine;
+using UnityEditor;
+using UnityEngine;
 
 namespace PoseKnight.Tests.EditMode.Application
 {
@@ -15,22 +20,35 @@ namespace PoseKnight.Tests.EditMode.Application
     /// </summary>
     public sealed class StudyParityTests
     {
+        private const string Networks = "Assets/_PoseKnight/NeuralNetworks/";
         private const float Tolerance = 2e-3f;
 
         private readonly float[] _window = new float[MotionWindow.Length];
         private readonly float[] _probabilities = new float[BodyActionSource.ActionCount];
 
-        [Test]
-        public void TheGamePlaysWithTheThresholdsTheStudyFound()
+        private Calibration _calibration;
+
+        [OneTimeSetUp]
+        public void ReadWhatTheGameReads()
         {
-            var used = new RuleThresholds();
-            float[] found = Rows("thresholds")[0].Numbers;
-            float[] own =
+            _calibration = CalibrationFile.Read(
+                AssetDatabase.LoadAssetAtPath<TextAsset>(Networks + "calibration.json").text);
+        }
+
+        [Test]
+        public void TheGamePlaysWithTheNumbersTheStudyFound()
+        {
+            RuleThresholds rules = _calibration.Rules;
+            float[] thresholds =
             {
-                used.SwingSpeed, used.SwingLength, used.SwingRise, used.GuardHeight, used.GuardWidth,
-                used.GuardForearm, used.GuardTravel, used.BowReach, used.BowHeight, used.ChinDistance
+                rules.SwingSpeed, rules.SwingLength, rules.SwingRise, rules.GuardHeight, rules.GuardWidth,
+                rules.GuardForearm, rules.GuardTravel, rules.BowReach, rules.BowHeight, rules.ChinDistance
             };
-            Assert.That(own, Is.EqualTo(found).Within(1e-4f));
+            TriggerSettings used = _calibration.Trigger;
+            float[] trigger = { used.Enter, used.Exit, used.Confirm, used.Rearm };
+
+            Assert.That(thresholds, Is.EqualTo(Rows("thresholds")[0].Numbers).Within(1e-4f));
+            Assert.That(trigger, Is.EqualTo(Rows("trigger")[0].Numbers).Within(1e-4f));
         }
 
         [Test]
@@ -62,25 +80,21 @@ namespace PoseKnight.Tests.EditMode.Application
         [Test]
         public void RulesGiveTheSameAnswers()
         {
-            var rules = new RuleRecogniser(new RuleThresholds());
-            foreach (Row row in Rows())
-            {
-                if (row.Word == "window")
-                {
-                    rules.Recognise(row.Numbers.AsSpan(1), _probabilities);
-                }
-                else if (row.Word == "rules")
-                {
-                    Assert.That(_probabilities, Is.EqualTo(row.Numbers).Within(1e-5f));
-                }
-            }
+            CompareAnswers(new RuleRecogniser(_calibration.Rules, TriggerSettings.Default), "rules", 1e-5f);
+        }
+
+        [Test]
+        public void TheNetworkGivesTheSameAnswers()
+        {
+            var file = AssetDatabase.LoadAssetAtPath<ModelAsset>(Networks + "gesture.onnx");
+            using var network = new NetworkRecogniser(file, _calibration.Trigger);
+            CompareAnswers(network, "network", 1e-3f);
         }
 
         [Test]
         public void ThePlayerWouldSeeTheSameActions()
         {
-            float[] trigger = Rows("trigger")[0].Numbers;
-            var settings = new TriggerSettings(trigger[0], trigger[1], (int)trigger[2], trigger[3]);
+            var rules = new RuleRecogniser(_calibration.Rules, _calibration.Trigger);
             var expected = new List<PlayerAction>();
             var seen = new List<PlayerAction>();
             BodyActionSource body = null;
@@ -90,7 +104,7 @@ namespace PoseKnight.Tests.EditMode.Application
                 switch (row.Word)
                 {
                     case "clip":
-                        body = new BodyActionSource(new RuleRecogniser(new RuleThresholds()), settings);
+                        body = new BodyActionSource(rules);
                         break;
                     case "frame":
                         body.See(row.Time, row.Joints());
@@ -109,6 +123,25 @@ namespace PoseKnight.Tests.EditMode.Application
 
             Assert.That(expected, Is.Not.Empty);
             Assert.That(seen, Is.EqualTo(expected));
+        }
+
+        private void CompareAnswers(IRecogniser recogniser, string word, float tolerance)
+        {
+            int compared = 0;
+            foreach (Row row in Rows())
+            {
+                if (row.Word == "window")
+                {
+                    recogniser.Recognise(row.Numbers.AsSpan(1), _probabilities);
+                }
+                else if (row.Word == word)
+                {
+                    Assert.That(_probabilities, Is.EqualTo(row.Numbers).Within(tolerance));
+                    compared++;
+                }
+            }
+
+            Assert.That(compared, Is.GreaterThan(20));
         }
 
         private static List<Row> Rows(string word = null, [CallerFilePath] string thisFile = "")

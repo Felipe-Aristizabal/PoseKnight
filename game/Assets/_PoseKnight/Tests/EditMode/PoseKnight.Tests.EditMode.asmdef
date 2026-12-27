@@ -4,6 +4,10 @@
   "references": [
     "PoseKnight.Domain",
     "PoseKnight.Application",
+    "PoseKnight.Infrastructure",
+    "PoseKnight.Vision",
+    "PoseKnight.Presentation",
+    "Unity.InferenceEngine",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

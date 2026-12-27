@@ -18,10 +18,13 @@ namespace PoseKnight.Application.Recognition
 
         private readonly RuleThresholds _limits;
 
-        public RuleRecogniser(RuleThresholds limits)
+        public RuleRecogniser(RuleThresholds limits, TriggerSettings trigger)
         {
             _limits = limits ?? throw new ArgumentNullException(nameof(limits));
+            Trigger = trigger;
         }
+
+        public TriggerSettings Trigger { get; }
 
         public void Recognise(ReadOnlySpan<float> window, Span<float> probabilities)
         {

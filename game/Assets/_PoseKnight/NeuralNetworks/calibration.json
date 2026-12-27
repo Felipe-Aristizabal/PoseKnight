@@ -1,0 +1,20 @@
+{
+  "trigger": {
+    "enter": 0.8,
+    "exit": 0.6,
+    "confirm": 2,
+    "rearm": 0.35
+  },
+  "rules": {
+    "swingSpeed": 4.743348,
+    "swingLength": 1.365464,
+    "swingRise": 0.673724,
+    "guardHeight": 0.293608,
+    "guardWidth": 0.411983,
+    "guardForearm": 0.407971,
+    "guardTravel": 0.387826,
+    "bowReach": 1.141715,
+    "bowHeight": 0.443111,
+    "chinDistance": 0.679746
+  }
+}

@@ -11,19 +11,25 @@ namespace PoseKnight.Vision.Recognition
     public sealed class NetworkRecogniser : IRecogniser, IDisposable
     {
         private readonly Worker _worker;
-        private readonly float[] _window = new float[MotionWindow.Length];
         private readonly Tensor<float> _input =
             new Tensor<float>(new TensorShape(1, MotionWindow.Channels, MotionWindow.Samples));
 
-        public NetworkRecogniser(ModelAsset network)
+        public NetworkRecogniser(ModelAsset network, TriggerSettings trigger)
         {
             _worker = new Worker(ModelLoader.Load(network), BackendType.CPU);
+            Trigger = trigger;
         }
+
+        public TriggerSettings Trigger { get; }
 
         public void Recognise(ReadOnlySpan<float> window, Span<float> probabilities)
         {
-            window.CopyTo(_window);
-            _input.Upload(_window);
+            // One by one, because Burst does not know the job behind Upload and would warn about it.
+            for (int i = 0; i < window.Length; i++)
+            {
+                _input[i] = window[i];
+            }
+
             _worker.Schedule(_input);
             var output = (Tensor<float>)_worker.PeekOutput();
             output.CompleteAllPendingOperations();

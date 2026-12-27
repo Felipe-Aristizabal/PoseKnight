@@ -13,20 +13,19 @@ namespace PoseKnight.Application.Recognition
         private const double LostAfterSeconds = 0.5;
 
         private readonly MotionWindow _movement = new MotionWindow();
-        private readonly ActionTrigger _trigger;
         private readonly float[] _window = new float[MotionWindow.Length];
         private readonly float[] _probabilities = new float[ActionCount];
         private readonly JointPoint[] _body = new JointPoint[MotionWindow.JointCount];
 
         private IRecogniser _recogniser;
+        private ActionTrigger _trigger;
         private PlayerAction _started;
         private double _lastSeen;
         private double _nextSample;
 
-        public BodyActionSource(IRecogniser recogniser, TriggerSettings settings)
+        public BodyActionSource(IRecogniser recogniser)
         {
-            _recogniser = recogniser ?? throw new ArgumentNullException(nameof(recogniser));
-            _trigger = new ActionTrigger(settings);
+            Use(recogniser);
         }
 
         public bool SeesPlayer { get; private set; }
@@ -43,8 +42,17 @@ namespace PoseKnight.Application.Recognition
         /// <summary>Changes who judges the movements, for example from the trained network to the rules.</summary>
         public void Use(IRecogniser recogniser)
         {
-            _recogniser = recogniser ?? throw new ArgumentNullException(nameof(recogniser));
-            Forget();
+            if (recogniser == null)
+            {
+                throw new ArgumentNullException(nameof(recogniser));
+            }
+
+            if (recogniser != _recogniser)
+            {
+                _recogniser = recogniser;
+                _trigger = new ActionTrigger(recogniser.Trigger);
+                Forget();
+            }
         }
 
         /// <summary>Call this for every camera picture that shows a player.</summary>

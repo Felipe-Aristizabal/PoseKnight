@@ -28,6 +28,7 @@ namespace PoseKnight.Tests.EditMode.Project
             [".mask"] = new[] { "Art" },
             [".controller"] = new[] { "Art" },
             [".onnx"] = new[] { "NeuralNetworks" },
+            [".json"] = new[] { "NeuralNetworks" },
             [".asset"] = new[] { "Art", "Data", "Localization", "Settings" },
             [".txt"] = new[] { "Art", "NeuralNetworks", "Tests" }
         };

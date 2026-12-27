@@ -15,5 +15,13 @@ namespace PoseKnight.Application.Ports
         public PlayerAction Started { get; }
 
         public bool IsBlocking { get; }
+
+        /// <summary>Two controllers at once. If both start an action in the same tick, this one wins.</summary>
+        public ActionReading Or(ActionReading other)
+        {
+            return new ActionReading(
+                Started == PlayerAction.Idle ? other.Started : Started,
+                IsBlocking || other.IsBlocking);
+        }
     }
 }
