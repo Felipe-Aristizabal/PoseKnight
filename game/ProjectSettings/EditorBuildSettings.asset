@@ -4,7 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_PoseKnight/Scenes/Game.unity
+    guid: d4ef1a9bda3434649abb8c7abf981fda
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 6b6246930471da64e93e9e4540b1e158, type: 2}
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

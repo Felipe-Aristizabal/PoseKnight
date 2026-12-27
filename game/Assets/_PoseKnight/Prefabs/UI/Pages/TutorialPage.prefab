@@ -485,7 +485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Screens.TutorialScreen
   _group: {fileID: 4174355162412261103}
-  _firstSelected: {fileID: 349823059696346808}
+  _firstSelected: {fileID: 0}
   _lance:
     _point: {x: 176, y: -22}
     _angle: 0
@@ -1100,11 +1100,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
---- !u!1 &349823059696346808 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2712442329218718422, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 2413460824801705070}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2395685328684249413 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
@@ -1115,7 +1110,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 324958353603486612, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
   m_PrefabInstance: {fileID: 2413460824801705070}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 349823059696346808}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 866d74c262c3a0c439a9097b849614d9, type: 3}
