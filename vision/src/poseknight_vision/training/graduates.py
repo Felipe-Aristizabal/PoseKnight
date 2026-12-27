@@ -7,9 +7,12 @@ from pathlib import Path
 
 import torch
 
+from poseknight_vision.paths import DATA
 from poseknight_vision.recognition.network import MotionNetwork
 from poseknight_vision.recognition.trigger import TriggerSettings
 from poseknight_vision.training.classroom import Graduate
+
+NETWORKS = DATA / "networks"  # trained on all clips by experiment 8
 
 
 def save_graduate(graduate: Graduate, path: Path) -> None:

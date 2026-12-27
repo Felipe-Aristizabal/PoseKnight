@@ -17,9 +17,9 @@ from poseknight_vision.export.onnx_file import write_onnx
 from poseknight_vision.export.parity import write_examples
 from poseknight_vision.motion.synthetic import make_motion
 from poseknight_vision.motion.synthetic.scripts import ACTIONS
-from poseknight_vision.paths import CONFIGS, DATA, MODELS, PROJECT, read_result, write_result
+from poseknight_vision.paths import CONFIGS, MODELS, PROJECT, read_result, write_result
 from poseknight_vision.recognition.rules import Thresholds
-from poseknight_vision.training.graduates import load_graduate
+from poseknight_vision.training.graduates import NETWORKS, load_graduate
 from poseknight_vision.training.settings import TrainingPlan
 
 GAME = PROJECT.parent / "game" / "Assets" / "PoseKnight"
@@ -27,10 +27,9 @@ NETWORK = "gesture.onnx"
 
 
 def main() -> None:
-    methods = TrainingPlan.read(CONFIGS / "training.toml").methods
-    scores = read_result("04_training_methods")["recognisers"]
-    best = max(methods, key=lambda name: scores[name]["macro_f1"])
-    candidates = [load_graduate(path) for path in sorted((DATA / "networks").glob(f"{best}-*.pt"))]
+    plan = TrainingPlan.read(CONFIGS / "training.toml")
+    best = plan.winner()
+    candidates = [load_graduate(path) for path in sorted(NETWORKS.glob(f"{best}-*.pt"))]
     graduate = max(candidates, key=lambda candidate: candidate.validation_f1)
 
     write_onnx(graduate.network, MODELS / NETWORK)
@@ -52,7 +51,7 @@ def main() -> None:
         "09_in_the_game",
         {
             "method": best,
-            "title": methods[best].title,
+            "title": plan.methods[best].title,
             "validation_f1": graduate.validation_f1,
             "weights": graduate.network.parameter_count,
             "kilobytes": round((MODELS / NETWORK).stat().st_size / 1024),
