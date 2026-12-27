@@ -72,6 +72,12 @@ namespace PoseKnight.Presentation.Ui.Heraldry
             }
         }
 
+        public void Hide()
+        {
+            _camera = null;
+            SetVerticesDirty();
+        }
+
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();

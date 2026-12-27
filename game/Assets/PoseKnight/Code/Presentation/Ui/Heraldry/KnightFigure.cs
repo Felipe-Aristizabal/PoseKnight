@@ -20,8 +20,15 @@ namespace PoseKnight.Presentation.Ui.Heraldry
         [SerializeField] private Color _ink = new Color(0.114f, 0.075f, 0.055f);
         [SerializeField] private Color _cloth = new Color(0.8f, 0.24f, 0.13f);
         [SerializeField] private float _pen = 5f;
-        [SerializeField] private bool _withBody;
 
+        // Arms hanging down, as seen in a mirror.
+        private static readonly Vector2[] Resting =
+        {
+            new Vector2(0f, 0.30f), new Vector2(-0.135f, 0.115f), new Vector2(0.135f, 0.115f), new Vector2(-0.18f, -0.06f),
+            new Vector2(0.18f, -0.06f), new Vector2(-0.165f, -0.23f), new Vector2(0.165f, -0.23f),
+        };
+
+        private bool _isEmpty;
         private readonly Vector2[] _joints = new Vector2[7];
         private readonly bool[] _seen = new bool[7];
         private readonly InkMesh _drawing = new InkMesh();
@@ -33,6 +40,7 @@ namespace PoseKnight.Presentation.Ui.Heraldry
         /// </summary>
         public void Show(ReadOnlySpan<JointPoint> body, float shape, bool mirrored)
         {
+            _isEmpty = false;
             for (int i = 0; i < _joints.Length; i++)
             {
                 _seen[i] = i < body.Length && body[i].Visibility >= Unsure;
@@ -43,6 +51,15 @@ namespace PoseKnight.Presentation.Ui.Heraldry
                 }
             }
 
+            SetVerticesDirty();
+        }
+
+        /// <summary>The armour alone, waiting for somebody to put it on.</summary>
+        public void ShowEmpty()
+        {
+            _isEmpty = true;
+            Resting.CopyTo(_joints, 0);
+            Array.Fill(_seen, true);
             SetVerticesDirty();
         }
 
@@ -65,7 +82,7 @@ namespace PoseKnight.Presentation.Ui.Heraldry
             }
 
             float width = Mathf.Max(Vector2.Distance(left, right), rectTransform.rect.height * 0.08f);
-            if (_withBody)
+            if (_isEmpty)
             {
                 Tabard(left, right, width);
             }
