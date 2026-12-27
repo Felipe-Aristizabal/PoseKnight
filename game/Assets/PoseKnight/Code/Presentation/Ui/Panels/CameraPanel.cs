@@ -15,6 +15,7 @@ namespace PoseKnight.Presentation.Ui.Panels
     {
         [SerializeField] private RectTransform _mirror;
         [SerializeField] private RawImage _picture;
+        [SerializeField] private AspectRatioFitter _shape;
         [SerializeField] private SkeletonGraphic _skeleton;
         [SerializeField] private GameObject _offNote;
         [SerializeField] private TMP_Text _offText;
@@ -54,6 +55,7 @@ namespace PoseKnight.Presentation.Ui.Panels
         public void ShowPicture(Texture picture, bool isMirrored)
         {
             _picture.texture = picture;
+            _shape.aspectRatio = (float)picture.width / picture.height;
             _mirror.localScale = new Vector3(isMirrored ? -1f : 1f, 1f, 1f);
         }
 
