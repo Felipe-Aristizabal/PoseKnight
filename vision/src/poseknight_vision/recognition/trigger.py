@@ -72,9 +72,17 @@ def fire(
     times: np.ndarray, probabilities: np.ndarray, settings: TriggerSettings | None = None
 ) -> list[Fired]:
     """All events a recogniser would cause during one clip."""
+    settings = settings or TriggerSettings()
+    strongest = probabilities[:, 1:].max(axis=1, initial=0.0)
+    if strongest.max(initial=0.0) < settings.enter:
+        return []  # nothing in this clip can start an action, and most clips are like that
+
+    # A second quiet row in a row changes nothing, so it can be left out.
+    quiet = strongest < settings.exit
+    needed = np.append(True, ~(quiet[1:] & quiet[:-1]))
     trigger = ActionTrigger(settings)
     events = []
-    for time, row in zip(times.tolist(), probabilities.tolist(), strict=True):
+    for time, row in zip(times[needed].tolist(), probabilities[needed].tolist(), strict=True):
         started = trigger.update(time, row)
         if started is not Action.IDLE:
             events.append(Fired(time, started))

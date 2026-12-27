@@ -1,6 +1,8 @@
 """One movement of the player must become exactly one event in the game."""
 
 import numpy as np
+from hypothesis import given
+from hypothesis import strategies as st
 
 from poseknight_vision.domain.actions import Action
 from poseknight_vision.recognition.trigger import ActionTrigger, TriggerSettings, fire
@@ -54,3 +56,17 @@ def test_shield_stays_up_until_the_arms_come_down():
         trigger.update(index / RATE, row)
         held.append(trigger.is_blocking)
     assert held == [False] + [True] * 14 + [False] * 2
+
+
+@given(seed=st.integers(0, 10_000), sharpness=st.floats(0.5, 8.0))
+def test_skipping_quiet_rows_changes_nothing(seed, sharpness):
+    rng = np.random.default_rng(seed)
+    logits = np.repeat(rng.normal(0, sharpness, (30, 4)), rng.integers(1, 9, 30), axis=0)
+    probabilities = np.exp(logits) / np.exp(logits).sum(axis=1, keepdims=True)
+    times = np.arange(len(probabilities)) / RATE
+
+    trigger = ActionTrigger()
+    samples = zip(times.tolist(), probabilities, strict=True)
+    one_by_one = [(time, trigger.update(time, row)) for time, row in samples]
+    expected = [(time, action) for time, action in one_by_one if action is not Action.IDLE]
+    assert [(event.time, event.action) for event in fire(times, probabilities)] == expected
