@@ -124,3 +124,11 @@ size = 50799818
 sha256 = "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741"
 home = "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
 licence = "Apache-2.0"
+
+# Google's own packaging of BlazePose. Only used to check this project's pipeline against the original.
+[mediapipe_full]
+url = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+file = "models/mediapipe/pose_landmarker_full.task"
+size = 9398198
+home = "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker"
+licence = "Apache-2.0"
