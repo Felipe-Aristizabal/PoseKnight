@@ -21,11 +21,15 @@ namespace PoseKnight.Presentation.World
         private const float ReturnSeconds = 0.3f;
         private const float SwordSeconds = 0.09f;
         private const float GoneAfterSeconds = 1.6f;
+        private const float TurnSeconds = 0.7f;
 
         [SerializeField] private RoadView _road;
         [SerializeField] private Transform _enemies;
         [SerializeField] private Transform _effectsRoot;
         [SerializeField] private CinemachineImpulseSource _shake;
+        [SerializeField] private CinemachineCamera _welcomeCamera;
+        [SerializeField] private CinemachineCamera _runCamera;
+        [SerializeField] private Transform _welcomePlace;
 
         private readonly List<ThreatView> _active = new List<ThreatView>(12);
         private readonly List<ThreatView> _leaving = new List<ThreatView>(12);
@@ -52,7 +56,6 @@ namespace PoseKnight.Presentation.World
             _recognitionDelay = recognitionDelay;
             _road.Build(art.RoadPieces, art.RoadPieceLength, seed);
             _knight = Instantiate(art.Knight, transform);
-            _knight.Stand();
 
             _effects = new EffectPool(_effectsRoot);
             _effects.Prepare(art.SwordHit);
@@ -76,6 +79,16 @@ namespace PoseKnight.Presentation.World
             }
         }
 
+        /// <summary>The knight stands in front of the camera and waits for the player.</summary>
+        public void Welcome()
+        {
+            Clear();
+            _knight.Stand();
+            _knight.GoTo(new Pose(_welcomePlace.localPosition, _welcomePlace.localRotation), 0f);
+            _welcomeCamera.Prioritize();
+        }
+
+        /// <summary>The knight turns around and runs toward the castle.</summary>
         public void Begin(RunSession session)
         {
             Clear();
@@ -83,7 +96,9 @@ namespace PoseKnight.Presentation.World
             session.ThreatAppeared += Bring;
             session.ThreatResolved += Resolve;
             session.Ended += End;
+            _knight.GoTo(Pose.identity, TurnSeconds);
             _knight.StartRunning();
+            _runCamera.Prioritize();
         }
 
         /// <summary>Shows what the player just did. Works in the tutorial too, where no run is going on.</summary>
@@ -135,8 +150,7 @@ namespace PoseKnight.Presentation.World
             }
         }
 
-        /// <summary>Back to an empty road.</summary>
-        public void Clear()
+        private void Clear()
         {
             _session = null;
             _active.ForEach(PutAway);
@@ -152,8 +166,6 @@ namespace PoseKnight.Presentation.World
             {
                 arrow.Vanish();
             }
-
-            _knight.Stand();
         }
 
         private void Bring(Threat threat)
