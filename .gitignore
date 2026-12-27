@@ -36,6 +36,20 @@ __pycache__/
 sysinfo.txt
 crashlytics-build.properties
 
-# --- Asset Store packages: their licence does not allow the files in a public repository
+# --- Assets: only these folders belong to the repository. Packages from the Asset Store arrive in folders of
+# their own, and their licence does not allow the files in a public repository.
+/game/Assets/*
+!/game/Assets/_PoseKnight/
+!/game/Assets/_PoseKnight.meta
+!/game/Assets/AddressableAssetsData/
+!/game/Assets/AddressableAssetsData.meta
+!/game/Assets/Plugins/
+!/game/Assets/Plugins.meta
+!/game/Assets/ThirdParty/
+!/game/Assets/ThirdParty.meta
 /game/Assets/ThirdParty/*
 !/game/Assets/ThirdParty/README.md
+!/game/Assets/ThirdParty/README.md.meta
+
+# --- Built from the string tables
+/game/Assets/AddressableAssetsData/*/*.bin*
