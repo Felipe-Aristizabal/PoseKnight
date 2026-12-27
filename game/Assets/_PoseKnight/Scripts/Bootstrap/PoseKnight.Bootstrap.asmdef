@@ -1,0 +1,16 @@
+{
+  "name": "PoseKnight.Bootstrap",
+  "rootNamespace": "PoseKnight.Bootstrap",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "PoseKnight.Infrastructure",
+    "PoseKnight.Vision",
+    "PoseKnight.Presentation",
+    "VContainer",
+    "Unity.InferenceEngine",
+    "Unity.Localization",
+    "Unity.ResourceManager"
+  ],
+  "autoReferenced": true
+}
