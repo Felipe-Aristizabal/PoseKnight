@@ -10,9 +10,10 @@ from functools import cached_property
 import numpy as np
 import torch
 
-from poseknight_vision.data.splits import Split
+from poseknight_vision.data.splits import Split, keep_share
 from poseknight_vision.data.tracks import Clip
 from poseknight_vision.evaluation.reactions import ClipWindows, Reactions, react
+from poseknight_vision.evaluation.scoreboard import gather
 from poseknight_vision.recognition.network import MotionNetwork, NetworkRecogniser
 from poseknight_vision.recognition.trigger import TriggerSettings
 from poseknight_vision.training.lessons import learn_clips, learn_moments, learn_to_fill_gaps
@@ -89,6 +90,18 @@ class Classroom:
             rate=None if method.lesson == "none" else self._settings.fine_tuning_rate,
         )
         return Graduate(network, self._validate(network, split)[0])
+
+    def examine(self, method: Method, folds: Sequence[Split], seed: int, share: float = 1.0) -> Reactions:
+        """Train once per fold. Every clip is judged by the network that never saw its person or film.
+
+        ``share`` keeps only a part of the training clips.
+        """
+        parts = []
+        for split in folds:
+            train = keep_share(split.train, self.data.clips, share, seed)
+            graduate = self.teach(method, split, seed, train)
+            parts.append((split.test, self.test(graduate, split.test)))
+        return gather(parts)
 
     def test(self, graduate: Graduate, clips: np.ndarray) -> Reactions:
         return react(self.data, clips, self._ask(graduate.network, clips), graduate.trigger)
