@@ -125,6 +125,15 @@ sha256 = "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741"
 home = "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
 licence = "Apache-2.0"
 
+# Cuts the player out of the room, so that the game never has to show the room.
+[silhouette]
+url = "https://huggingface.co/onnx-community/mediapipe_selfie_segmentation/resolve/main/onnx/model.onnx"
+file = "models/silhouette/selfie.onnx"
+size = 462352
+sha256 = "3241ac4ad8aa35bdaf33946776db29f7c283a413aa0b0dacb9483594b4531aad"
+home = "https://huggingface.co/onnx-community/mediapipe_selfie_segmentation"
+licence = "Apache-2.0"
+
 # Google's own packaging of BlazePose. Only used to check this project's pipeline against the original.
 [mediapipe_full]
 url = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
