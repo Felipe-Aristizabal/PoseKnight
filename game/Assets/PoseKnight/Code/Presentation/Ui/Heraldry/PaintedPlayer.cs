@@ -101,10 +101,10 @@ namespace PoseKnight.Presentation.Ui.Heraldry
             base.OnDestroy();
             if (_own != null)
             {
-                Destroy(_own);
-                Destroy(_measuring);
+                Leftovers.Remove(_own);
+                Leftovers.Remove(_measuring);
                 _measured.Release();
-                Destroy(_measured);
+                Leftovers.Remove(_measured);
             }
         }
 

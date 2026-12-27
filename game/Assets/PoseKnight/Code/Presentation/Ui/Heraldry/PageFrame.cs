@@ -57,7 +57,7 @@ namespace PoseKnight.Presentation.Ui.Heraldry
             base.OnDestroy();
             if (_own != null)
             {
-                Destroy(_own);
+                Leftovers.Remove(_own);
             }
         }
 
