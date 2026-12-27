@@ -1,0 +1,59 @@
+[project]
+name = "poseknight-vision"
+version = "0.1.0"
+description = "The computer-vision study behind PoseKnight: from webcam pixels to sword, shield and bow."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "matplotlib>=3.10",
+    "mediapipe>=1.5",
+    "numpy>=2.1",
+    "onnx>=1.18",
+    "onnxruntime-gpu>=1.32",
+    "onnxscript>=0.7",
+    "opencv-contrib-python>=4.11",
+    "pycocotools>=2.0.10",
+    "pydantic>=2.14",
+    "torch>=2.16",
+    "torchvision>=0.29",
+    "tqdm>=4.67",
+    "trackio>=0.47",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.178",
+    "prek>=0.6",
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "ty>=1.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+# PyPI only carries a CPU build of PyTorch for Windows, so the CUDA build comes from its own index.
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+torchvision = { index = "pytorch-cuda" }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "gpu: needs a CUDA graphics card",
+    "data: needs the downloaded datasets or models",
+]
