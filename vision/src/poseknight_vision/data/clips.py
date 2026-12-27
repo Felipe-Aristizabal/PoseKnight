@@ -42,6 +42,11 @@ class LabelTable:
     lookalikes: frozenset[str]
 
     @staticmethod
+    def without_meaning(labels: Iterable[str]) -> LabelTable:
+        """For clips that only serve as examples of moving people. Their action must not be used."""
+        return LabelTable(dict.fromkeys(labels, Action.IDLE), frozenset())
+
+    @staticmethod
     def read(path: Path, dataset: str) -> LabelTable:
         table = tomllib.loads(path.read_text(encoding="utf-8"))[dataset]
         named = [label for labels in table.values() for label in labels]
