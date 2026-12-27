@@ -9,18 +9,19 @@ namespace PoseKnight.Presentation.Audio
         private const int Voices = 10;
         private const float PitchSpread = 0.06f;
 
-        private readonly Dictionary<SoundCue, SoundSet.Entry> _entries = new Dictionary<SoundCue, SoundSet.Entry>();
+        private readonly Dictionary<SoundCue, SoundSet.Layer[]> _cues = new Dictionary<SoundCue, SoundSet.Layer[]>();
         private readonly List<AudioSource> _voices = new List<AudioSource>(Voices);
         private float _volume = 1f;
         private int _next;
 
+        /// <summary>Without a set the game is silent. The repository has none, because the recordings are not ours.</summary>
         public void Construct(SoundSet set)
         {
             if (set != null)
             {
                 foreach (SoundSet.Entry entry in set.Entries)
                 {
-                    _entries[entry.Cue] = entry;
+                    _cues[entry.Cue] = entry.Layers;
                 }
             }
 
@@ -39,7 +40,7 @@ namespace PoseKnight.Presentation.Audio
 
         public void Play(SoundCue cue)
         {
-            if (!_entries.TryGetValue(cue, out SoundSet.Entry entry) || entry.Clips.Length == 0)
+            if (!_cues.TryGetValue(cue, out SoundSet.Layer[] layers))
             {
                 return;
             }
@@ -47,7 +48,10 @@ namespace PoseKnight.Presentation.Audio
             AudioSource voice = _voices[_next];
             _next = (_next + 1) % Voices;
             voice.pitch = 1f + Random.Range(-PitchSpread, PitchSpread);
-            voice.PlayOneShot(entry.Clips[Random.Range(0, entry.Clips.Length)], entry.Volume * _volume);
+            foreach (SoundSet.Layer layer in layers)
+            {
+                voice.PlayOneShot(layer.Clip, layer.Volume * _volume);
+            }
         }
     }
 }

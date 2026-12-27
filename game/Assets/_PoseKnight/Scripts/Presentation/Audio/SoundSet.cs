@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PoseKnight.Presentation.Audio
 {
-    /// <summary>Which recording belongs to which moment, and the two pieces of music.</summary>
+    /// <summary>Which recordings belong to which moment, and the two pieces of music.</summary>
     [CreateAssetMenu(fileName = "SoundSet", menuName = "PoseKnight/Sound set")]
     public sealed class SoundSet : ScriptableObject
     {
@@ -18,11 +18,18 @@ namespace PoseKnight.Presentation.Audio
 
         public IReadOnlyList<Entry> Entries => _entries;
 
+        /// <summary>All layers play together: a clang and a thud make one blow.</summary>
         [Serializable]
         public struct Entry
         {
             public SoundCue Cue;
-            public AudioClip[] Clips;
+            public Layer[] Layers;
+        }
+
+        [Serializable]
+        public struct Layer
+        {
+            public AudioClip Clip;
             [Range(0f, 1f)] public float Volume;
         }
     }
