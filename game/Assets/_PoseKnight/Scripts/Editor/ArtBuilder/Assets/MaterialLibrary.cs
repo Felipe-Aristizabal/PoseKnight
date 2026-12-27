@@ -24,14 +24,20 @@ namespace PoseKnight.Editor.ArtBuilder.Assets
 
         public Material Glowing { get; }
 
-        /// <summary>Paints a model that brings its own texture.</summary>
+        /// <summary>Our paint for a model that brings its own texture, whatever pipeline it was made for.</summary>
         public static Material For(Material original)
         {
             var paint = new Material(Shader.Find(ShaderName)) { name = original.name };
             string picture = original.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex";
+            string tint = original.HasProperty("_BaseColor") ? "_BaseColor" : "_Color";
             if (original.HasProperty(picture))
             {
                 paint.mainTexture = original.GetTexture(picture);
+            }
+
+            if (original.HasProperty(tint))
+            {
+                paint.color = original.GetColor(tint);
             }
 
             return paint;
