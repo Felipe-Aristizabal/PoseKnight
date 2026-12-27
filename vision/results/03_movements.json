@@ -24,5 +24,18 @@
     "lookalikes": 423,
     "minutes": 149.90111111111113,
     "frames_with_person": 0.925483464538701
+  },
+  "ucf101": {
+    "videos": 1011,
+    "usable": 986,
+    "people_or_films": 25,
+    "per_action": {
+      "idle": 689,
+      "slash": 162,
+      "shoot": 135
+    },
+    "lookalikes": 150,
+    "minutes": 121.97382833333333,
+    "frames_with_person": 0.9386652378035166
   }
 }
