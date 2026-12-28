@@ -55,13 +55,14 @@ namespace PoseKnight.Presentation.UI.Components
         }
 
         /// <summary>The player as the camera sees them, painted, in a helm and with golden arms.</summary>
-        public void ShowPlayer(Texture picture, Texture silhouette, ReadOnlySpan<JointPoint> joints, bool mirrored)
+        public void ShowPlayer(
+            Texture picture, Texture silhouette, ReadOnlySpan<JointPoint> joints, JointPoint head, bool mirrored)
         {
-            _body.Follow(joints, Time.unscaledDeltaTime);
+            _body.Follow(joints, head, Time.unscaledDeltaTime);
             joints = _body.Joints;
             float shape = (float)picture.width / picture.height;
             _player.Show(picture, silhouette, joints, mirrored);
-            _armour.Show(joints, shape, mirrored);
+            _armour.Show(joints, _body.Head, shape, mirrored);
             float shoulders = (joints[(int)BodyJoint.LeftShoulder].X + joints[(int)BodyJoint.RightShoulder].X) * 0.5f;
             Follow((shoulders - (shape * 0.5f)) * (mirrored ? 1f : -1f) * _stage.rect.height);
         }

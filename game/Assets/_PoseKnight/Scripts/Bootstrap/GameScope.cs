@@ -193,7 +193,8 @@ namespace PoseKnight.Bootstrap
                 container.Resolve<SettingsKeeper>(),
                 container.Resolve<ITranslator>(),
                 () => watcher.Picture,
-                () => watcher.Silhouette);
+                () => watcher.Silhouette,
+                () => watcher.Head);
         }
     }
 }

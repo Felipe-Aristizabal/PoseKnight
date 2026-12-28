@@ -13,11 +13,21 @@ namespace PoseKnight.Presentation.UI.Heraldry
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class KnightFigure : MaskableGraphic
     {
+        private const float Quarter = Mathf.PI / 2f;
+
         [SerializeField] private Color _gold = new Color(0.93f, 0.73f, 0.21f);
         [SerializeField] private Color _steel = new Color(0.62f, 0.64f, 0.62f);
         [SerializeField] private Color _ink = new Color(0.114f, 0.075f, 0.055f);
         [SerializeField] private Color _cloth = new Color(0.8f, 0.24f, 0.13f);
         [SerializeField] private float _pen = 5f;
+
+        // The outline of a helm around the middle of the head. It is one high and wide from the middle to its side.
+        private static readonly Vector2[] HelmOutline =
+        {
+            new Vector2(-0.95f, 1.25f), new Vector2(-0.55f, 1.62f), new Vector2(0.55f, 1.62f), new Vector2(0.95f, 1.25f),
+            new Vector2(1.02f, -0.55f), new Vector2(0.62f, -1.25f), new Vector2(0f, -1.5f), new Vector2(-0.62f, -1.25f),
+            new Vector2(-1.02f, -0.55f),
+        };
 
         // Arms hanging down, as seen in a mirror.
         private static readonly Vector2[] Resting =
@@ -27,6 +37,8 @@ namespace PoseKnight.Presentation.UI.Heraldry
         };
 
         private bool _isEmpty;
+        private Vector2 _head;
+        private bool _seesHead;
         private readonly Vector2[] _joints = new Vector2[7];
         private readonly bool[] _seen = new bool[7];
         private readonly InkMesh _drawing = new InkMesh();
@@ -36,19 +48,17 @@ namespace PoseKnight.Presentation.UI.Heraldry
         /// Shows a body. The points are measured in heights of the picture with y pointing down, the graphic is as high
         /// as the picture and its middle is the middle of the picture.
         /// </summary>
-        public void Show(ReadOnlySpan<JointPoint> body, float shape, bool mirrored)
+        public void Show(ReadOnlySpan<JointPoint> body, JointPoint head, float shape, bool mirrored)
         {
             _isEmpty = false;
             for (int i = 0; i < _joints.Length; i++)
             {
                 _seen[i] = i < body.Length && body[i].IsSure;
-                if (_seen[i])
-                {
-                    float x = (body[i].X - shape * 0.5f) * (mirrored ? -1f : 1f);
-                    _joints[i] = new Vector2(x, 0.5f - body[i].Y);
-                }
+                _joints[i] = Upright(body[i], shape, mirrored);
             }
 
+            _seesHead = head.IsSure;
+            _head = Upright(head, shape, mirrored);
             SetVerticesDirty();
         }
 
@@ -58,12 +68,15 @@ namespace PoseKnight.Presentation.UI.Heraldry
             _isEmpty = true;
             Resting.CopyTo(_joints, 0);
             Array.Fill(_seen, true);
+            _seesHead = true;
+            _head = Resting[(int)BodyJoint.Nose];
             SetVerticesDirty();
         }
 
         public void Hide()
         {
             Array.Clear(_seen, 0, _seen.Length);
+            _seesHead = false;
             SetVerticesDirty();
         }
 
@@ -85,9 +98,9 @@ namespace PoseKnight.Presentation.UI.Heraldry
                 Tabard(left, right, width);
             }
 
-            if (Sees(BodyJoint.Nose))
+            if (_seesHead)
             {
-                Helm(At(BodyJoint.Nose), left, right, width);
+                Helm(At(_head), Sees(BodyJoint.Nose) ? At(BodyJoint.Nose) : At(_head), (left + right) * 0.5f, width * 0.36f);
             }
 
             Arm(BodyJoint.LeftShoulder, BodyJoint.LeftElbow, BodyJoint.LeftWrist, width);
@@ -101,8 +114,18 @@ namespace PoseKnight.Presentation.UI.Heraldry
 
         private Vector2 At(BodyJoint joint)
         {
+            return At(_joints[(int)joint]);
+        }
+
+        private Vector2 At(Vector2 place)
+        {
             Rect picture = rectTransform.rect;
-            return picture.center + (_joints[(int)joint] * picture.height);
+            return picture.center + (place * picture.height);
+        }
+
+        private static Vector2 Upright(JointPoint point, float shape, bool mirrored)
+        {
+            return new Vector2((point.X - shape * 0.5f) * (mirrored ? -1f : 1f), 0.5f - point.Y);
         }
 
         private void Arm(BodyJoint shoulder, BodyJoint elbow, BodyJoint wrist, float width)
@@ -183,50 +206,63 @@ namespace PoseKnight.Presentation.UI.Heraldry
             _drawing.Fill(_shape, Shade(metal, 0.74f));
         }
 
-        private void Helm(Vector2 nose, Vector2 left, Vector2 right, float width)
+        // The helm turns with the head: whatever is on its front moves aside, as on a real one.
+        private void Helm(Vector2 middle, Vector2 nose, Vector2 neck, float size)
         {
-            Vector2 neck = (left + right) * 0.5f;
-            Vector2 up = (nose - neck).normalized;
-            up = Vector2.Lerp(up, Vector2.up, 0.35f).normalized;
+            Vector2 up = Vector2.Lerp((middle - neck).normalized, Vector2.up, 0.35f).normalized;
             var side = new Vector2(up.y, -up.x);
-            float s = width * 0.36f;
-            Vector2 P(float x, float y) => nose + side * (x * s) + up * (y * s);
+            float ridge = Mathf.Clamp(Vector2.Dot(nose - middle, side) / size, -0.9f, 0.9f);
+            float turn = Mathf.Asin(ridge);
+            Vector2 P(float x, float y) => middle + (side * (x * size)) + (up * (y * size));
+            Vector2 Front(float x, float y) => P(Mathf.Sin(Mathf.Clamp(Mathf.Asin(x) + turn, -Quarter, Quarter)), y);
 
             _shape.Clear();
-            _shape.Add(P(-0.95f, 1.25f));
-            _shape.Add(P(-0.55f, 1.62f));
-            _shape.Add(P(0.55f, 1.62f));
-            _shape.Add(P(0.95f, 1.25f));
-            _shape.Add(P(1.02f, -0.55f));
-            _shape.Add(P(0.62f, -1.25f));
-            _shape.Add(P(0f, -1.5f));
-            _shape.Add(P(-0.62f, -1.25f));
-            _shape.Add(P(-1.02f, -0.55f));
+            foreach (Vector2 corner in HelmOutline)
+            {
+                _shape.Add(P(corner.x, corner.y));
+            }
+
             _drawing.Contour(_shape);
             _drawing.Fill(_shape, _steel);
 
             // The side away from the light, then the sights: a slit for each eye and holes to breathe.
-            _shape.Clear();
-            _shape.Add(P(0f, 1.62f));
-            _shape.Add(P(0.55f, 1.62f));
-            _shape.Add(P(0.95f, 1.25f));
-            _shape.Add(P(1.02f, -0.55f));
-            _shape.Add(P(0.62f, -1.25f));
-            _shape.Add(P(0f, -1.5f));
+            RightOf(ridge, HelmOutline, P);
             _drawing.Fill(_shape, Shade(_steel, 0.76f));
-            Box(P, -0.16f, 0.16f, -1.38f, 1.60f, _gold);
+            Box(Front, -0.16f, 0.16f, -1.36f, 1.60f, _gold);
             Box(P, -0.97f, 0.97f, 0.12f, 0.62f, _gold);
-            Box(P, -0.84f, -0.12f, 0.24f, 0.46f, _ink);
-            Box(P, 0.12f, 0.84f, 0.24f, 0.46f, _ink);
+            Box(Front, -0.84f, -0.12f, 0.24f, 0.46f, _ink);
+            Box(Front, 0.12f, 0.84f, 0.24f, 0.46f, _ink);
             for (int row = 0; row < 3; row++)
             {
                 for (int hole = 0; hole < 2; hole++)
                 {
                     float x = 0.36f + hole * 0.28f;
                     float y = -0.22f - row * 0.3f;
-                    Box(P, x - 0.06f, x + 0.06f, y - 0.06f, y + 0.06f, _ink);
-                    Box(P, -x - 0.06f, -x + 0.06f, y - 0.06f, y + 0.06f, _ink);
+                    Box(Front, x - 0.06f, x + 0.06f, y - 0.06f, y + 0.06f, _ink);
+                    Box(Front, -x - 0.06f, -x + 0.06f, y - 0.06f, y + 0.06f, _ink);
                 }
+            }
+        }
+
+        // The part of an outline that lies to the right of an upright line.
+        private void RightOf(float line, Vector2[] outline, Func<float, float, Vector2> place)
+        {
+            _shape.Clear();
+            Vector2 before = outline[outline.Length - 1];
+            foreach (Vector2 corner in outline)
+            {
+                if ((before.x > line) != (corner.x > line))
+                {
+                    float share = (line - before.x) / (corner.x - before.x);
+                    _shape.Add(place(line, Mathf.Lerp(before.y, corner.y, share)));
+                }
+
+                if (corner.x > line)
+                {
+                    _shape.Add(place(corner.x, corner.y));
+                }
+
+                before = corner;
             }
         }
 

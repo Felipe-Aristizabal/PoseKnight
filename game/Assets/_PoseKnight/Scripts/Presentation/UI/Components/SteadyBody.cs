@@ -11,26 +11,30 @@ namespace PoseKnight.Presentation.UI.Components
     {
         private const float PatienceSeconds = 0.3f;
 
-        private readonly JointPoint[] _joints = new JointPoint[MotionWindow.JointCount];
-        private readonly float[] _lostSeconds = new float[MotionWindow.JointCount];
+        // The head is kept behind the joints.
+        private readonly JointPoint[] _points = new JointPoint[MotionWindow.JointCount + 1];
+        private readonly float[] _lostSeconds = new float[MotionWindow.JointCount + 1];
 
-        public ReadOnlySpan<JointPoint> Joints => _joints;
+        public ReadOnlySpan<JointPoint> Joints => _points.AsSpan(0, MotionWindow.JointCount);
 
-        public void Follow(ReadOnlySpan<JointPoint> body, float deltaSeconds)
+        public JointPoint Head => _points[MotionWindow.JointCount];
+
+        public void Follow(ReadOnlySpan<JointPoint> joints, JointPoint head, float deltaSeconds)
         {
-            for (int i = 0; i < _joints.Length; i++)
+            for (int i = 0; i < _points.Length; i++)
             {
-                _lostSeconds[i] = body[i].IsSure ? 0f : _lostSeconds[i] + deltaSeconds;
-                if (body[i].IsSure || _lostSeconds[i] > PatienceSeconds)
+                JointPoint seen = i < joints.Length ? joints[i] : head;
+                _lostSeconds[i] = seen.IsSure ? 0f : _lostSeconds[i] + deltaSeconds;
+                if (seen.IsSure || _lostSeconds[i] > PatienceSeconds)
                 {
-                    _joints[i] = body[i];
+                    _points[i] = seen;
                 }
             }
         }
 
         public void Forget()
         {
-            Array.Clear(_joints, 0, _joints.Length);
+            Array.Clear(_points, 0, _points.Length);
             Array.Clear(_lostSeconds, 0, _lostSeconds.Length);
         }
     }

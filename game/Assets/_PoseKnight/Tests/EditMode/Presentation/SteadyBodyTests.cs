@@ -14,20 +14,21 @@ namespace PoseKnight.Tests.EditMode.Presentation
         {
             var steady = new SteadyBody();
 
-            steady.Follow(Body(0.2f, 0.9f), Picture);
-            steady.Follow(Body(0.4f, 0.9f), Picture);
+            Follow(steady, 0.2f, 0.9f);
+            Follow(steady, 0.4f, 0.9f);
 
             Assert.That(steady.Joints[0].X, Is.EqualTo(0.4f));
+            Assert.That(steady.Head.X, Is.EqualTo(0.4f));
         }
 
         [Test]
         public void KeepsAJointThroughAShortGap()
         {
             var steady = new SteadyBody();
-            steady.Follow(Body(0.2f, 0.9f), Picture);
+            Follow(steady, 0.2f, 0.9f);
 
-            steady.Follow(Body(0.8f, 0.1f), Picture);
-            steady.Follow(Body(0.8f, 0.1f), Picture);
+            Follow(steady, 0.8f, 0.1f);
+            Follow(steady, 0.8f, 0.1f);
 
             Assert.That(steady.Joints[0].X, Is.EqualTo(0.2f));
             Assert.That(steady.Joints[0].IsSure);
@@ -37,11 +38,11 @@ namespace PoseKnight.Tests.EditMode.Presentation
         public void GivesUpAJointThatStaysAway()
         {
             var steady = new SteadyBody();
-            steady.Follow(Body(0.2f, 0.9f), Picture);
+            Follow(steady, 0.2f, 0.9f);
 
             for (int i = 0; i < 12; i++)
             {
-                steady.Follow(Body(0.8f, 0.1f), Picture);
+                Follow(steady, 0.8f, 0.1f);
             }
 
             Assert.That(steady.Joints[0].IsSure, Is.False);
@@ -51,17 +52,18 @@ namespace PoseKnight.Tests.EditMode.Presentation
         public void ShowsNothingOfTheLastPlayerToTheNextOne()
         {
             var steady = new SteadyBody();
-            steady.Follow(Body(0.2f, 0.9f), Picture);
+            Follow(steady, 0.2f, 0.9f);
 
             steady.Forget();
-            steady.Follow(Body(0.8f, 0.1f), Picture);
+            Follow(steady, 0.8f, 0.1f);
 
             Assert.That(steady.Joints[0].IsSure, Is.False);
         }
 
-        private static JointPoint[] Body(float x, float certainty)
+        private static void Follow(SteadyBody steady, float x, float certainty)
         {
-            return Enumerable.Repeat(new JointPoint(x, 0.5f, certainty), MotionWindow.JointCount).ToArray();
+            var point = new JointPoint(x, 0.5f, certainty);
+            steady.Follow(Enumerable.Repeat(point, MotionWindow.JointCount).ToArray(), point, Picture);
         }
     }
 }

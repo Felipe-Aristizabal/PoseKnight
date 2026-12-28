@@ -21,6 +21,7 @@ namespace PoseKnight.Presentation.UI.Presenters
         private readonly ITranslator _texts;
         private readonly Func<Texture> _picture;
         private readonly Func<Texture> _silhouette;
+        private readonly Func<JointPoint> _head;
 
         private PlayerAction _shown;
         private float _left;
@@ -33,7 +34,8 @@ namespace PoseKnight.Presentation.UI.Presenters
             SettingsKeeper settings,
             ITranslator texts,
             Func<Texture> picture,
-            Func<Texture> silhouette)
+            Func<Texture> silhouette,
+            Func<JointPoint> head)
         {
             _panel = panel;
             _camera = camera;
@@ -42,6 +44,7 @@ namespace PoseKnight.Presentation.UI.Presenters
             _texts = texts;
             _picture = picture;
             _silhouette = silhouette;
+            _head = head;
             panel.TurnOnClicked += () => camera.TurnOn(settings.Current.CameraName);
             panel.TurnOffClicked += camera.TurnOff;
             camera.StateChanged += ShowState;
@@ -61,7 +64,7 @@ namespace PoseKnight.Presentation.UI.Presenters
             _panel.ShowProbabilities(_body.Probabilities);
             if (_body.SeesPlayer)
             {
-                _panel.ShowPlayer(_picture(), _silhouette(), _body.Body, _settings.Current.MirrorView);
+                _panel.ShowPlayer(_picture(), _silhouette(), _body.Body, _head(), _settings.Current.MirrorView);
                 ShowMove("camera.ready");
             }
             else
