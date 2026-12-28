@@ -13,8 +13,6 @@ namespace PoseKnight.Presentation.UI.Heraldry
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class KnightFigure : MaskableGraphic
     {
-        private const float Unsure = 0.3f;
-
         [SerializeField] private Color _gold = new Color(0.93f, 0.73f, 0.21f);
         [SerializeField] private Color _steel = new Color(0.62f, 0.64f, 0.62f);
         [SerializeField] private Color _ink = new Color(0.114f, 0.075f, 0.055f);
@@ -43,7 +41,7 @@ namespace PoseKnight.Presentation.UI.Heraldry
             _isEmpty = false;
             for (int i = 0; i < _joints.Length; i++)
             {
-                _seen[i] = i < body.Length && body[i].Visibility >= Unsure;
+                _seen[i] = i < body.Length && body[i].IsSure;
                 if (_seen[i])
                 {
                     float x = (body[i].X - shape * 0.5f) * (mirrored ? -1f : 1f);

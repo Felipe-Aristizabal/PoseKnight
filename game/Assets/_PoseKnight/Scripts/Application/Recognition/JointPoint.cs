@@ -6,6 +6,8 @@ namespace PoseKnight.Application.Recognition
     /// </summary>
     public readonly struct JointPoint
     {
+        private const float Guess = 0.3f;
+
         public JointPoint(float x, float y, float visibility)
         {
             X = x;
@@ -20,6 +22,9 @@ namespace PoseKnight.Application.Recognition
 
         /// <summary>From 0 to 1.</summary>
         public float Visibility { get; }
+
+        /// <summary>False if the pose model is only guessing. The study draws the line at the same place.</summary>
+        public bool IsSure => Visibility > Guess;
 
         public static JointPoint Lerp(JointPoint from, JointPoint to, float weight)
         {

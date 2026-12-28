@@ -16,7 +16,6 @@ namespace PoseKnight.Vision.Pose
         /// <summary>Across, down and certainty of a point.</summary>
         public const int ValuesPerPoint = 3;
 
-        private const float Visible = 0.3f;
         private const float Margin = 1.35f;
         private const int FewestPoints = 3;
 
@@ -52,7 +51,7 @@ namespace PoseKnight.Vision.Pose
             for (int point = 0; point < PointCount; point++)
             {
                 JointPoint place = Place(answer, region, point);
-                if (place.Visibility > Visible)
+                if (place.IsSure)
                 {
                     left = Math.Min(left, place.X);
                     right = Math.Max(right, place.X);
@@ -70,7 +69,7 @@ namespace PoseKnight.Vision.Pose
             for (int joint = 0; joint < JointPoints.Length; joint++)
             {
                 joints[joint] = Place(answer, region, JointPoints[joint]);
-                hasBody |= joints[joint].Visibility > Visible;
+                hasBody |= joints[joint].IsSure;
             }
 
             return hasBody;

@@ -56,8 +56,8 @@ namespace PoseKnight.Presentation.UI.Heraldry
             }
 
             bool known = joints.Length > 0
-                && joints[(int)BodyJoint.LeftShoulder].Visibility > 0.3f
-                && joints[(int)BodyJoint.RightShoulder].Visibility > 0.3f;
+                && joints[(int)BodyJoint.LeftShoulder].IsSure
+                && joints[(int)BodyJoint.RightShoulder].IsSure;
             var layout = new Vector4(shape, known ? 1f : 0f);
             Tell(_measuring, silhouette, layout);
             Tell(_own, silhouette, layout);
