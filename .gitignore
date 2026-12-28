@@ -51,5 +51,8 @@ crashlytics-build.properties
 !/game/Assets/ThirdParty/README.md
 !/game/Assets/ThirdParty/README.md.meta
 
-# --- Built from the string tables
+# --- Written into the project by every build of the string tables
 /game/Assets/AddressableAssetsData/*/*.bin*
+/game/Assets/AddressableAssetsData/Windows.meta
+/game/Assets/AddressableAssetsData/Windows/
+/game/Assets/AddressableAssetsData/link.xml*
