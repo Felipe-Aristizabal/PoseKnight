@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 from matplotlib.figure import Figure
 
-from poseknight_vision.charts.style import (
+from poseknight_vision.report.style import (
     BILLET,
     CHOSEN,
     LOZENGE,

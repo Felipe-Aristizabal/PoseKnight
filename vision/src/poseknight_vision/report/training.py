@@ -9,7 +9,7 @@ from matplotlib.axes import Axes
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 
-from poseknight_vision.charts.style import (
+from poseknight_vision.report.style import (
     BILLET,
     CHOSEN,
     INK,
