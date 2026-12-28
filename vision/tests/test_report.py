@@ -5,7 +5,7 @@ import pytest
 from matplotlib.figure import Figure
 from matplotlib.text import Text
 
-from poseknight_vision.report import pose, tables, training
+from poseknight_vision.report import mistakes, pose, tables, training
 from poseknight_vision.report.style import pigments, save
 
 GAME = {"method": "masked_first"}
@@ -38,6 +38,26 @@ def amounts() -> dict[str, Any]:
     return {"clips": 3390, "runs": runs}
 
 
+def classes() -> dict[str, Any]:
+    names = {
+        "utd_mhad": {"slash": "swipe to the right", "block": "cross the arms", "idle": "circle in the air"},
+        "hmdb51": {"slash": "swing baseball", "shoot": "shoot bow", "idle": "brush hair"},
+        "ucf101": {"slash": "tennis swing", "shoot": "archery", "idle": "boxing speed bag"},
+    }
+    rows = [
+        {
+            "collection": c,
+            "title": title,
+            "move": move,
+            "right": [0.6, 0.3, 1.0],
+            "first_reactions": [0.6, 0.4, 0, 0],
+        }
+        for c, moves in names.items()
+        for move, title in moves.items()
+    ]
+    return {"classes": rows, "swings_in_films": [{"right": [0.5, 0.3, 0.95]}] * 3}
+
+
 def pictures() -> dict[str, Any]:
     levels = {"dim light": [0.15, 0.05, 0.015], "motion blur": [0.02, 0.05, 0.1]}
     levels |= {"compression": [25, 10, 4], "low resolution": [160, 96, 56]}
@@ -51,14 +71,15 @@ def draw(name: str) -> Figure:
     unseen = {**a_test(), "pixels_or_points": points["recognisers"]}
     return {
         "kinds": lambda: training.kinds_of_training(a_test(), a_test(), GAME),
-        "mistakes": lambda: training.mistakes(a_test(), a_test(), GAME),
+        "mistakes": lambda: mistakes.confusions(a_test(), a_test(), GAME),
+        "reasons": lambda: mistakes.reasons(classes()),
         "amount": lambda: training.amount_of_data(amounts()),
         "pixels": lambda: training.pixels_or_points(points, unseen),
         "pictures": lambda: pose.picture_quality(pictures()),
     }[name]()
 
 
-@pytest.mark.parametrize("name", ["kinds", "mistakes", "amount", "pixels", "pictures"])
+@pytest.mark.parametrize("name", ["kinds", "mistakes", "reasons", "amount", "pixels", "pictures"])
 def test_every_word_is_on_the_paper_and_on_no_other(name: str) -> None:
     with pigments():
         figure = draw(name)

@@ -1,21 +1,16 @@
-"""Which kind of training is best, and where the best one still fails."""
+"""Which kind of training is best, and what else helps."""
 
 from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
-from matplotlib.axes import Axes
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 
 from poseknight_vision.report.style import (
     BILLET,
     CHOSEN,
-    INK,
     NOTE,
     OTHER,
-    PAPER,
     ROUNDEL,
     THIRD,
     key,
@@ -28,9 +23,6 @@ from poseknight_vision.report.style import (
     span,
     write,
 )
-
-MOVES = ("Nothing", "Sword", "Shield", "Bow")
-WASH = LinearSegmentedColormap.from_list("wash", ["#E8DFC8", "#8FA9C2", OTHER])
 
 
 def kinds_of_training(known: dict[str, Any], unseen: dict[str, Any], game: dict[str, Any]) -> Figure:
@@ -121,44 +113,3 @@ def amount_of_data(results: dict[str, Any]) -> Figure:
         for place in zip(x, y, strict=True):
             mark(axes, *place, colour, shape)
     return figure
-
-
-def mistakes(known: dict[str, Any], unseen: dict[str, Any], game: dict[str, Any]) -> Figure:
-    """What the game did when a person did something else."""
-    figure = page(
-        5.4,
-        "The weak points: missed swings, bows taken for swords",
-        "What the game did first in each clip, in percent of the clips with that move.",
-    )
-    tests = [(known, "New people and films"), (unseen, "A whole new collection")]
-    for column, (test, title) in enumerate(tests):
-        axes = panel(figure, 1.5 + column * 4.65, 1.9, 3.4, 2.6, title)
-        _shares(axes, np.array(test["recognisers"][game["method"]]["confusion"], dtype=float))
-        axes.set_xlabel("What the knight did")
-        if column == 0:
-            axes.set_ylabel("What the person did", labelpad=60)
-    return figure
-
-
-def _readable_on(share: float) -> str:
-    """White where the wash is dark. Both are at least 4.5 times lighter or darker than what is under them."""
-    return PAPER if share > 78 else INK
-
-
-def _shares(axes: Axes, table: np.ndarray) -> None:
-    clips = table.sum(axis=1, keepdims=True)
-    shares = np.divide(100 * table, clips, out=np.full_like(table, np.nan), where=clips > 0)
-    axes.imshow(np.ma.masked_invalid(shares), cmap=WASH, vmin=0, vmax=100, aspect="auto")
-    axes.set_xticks(range(len(MOVES)), MOVES)
-    axes.tick_params(axis="x", colors=INK)
-    name_rows(axes, dict(enumerate(MOVES)))
-    axes.set_xticks(np.arange(len(MOVES) + 1) - 0.5, minor=True)
-    axes.set_yticks(np.arange(len(MOVES) + 1) - 0.5, minor=True)
-    axes.grid(which="minor", color=PAPER, linewidth=3)
-    axes.tick_params(which="minor", length=0)
-    axes.spines["bottom"].set_visible(False)
-    for (row, column), share in np.ndenumerate(shares):
-        if np.isfinite(share):
-            write(axes, column, row, f"{share:.0f}", _readable_on(share))
-        elif column == 0:
-            write(axes, 1.5, row, "no clips with this move", NOTE)
