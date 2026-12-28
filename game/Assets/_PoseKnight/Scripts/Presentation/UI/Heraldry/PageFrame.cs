@@ -14,7 +14,7 @@ namespace PoseKnight.Presentation.UI.Heraldry
         private static readonly int BandId = Shader.PropertyToID("_Band");
 
         [SerializeField] private float _width = 40f;
-        [SerializeField] private float _lozenge = 46f;
+        [SerializeField] private float _lozenge = 48f;
 
         private Material _own;
 

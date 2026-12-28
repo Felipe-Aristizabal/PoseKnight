@@ -15,8 +15,8 @@ namespace PoseKnight.Presentation.UI.Components
     {
         private const float Seconds = 0.14f;
         private const float Height = 92f;
-        private const float ChosenHeight = 118f;
-        private const float BeforeWords = 70f;
+        private const float ChosenHeight = 120f;
+        private const float BeforeWords = 72f;
         private const float BehindWords = 76f;
 
         [SerializeField] private UiTheme _theme;
