@@ -17,6 +17,7 @@ from poseknight_vision.report.style import (
     OTHER,
     PAPER,
     ROUNDEL,
+    THIRD,
     key,
     label,
     mark,
@@ -93,10 +94,10 @@ def amount_of_data(results: dict[str, Any]) -> Figure:
     """How the score grows with the number of real clips, for one kind of training per line."""
     runs = list(results["runs"].values())
     methods = list(dict.fromkeys(run["method"] for run in runs))
-    looks = dict(zip(methods, [(CHOSEN, ROUNDEL), (OTHER, BILLET)], strict=True))
+    looks = dict(zip(methods, [(OTHER, ROUNDEL), (THIRD, BILLET)], strict=True))
     figure = page(
         5.2,
-        "Every doubling of the clips still helps",
+        "More real clips keep helping",
         "Macro-F1 with its 95 % interval on new people and films.",
     )
     names = {run["method"]: run["title"] for run in runs}
