@@ -65,17 +65,18 @@ namespace PoseKnight.Vision.Pose
             }
 
             _isDisposed = true;
+            UnityEngine.Object.Destroy(_cutOut);
             if (!IsBusy)
             {
                 Release();
             }
         }
 
+        // Waits for the last answer, which can arrive after the game was stopped.
         private void Release()
         {
             _worker.Dispose();
             _input.Dispose();
-            UnityEngine.Object.Destroy(_cutOut);
         }
     }
 }
