@@ -8,6 +8,7 @@
     "PoseKnight.Vision",
     "PoseKnight.Presentation",
     "Unity.InferenceEngine",
+    "Unity.Localization",
     "Unity.TextMeshPro",
     "UnityEngine.UI",
     "UnityEngine.TestRunner",
