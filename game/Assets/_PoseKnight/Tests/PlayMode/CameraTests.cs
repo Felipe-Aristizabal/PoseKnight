@@ -2,12 +2,15 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using PoseKnight.Application.Navigation;
 using PoseKnight.Application.Ports;
 using PoseKnight.Tests.PlayMode.Support;
 using PoseKnight.Vision.Webcam;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using VContainer;
 
 namespace PoseKnight.Tests.PlayMode
@@ -20,6 +23,20 @@ namespace PoseKnight.Tests.PlayMode
     public sealed class CameraTests : RunningGame
     {
         private PictureCamera _camera;
+
+        [UnityTest]
+        public IEnumerator TheCameraIsOffUntilThePlayerTurnsItOn()
+        {
+            Assert.That(_camera.State, Is.EqualTo(CameraState.Off));
+
+            yield return Keyboard.Tap(Key.Enter);
+            yield return Until(() => Flow.State == GameState.Running, "the run", 5f);
+            yield return Seconds(1f);
+            Assert.That(_camera.State, Is.EqualTo(CameraState.Off));
+
+            Pages.Standard.GetComponentsInChildren<Button>().Single().onClick.Invoke();
+            Assert.That(_camera.State, Is.EqualTo(CameraState.On));
+        }
 
         [UnityTest]
         public IEnumerator OnlyTheArcherWhoDrawsTheBowShoots()
