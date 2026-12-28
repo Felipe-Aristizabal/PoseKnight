@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -34, y: 0}
+  m_AnchoredPosition: {x: -36, y: 0}
   m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2349303773877100115
@@ -86,7 +86,6 @@ GameObject:
   - component: {fileID: 293370123436380269}
   - component: {fileID: 235578642845971454}
   - component: {fileID: 2094286862414900537}
-  - component: {fileID: 607398774087394375}
   - component: {fileID: 1748668037597223492}
   - component: {fileID: 6686366067708098497}
   m_Layer: 5
@@ -112,8 +111,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 15, y: 2}
-  m_SizeDelta: {x: -110, y: 4}
+  m_AnchoredPosition: {x: 36, y: 0}
+  m_SizeDelta: {x: -72, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &235578642845971454
 CanvasRenderer:
@@ -178,7 +177,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -215,21 +214,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &607398774087394375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 780340399221532175}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18bcae97c913ddc4a80a0fce868432cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
-  _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _lettering: 3
-  _pigment: 14
 --- !u!114 &1748668037597223492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,7 +306,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 332.65, y: 92}
+  m_SizeDelta: {x: 334.65, y: 92}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6191591489316640230
 MonoBehaviour:
@@ -339,7 +323,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 332.65
+  m_PreferredWidth: 334.65
   m_PreferredHeight: 92
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -431,7 +415,6 @@ GameObject:
   - component: {fileID: 5896825451306531436}
   - component: {fileID: 6055528635790715030}
   - component: {fileID: 1402677033723879308}
-  - component: {fileID: 98405916912846157}
   - component: {fileID: 5820894660326393073}
   m_Layer: 5
   m_Name: Cloth
@@ -496,21 +479,6 @@ MonoBehaviour:
   _border: 0
   _waves: 7
   _shift: 0
---- !u!114 &98405916912846157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3126921479701116399}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbe51330e322db944aff17c3651c0135, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedColor
-  _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _pigment: 0
-  _second: 11
 --- !u!114 &5820894660326393073
 MonoBehaviour:
   m_ObjectHideFlags: 0

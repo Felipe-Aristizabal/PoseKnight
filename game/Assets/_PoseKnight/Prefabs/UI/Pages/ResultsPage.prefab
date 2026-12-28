@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -3, y: 6}
-  m_SizeDelta: {x: -174, y: 12}
+  m_AnchoredPosition: {x: 36, y: 0}
+  m_SizeDelta: {x: -72, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5343095473801224098
 CanvasRenderer:
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -154,6 +154,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 0
   _pigment: 2
+  _size: 1
 --- !u!114 &2883035683908987278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,12 +199,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 78, y: -70}
-  m_SizeDelta: {x: 84, y: 84}
+  m_AnchoredPosition: {x: 68, y: -60}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4831098387713264944
 CanvasRenderer:
@@ -255,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f9bc411814ecd04eab7124b38b006cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothCharge
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &1581808315116354356
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,13 +286,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8206055572879359708}
+  - {fileID: 3975195655220406518}
   m_Father: {fileID: 1613083103439257106}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 590, y: 262}
+  m_SizeDelta: {x: 592, y: 248}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &141774441694132555
 MonoBehaviour:
@@ -308,8 +309,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 590
-  m_PreferredHeight: 262
+  m_PreferredWidth: 592
+  m_PreferredHeight: 248
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -350,8 +351,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 158, y: -118}
-  m_SizeDelta: {x: 860, y: 214}
+  m_AnchoredPosition: {x: 160, y: -120}
+  m_SizeDelta: {x: 856, y: 216}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8596574934446245484
 CanvasRenderer:
@@ -418,6 +419,237 @@ MonoBehaviour:
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.Unfurling
   _fastening: 0
   _delay: 0.2
+--- !u!1 &2008056229420018657
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 32666080064183416}
+  - component: {fileID: 1855382689258753100}
+  - component: {fileID: 7175431114484026690}
+  - component: {fileID: 388971706003424376}
+  - component: {fileID: 7913494752733565033}
+  m_Layer: 5
+  m_Name: Words
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &32666080064183416
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008056229420018657}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2007904598103397383}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1855382689258753100
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008056229420018657}
+  m_CullTransparentMesh: 1
+--- !u!114 &7175431114484026690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008056229420018657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Gules, a chevron between three swords argent
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+  m_sharedMaterial: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.11372549, g: 0.07450981, b: 0.05490196, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 38
+  m_fontSizeBase: 38
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 4096
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: -25
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &388971706003424376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008056229420018657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18bcae97c913ddc4a80a0fce868432cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
+  _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
+  _lettering: 7
+  _pigment: 14
+  _size: 1
+--- !u!114 &7913494752733565033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008056229420018657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: 472
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+--- !u!1 &2180936998499766252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3720114372377883064}
+  - component: {fileID: 8531523204169319593}
+  m_Layer: 5
+  m_Name: Break
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3720114372377883064
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2180936998499766252}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1613083103439257106}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8531523204169319593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2180936998499766252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: 0
+  m_PreferredHeight: 0
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
 --- !u!1 &2484372626240806998
 GameObject:
   m_ObjectHideFlags: 0
@@ -451,12 +683,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 36, y: -126}
-  m_SizeDelta: {x: 330, y: 56}
+  m_AnchoredPosition: {x: 32, y: -112}
+  m_SizeDelta: {x: 320, y: 52}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8164008954170357644
 CanvasRenderer:
@@ -521,7 +753,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -573,6 +805,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 6
   _pigment: 14
+  _size: 1
 --- !u!114 &471170301818424011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585,7 +818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!114 &6745067706930125039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -658,7 +891,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6392094770352108568}
+  - {fileID: 5546792371154553210}
   m_Father: {fileID: 3887201188767998852}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -763,12 +996,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 480, y: -66}
-  m_SizeDelta: {x: 110, y: 70}
+  m_AnchoredPosition: {x: 488, y: -60}
+  m_SizeDelta: {x: 88, y: 72}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4756368423057860933
 CanvasRenderer:
@@ -829,11 +1062,11 @@ MonoBehaviour:
   m_fontSizeBase: 62
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 36
+  m_fontSizeMin: 40
   m_fontSizeMax: 62
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -885,6 +1118,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 3
   _pigment: 14
+  _size: 1
 --- !u!114 &610134444069123350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,7 +1131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &5358700882454817669
 GameObject:
   m_ObjectHideFlags: 0
@@ -930,12 +1164,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 128, y: -66}
-  m_SizeDelta: {x: 110, y: 70}
+  m_AnchoredPosition: {x: 120, y: -60}
+  m_SizeDelta: {x: 88, y: 72}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2927196105651322188
 CanvasRenderer:
@@ -996,11 +1230,11 @@ MonoBehaviour:
   m_fontSizeBase: 62
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 36
+  m_fontSizeMin: 40
   m_fontSizeMax: 62
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1052,6 +1286,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 3
   _pigment: 14
+  _size: 1
 --- !u!114 &368040186439458649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1064,7 +1299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &5646157909453557045
 GameObject:
   m_ObjectHideFlags: 0
@@ -1097,12 +1332,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 304, y: -66}
-  m_SizeDelta: {x: 110, y: 70}
+  m_AnchoredPosition: {x: 304, y: -60}
+  m_SizeDelta: {x: 88, y: 72}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5081789808696003944
 CanvasRenderer:
@@ -1163,11 +1398,11 @@ MonoBehaviour:
   m_fontSizeBase: 62
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 36
+  m_fontSizeMin: 40
   m_fontSizeMax: 62
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1219,6 +1454,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 3
   _pigment: 14
+  _size: 1
 --- !u!114 &2933802090095474426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1231,7 +1467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &5660756445020712042
 GameObject:
   m_ObjectHideFlags: 0
@@ -1266,8 +1502,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1066, y: -590}
-  m_SizeDelta: {x: 400, y: 436}
+  m_AnchoredPosition: {x: 1080, y: -560}
+  m_SizeDelta: {x: 368, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6729664556562100408
 CanvasRenderer:
@@ -1300,7 +1536,7 @@ MonoBehaviour:
   _ink: {r: 0.114, g: 0.075, b: 0.055, a: 1}
   _rim: {r: 0.95, g: 0.93, b: 0.86, a: 1}
   _pen: 7
---- !u!1 &6753166848254921765
+--- !u!1 &6105397643105768650
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1308,11 +1544,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8206055572879359708}
-  - component: {fileID: 8734793672385732470}
-  - component: {fileID: 1395842925395323735}
-  - component: {fileID: 8802979480878468398}
-  - component: {fileID: 8203811660198998722}
+  - component: {fileID: 3975195655220406518}
+  - component: {fileID: 1151522071421102024}
+  - component: {fileID: 8106751229879300276}
+  - component: {fileID: 2089569274218511775}
+  - component: {fileID: 7210511604622889279}
   m_Layer: 5
   m_Name: Cloth
   m_TagString: Untagged
@@ -1320,13 +1556,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &8206055572879359708
+--- !u!224 &3975195655220406518
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753166848254921765}
+  m_GameObject: {fileID: 6105397643105768650}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1349,21 +1585,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
---- !u!222 &8734793672385732470
+--- !u!222 &1151522071421102024
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753166848254921765}
+  m_GameObject: {fileID: 6105397643105768650}
   m_CullTransparentMesh: 1
---- !u!114 &1395842925395323735
+--- !u!114 &8106751229879300276
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753166848254921765}
+  m_GameObject: {fileID: 6105397643105768650}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c446c2601c807094d90cdc3456cee8a2, type: 3}
@@ -1385,13 +1621,13 @@ MonoBehaviour:
   _border: 9
   _waves: 6
   _shift: 1.9
---- !u!114 &8802979480878468398
+--- !u!114 &2089569274218511775
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753166848254921765}
+  m_GameObject: {fileID: 6105397643105768650}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe51330e322db944aff17c3651c0135, type: 3}
@@ -1400,13 +1636,13 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _pigment: 0
   _second: 11
---- !u!114 &8203811660198998722
+--- !u!114 &7210511604622889279
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753166848254921765}
+  m_GameObject: {fileID: 6105397643105768650}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af03fb05188fd78488a6e694f285dfe1, type: 3}
@@ -1480,7 +1716,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Screens.ResultsScreen
   _group: {fileID: 6888664678380505781}
-  _firstSelected: {fileID: 573326535651134333}
+  _firstSelected: {fileID: 7974375859779343317}
   _lance:
     _point: {x: 176, y: -22}
     _angle: 0
@@ -1495,9 +1731,9 @@ MonoBehaviour:
   _byShield: {fileID: 511866289581452701}
   _byBow: {fileID: 5321709206435306113}
   _arms: {fileID: 8516537168031473683}
-  _blazon: {fileID: 8378996548597560157}
-  _again: {fileID: 2797335124579906111}
-  _menu: {fileID: 5732045021920455319}
+  _blazon: {fileID: 7175431114484026690}
+  _again: {fileID: 5732045021920455319}
+  _menu: {fileID: 7914230656701237138}
 --- !u!1 &6979891971979403984
 GameObject:
   m_ObjectHideFlags: 0
@@ -1529,12 +1765,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 254, y: -70}
-  m_SizeDelta: {x: 84, y: 84}
+  m_AnchoredPosition: {x: 252, y: -60}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &344181228845522219
 CanvasRenderer:
@@ -1586,7 +1822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f9bc411814ecd04eab7124b38b006cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothCharge
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &7132551239260690018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1620,12 +1856,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 36, y: -182}
-  m_SizeDelta: {x: 330, y: 56}
+  m_AnchoredPosition: {x: 32, y: -172}
+  m_SizeDelta: {x: 320, y: 52}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4413941424543067482
 CanvasRenderer:
@@ -1690,7 +1926,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1742,6 +1978,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 6
   _pigment: 14
+  _size: 1
 --- !u!114 &6258402346149002258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1754,7 +1991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!114 &5395866146490683888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1847,7 +2084,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 434.62
+  m_PreferredWidth: 480
   m_PreferredHeight: 92
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -1883,12 +2120,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 430, y: -70}
-  m_SizeDelta: {x: 84, y: 84}
+  m_AnchoredPosition: {x: 436, y: -60}
+  m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3596327412825215064
 CanvasRenderer:
@@ -1940,7 +2177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f9bc411814ecd04eab7124b38b006cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothCharge
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &7774354646982035251
 GameObject:
   m_ObjectHideFlags: 0
@@ -1953,6 +2190,8 @@ GameObject:
   - component: {fileID: 3917830928939719583}
   - component: {fileID: 8378996548597560157}
   - component: {fileID: 6056675915543968474}
+  - component: {fileID: 7493084228573412475}
+  - component: {fileID: 4112106138850802255}
   m_Layer: 5
   m_Name: Words
   m_TagString: Untagged
@@ -1972,12 +2211,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2007904598103397383}
+  m_Father: {fileID: 632776403067210347}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: -96, y: -28}
+  m_AnchoredPosition: {x: 36, y: 0}
+  m_SizeDelta: {x: -72, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3917830928939719583
 CanvasRenderer:
@@ -2007,10 +2246,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gules, a chevron between three swords argent
+  m_text: New record
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
-  m_sharedMaterial: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+  m_sharedMaterial: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2034,15 +2273,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 38
-  m_fontSizeBase: 38
+  m_fontSize: 62
+  m_fontSizeBase: 62
   m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 28
-  m_fontSizeMax: 38
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2051,7 +2290,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2092,8 +2331,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _lettering: 7
+  _lettering: 3
   _pigment: 14
+  _size: 1
+--- !u!114 &7493084228573412475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774354646982035251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
+  _cloth: {fileID: 829182873627515687}
+--- !u!114 &4112106138850802255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774354646982035251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:137c8b0a5d0eab54a9bdcfe12d6f704d
+    m_TableEntryReference:
+      m_KeyId: 1134997544
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8378996548597560157}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7904405961279928711
 GameObject:
   m_ObjectHideFlags: 0
@@ -2125,13 +2418,14 @@ RectTransform:
   m_Children:
   - {fileID: 3887201188767998852}
   - {fileID: 5255960879261682067}
-  - {fileID: 2454778831663045760}
+  - {fileID: 3720114372377883064}
   - {fileID: 5426645948686074920}
+  - {fileID: 7572802735407196461}
   m_Father: {fileID: 4757676562856126108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 158, y: -364}
+  m_AnchoredPosition: {x: 160, y: -360}
   m_SizeDelta: {x: 900, y: 640}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &4637544744755616274
@@ -2152,7 +2446,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 16
+  m_Spacing: 24
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -2160,214 +2454,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &7933397839317636451
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6392094770352108568}
-  - component: {fileID: 864125454577380244}
-  - component: {fileID: 4318975380817194667}
-  - component: {fileID: 3688993537736066154}
-  - component: {fileID: 1582658599746395180}
-  - component: {fileID: 5509595634215324949}
-  m_Layer: 5
-  m_Name: Words
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &6392094770352108568
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 632776403067210347}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 10, y: 2}
-  m_SizeDelta: {x: -120, y: 4}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &864125454577380244
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_CullTransparentMesh: 1
---- !u!114 &4318975380817194667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: New record
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
-  m_sharedMaterial: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.11372549, g: 0.07450981, b: 0.05490196, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 62
-  m_fontSizeBase: 62
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &3688993537736066154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18bcae97c913ddc4a80a0fce868432cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
-  _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _lettering: 3
-  _pigment: 14
---- !u!114 &1582658599746395180
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 829182873627515687}
---- !u!114 &5509595634215324949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7933397839317636451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
-  m_StringReference:
-    m_TableReference:
-      m_TableCollectionName: GUID:137c8b0a5d0eab54a9bdcfe12d6f704d
-    m_TableEntryReference:
-      m_KeyId: 1134997544
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  m_FormatArguments: []
-  m_UpdateString:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4318975380817194667}
-        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
-        m_MethodName: set_text
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &8170099060277413162
 GameObject:
   m_ObjectHideFlags: 0
@@ -2380,6 +2466,8 @@ GameObject:
   - component: {fileID: 1837102125232872310}
   - component: {fileID: 3575893326449600919}
   - component: {fileID: 4156991804631528238}
+  - component: {fileID: 5626826820130114597}
+  - component: {fileID: 298966505421737682}
   - component: {fileID: 4131316459173629826}
   m_Layer: 5
   m_Name: Blazon
@@ -2400,14 +2488,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5546792371154553210}
+  - {fileID: 32666080064183416}
   m_Father: {fileID: 4757676562856126108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1066, y: -906}
-  m_SizeDelta: {x: 560, y: 150}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1080, y: -784}
+  m_SizeDelta: {x: 600, y: 160}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1837102125232872310
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2438,8 +2526,8 @@ MonoBehaviour:
       m_Calls: []
   _ink: {r: 0.114, g: 0.075, b: 0.055, a: 1}
   _pen: 5
-  _roll: 30
-  _rise: 9
+  _roll: 32
+  _rise: 8
 --- !u!114 &4156991804631528238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2455,6 +2543,46 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _pigment: 1
   _second: 0
+--- !u!114 &5626826820130114597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8170099060277413162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 64
+    m_Right: 64
+    m_Top: 24
+    m_Bottom: 24
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &298966505421737682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8170099060277413162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!114 &4131316459173629826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2501,12 +2629,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 554, y: -182}
-  m_SizeDelta: {x: 230, y: 56}
+  m_AnchoredPosition: {x: 560, y: -172}
+  m_SizeDelta: {x: 200, y: 52}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &4347659219422075871
 CanvasRenderer:
@@ -2538,8 +2666,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 17
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
-  m_sharedMaterial: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+  m_sharedMaterial: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2563,15 +2691,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 62
-  m_fontSizeBase: 62
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 4
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2621,8 +2749,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _lettering: 3
+  _lettering: 6
   _pigment: 14
+  _size: 1
 --- !u!114 &8885600634385188775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2635,7 +2764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
+  _cloth: {fileID: 8106751229879300276}
 --- !u!1 &8696590471487892666
 GameObject:
   m_ObjectHideFlags: 0
@@ -2668,12 +2797,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8206055572879359708}
+  m_Father: {fileID: 3975195655220406518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 554, y: -126}
-  m_SizeDelta: {x: 230, y: 56}
+  m_AnchoredPosition: {x: 560, y: -112}
+  m_SizeDelta: {x: 200, y: 52}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &7324256837961743419
 CanvasRenderer:
@@ -2705,8 +2834,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1 240 m
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
-  m_sharedMaterial: {fileID: -3377018746995533172, guid: cb5a0f08a18d20448967e195d2ca9016, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
+  m_sharedMaterial: {fileID: 6828016154717692325, guid: 57edcb45c5b9efb49a12558ce6d2a652, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2730,15 +2859,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 62
-  m_fontSizeBase: 62
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 4
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2788,8 +2917,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Theme.ThemedText
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
-  _lettering: 3
+  _lettering: 6
   _pigment: 14
+  _size: 1
 --- !u!114 &2811141118717612224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2802,8 +2932,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a661f0dba6a1a4f940fd49bd039271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Heraldry.ClothText
-  _cloth: {fileID: 1395842925395323735}
---- !u!1001 &2472575835230048683
+  _cloth: {fileID: 8106751229879300276}
+--- !u!1001 &5408307985259268355
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2837,7 +2967,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 389.91
+      value: 391.91
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_SizeDelta.y
@@ -2905,7 +3035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6191591489316640230, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_PreferredWidth
-      value: 389.91
+      value: 391.91
       objectReference: {fileID: 0}
     - target: {fileID: 6686366067708098497, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
@@ -2920,28 +3050,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
---- !u!1 &573326535651134333 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2712442329218718422, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 2472575835230048683}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &2454778831663045760 stripped
+--- !u!224 &5426645948686074920 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 2472575835230048683}
+  m_PrefabInstance: {fileID: 5408307985259268355}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2797335124579906111 stripped
+--- !u!114 &5732045021920455319 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 324958353603486612, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 2472575835230048683}
+  m_PrefabInstance: {fileID: 5408307985259268355}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573326535651134333}
+  m_GameObject: {fileID: 7974375859779343317}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 866d74c262c3a0c439a9097b849614d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PoseKnight.Presentation::PoseKnight.Presentation.UI.Components.GameButton
---- !u!1001 &5408307985259268355
+--- !u!1 &7974375859779343317 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2712442329218718422, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
+  m_PrefabInstance: {fileID: 5408307985259268355}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7590400729529705478
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2975,7 +3105,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 292.33002
+      value: 294.33002
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_SizeDelta.y
@@ -3043,7 +3173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6191591489316640230, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_PreferredWidth
-      value: 292.33002
+      value: 294.33002
       objectReference: {fileID: 0}
     - target: {fileID: 6686366067708098497, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
@@ -3058,15 +3188,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
---- !u!224 &5426645948686074920 stripped
+--- !u!224 &7572802735407196461 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 5408307985259268355}
+  m_PrefabInstance: {fileID: 7590400729529705478}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5732045021920455319 stripped
+--- !u!114 &7914230656701237138 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 324958353603486612, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
-  m_PrefabInstance: {fileID: 5408307985259268355}
+  m_PrefabInstance: {fileID: 7590400729529705478}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1

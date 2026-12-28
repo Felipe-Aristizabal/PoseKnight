@@ -37,8 +37,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 66, y: -40}
-  m_SizeDelta: {x: 900, y: 92}
+  m_AnchoredPosition: {x: 64, y: -48}
+  m_SizeDelta: {x: 900, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8375972688447288754
 CanvasRenderer:
@@ -103,7 +103,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -155,6 +155,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 2
   _pigment: 3
+  _size: 1
 --- !u!114 &8125822465843413708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,8 +245,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -54}
-  m_SizeDelta: {x: -132, y: -176}
+  m_AnchoredPosition: {x: 0, y: -40}
+  m_SizeDelta: {x: -128, y: -176}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5251464249456979421
 MonoBehaviour:
@@ -337,8 +338,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 700, y: -92}
-  m_SizeDelta: {x: 1180, y: 812}
+  m_AnchoredPosition: {x: 704, y: -92}
+  m_SizeDelta: {x: 1184, y: 784}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5707084193054245444
 CanvasRenderer:
@@ -563,9 +564,9 @@ MonoBehaviour:
     m_Left: 0
     m_Right: 0
     m_Top: 0
-    m_Bottom: 40
+    m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 6
+  m_Spacing: 16
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -657,11 +658,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 38
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 60
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 18430874315296043, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -682,6 +683,10 @@ PrefabInstance:
     - target: {fileID: 5820894660326393073, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: _delay
       value: 0.29000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6191591489316640230, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
+      propertyPath: m_PreferredWidth
+      value: 266.86
       objectReference: {fileID: 0}
     - target: {fileID: 6686366067708098497, guid: 18655bd8e28e2014c890faf5f27af5f2, type: 3}
       propertyPath: m_StringReference.m_TableEntryReference.m_KeyId

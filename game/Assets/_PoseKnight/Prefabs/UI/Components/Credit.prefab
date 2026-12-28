@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 52, y: 0}
+  m_AnchoredPosition: {x: 44, y: 0}
   m_SizeDelta: {x: 88, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4367361931520314224
@@ -103,8 +103,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 61, y: 23}
-  m_SizeDelta: {x: -122, y: -58}
+  m_AnchoredPosition: {x: 56, y: 24}
+  m_SizeDelta: {x: -112, y: -48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8295022458780658543
 CanvasRenderer:
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 1024
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -221,6 +221,7 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 6
   _pigment: 14
+  _size: 1
 --- !u!1 &5213577673389006259
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,7 +260,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1040, y: 112}
+  m_SizeDelta: {x: 1040, y: 96}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1590032502213482134
 MonoBehaviour:
@@ -277,7 +278,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: -1
   m_PreferredWidth: -1
-  m_PreferredHeight: 112
+  m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -332,8 +333,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 61, y: -25}
-  m_SizeDelta: {x: -122, y: -66}
+  m_AnchoredPosition: {x: 56, y: -24}
+  m_SizeDelta: {x: -112, y: -48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8024484805300080433
 CanvasRenderer:
@@ -398,7 +399,7 @@ MonoBehaviour:
   m_fontSizeMax: 38
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -450,3 +451,4 @@ MonoBehaviour:
   _theme: {fileID: 11400000, guid: 0a3688ed753d3d24c9220762df8bd367, type: 2}
   _lettering: 7
   _pigment: 11
+  _size: 1
