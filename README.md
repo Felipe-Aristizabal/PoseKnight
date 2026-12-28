@@ -94,8 +94,9 @@ was trained from three random starting points.
    is not flat yet.
 5. **In a dark room the pose network decides.** With 1.5 % of the light RTMPose still scores 0.45, MoveNet 0.28, and
    BlazePose finds nobody.
-6. **Seven points or all pixels? It depends on the test.** A video network does better on the new collection and not on
-   the first two. It needs forty times as long on the processor, so the game stays with the points.
+6. **All the pixels tell more than seven points, but they cost too much.** A video network has the highest score in both
+   tests, though never the same one, and in the first test its lead may be chance. It needs forty times as long on the
+   processor, so the game stays with the points.
 7. **Hidden hands are missed hands.** Of the strokes in films, the winner finds 35 % when the hands are often out of
    sight and 57 % otherwise.
 
@@ -182,19 +183,20 @@ knew, and once with its last two blocks trained further. Both ways had to decide
 | Recogniser | New people and films | A whole new collection | Weights | Processor | Graphics card |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Video network, all blocks fixed | 0.72 (0.68 to 0.77) | 0.80 (0.74 to 0.84) | 7.9 million | 230 ms | 14 ms |
-| Video network, last two blocks trained | not measured | 0.75 (0.68 to 0.80) | 7.9 million | 230 ms | 14 ms |
+| Video network, last two blocks trained | 0.83 (0.76 to 0.88) | 0.75 (0.68 to 0.80) | 7.9 million | 230 ms | 14 ms |
 | **Seven body points, small network** | **0.78 (0.72 to 0.81)** | **0.69 (0.63 to 0.76)** | **5.5 million** | **6 ms** | **6 ms** |
 <!-- end: pixels_or_points -->
 
-The two tests do not agree. On new people and films the points come out ahead, but that lead may be chance: 0.05 (-0.03 to
-0.11). On the new collection the video network leads by 0.10 (0.05 to 0.15), and training it further made it worse. One
-possible reason is that it also sees the bow, the racket and the tennis court. A player in front of a webcam has none of
-these. This was not tested, so it stays a guess.
+A video network has the highest score in both tests, but not the same one. With its last blocks trained further it is ahead
+on new people and films. Its lead over the points there is 0.06 and may be chance (-0.01 to 0.13). On the new collection
+the untouched blocks win. They lead the points by 0.10 (0.05 to 0.15) and the further trained network by 0.05 (0.02 to
+0.09). So more training made the network better at the collections it learned from and worse at a new one.
+
+One possible reason why pixels help is that they also show the bow, the racket and the tennis court. A player in front of
+a webcam has none of these. This was not tested, so it stays a guess.
 
 The price is clear. The video network needs 230 ms for one decision on the processor and the points need 6 ms. A stroke has
 to be recognised while it still counts, on a computer that also draws a forest. So the game uses the points.
-
-*"Not measured": the third network needs fifteen trainings for the first test, and they were not finished.*
 
 ### Where does it still fail?
 
