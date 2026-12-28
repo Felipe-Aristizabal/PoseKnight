@@ -18,6 +18,9 @@ namespace PoseKnight.Vision.Recognition
         {
             _worker = new Worker(ModelLoader.Load(network), BackendType.CPU);
             Trigger = trigger;
+
+            // The first answer takes much longer than all others. No player should wait for it.
+            Recognise(stackalloc float[MotionWindow.Length], stackalloc float[BodyActionSource.ActionCount]);
         }
 
         public TriggerSettings Trigger { get; }

@@ -23,6 +23,9 @@ namespace PoseKnight.Vision.Pose
             _input = new Tensor<float>(shape);
             _small = new RenderTexture(shape[3], shape[2], 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             _worker = new Worker(model, SystemInfo.supportsComputeShaders ? BackendType.GPUCompute : BackendType.CPU);
+
+            // The first run is slow, because the graphics card prepares the network for it. No player should wait for that.
+            _worker.Schedule(_input);
         }
 
         /// <summary>An empty picture in the shape of the answer: 1 where the player is, 0 elsewhere.</summary>

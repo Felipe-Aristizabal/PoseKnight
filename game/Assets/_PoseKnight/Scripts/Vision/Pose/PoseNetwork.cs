@@ -24,6 +24,9 @@ namespace PoseKnight.Vision.Pose
             _input = new Tensor<float>(shape);
             _cutOut = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             _worker = new Worker(model, SystemInfo.supportsComputeShaders ? BackendType.GPUCompute : BackendType.CPU);
+
+            // The first run is slow, because the graphics card prepares the network for it. No player should wait for that.
+            _worker.Schedule(_input);
         }
 
         /// <summary>Width divided by height of what the network looks at.</summary>
