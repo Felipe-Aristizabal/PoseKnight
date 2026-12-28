@@ -67,10 +67,10 @@ MonoBehaviour:
       fontStyle: 1
       textFormatting: 0
       modes:
-      - fontColour: {r: 0.1764706, g: 0.1764706, b: 0.1764706, a: 1}
-        backgroundColour: {r: 0.6666667, g: 0.6666667, b: 0.6666667, a: 1}
-      - fontColour: {r: 1, g: 1, b: 1, a: 1}
-        backgroundColour: {r: 0.1764706, g: 0.1764706, b: 0.1764706, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.101960786, g: 0.32156864, b: 0.53333336, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.101960786, g: 0.32156864, b: 0.53333336, a: 1}
       style:
         m_Name: Header (Centered)
         m_Normal:
@@ -150,10 +150,10 @@ MonoBehaviour:
       fontStyle: 1
       textFormatting: 0
       modes:
-      - fontColour: {r: 0.245283, g: 0.245283, b: 0.245283, a: 1}
-        backgroundColour: {r: 0.7960785, g: 0.7960785, b: 0.7960785, a: 1}
-      - fontColour: {r: 0.8584906, g: 0.8584906, b: 0.8584906, a: 1}
-        backgroundColour: {r: 0.2352941, g: 0.2352941, b: 0.2352941, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.2901961, g: 0.22745098, b: 0.3137255, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.2901961, g: 0.22745098, b: 0.3137255, a: 1}
       style:
         m_Name: Subheader
         m_Normal:
@@ -233,10 +233,10 @@ MonoBehaviour:
       fontStyle: 1
       textFormatting: 0
       modes:
-      - fontColour: {r: 1, g: 1, b: 1, a: 1}
-        backgroundColour: {r: 0.38568, g: 0.6335747, b: 0.764151, a: 1}
-      - fontColour: {r: 1, g: 1, b: 1, a: 1}
-        backgroundColour: {r: 0.2671325, g: 0.4473481, b: 0.6509434, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.54901963, g: 0.2627451, b: 0.3137255, a: 1}
+      - fontColour: {r: 0.9490196, g: 0.9254902, b: 0.8627451, a: 1}
+        backgroundColour: {r: 0.54901963, g: 0.2627451, b: 0.3137255, a: 1}
       style:
         m_Name: Mini Header (Centered)
         m_Normal:
@@ -5073,6 +5073,84 @@ MonoBehaviour:
     customGroups: []
     allCustomComponents:
       name: All
-      components: []
+      components:
+      - displayName: GameScope
+        name: PoseKnight.Bootstrap.GameScope, PoseKnight.Bootstrap, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: GameScope
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: GameScope
+          m_TextWithWhitespace: "GameScope\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: 1adcabc0fe8856940808a90ee31dcad5, type: 3}
+        hasToggle: 1
+      - displayName: RunWorld
+        name: PoseKnight.Presentation.World.RunWorld, PoseKnight.Presentation, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: RunWorld
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: RunWorld
+          m_TextWithWhitespace: "RunWorld\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: 752ed59627ec6e44297b7ef64cf8a871, type: 3}
+        hasToggle: 1
+      - displayName: Wind
+        name: PoseKnight.Presentation.UI.Heraldry.Wind, PoseKnight.Presentation,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: Wind
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: Wind
+          m_TextWithWhitespace: "Wind\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: df22e756c2913b945b7cf3cae2a9ebe8, type: 3}
+        hasToggle: 1
+      - displayName: GameInterface
+        name: PoseKnight.Presentation.UI.GameInterface, PoseKnight.Presentation,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: GameInterface
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: GameInterface
+          m_TextWithWhitespace: "GameInterface\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: 03d76005b2eef774196f54d26fc32079, type: 3}
+        hasToggle: 1
+      - displayName: MusicPlayer
+        name: PoseKnight.Presentation.Audio.MusicPlayer, PoseKnight.Presentation,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: MusicPlayer
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: MusicPlayer
+          m_TextWithWhitespace: "MusicPlayer\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: 3dcbac0ffeea9784db791f6c4f253139, type: 3}
+        hasToggle: 1
+      - displayName: SoundPlayer
+        name: PoseKnight.Presentation.Audio.SoundPlayer, PoseKnight.Presentation,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: SoundPlayer
+          m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
+          m_Tooltip: SoundPlayer
+          m_TextWithWhitespace: "SoundPlayer\u200B"
+        shown: 0
+        excluded: 0
+        isBuiltIn: 0
+        script: {fileID: 11500000, guid: eb7918434f86f534a8df672d2951eaec, type: 3}
+        hasToggle: 1
     unityVersion: 6000.3.31f1
     unityCount: 364
