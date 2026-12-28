@@ -30,7 +30,8 @@ namespace PoseKnight.Tests.EditMode.Project
             [".onnx"] = new[] { "NeuralNetworks" },
             [".json"] = new[] { "NeuralNetworks" },
             [".asset"] = new[] { "Art", "Data", "Localization", "Settings" },
-            [".txt"] = new[] { "Art", "NeuralNetworks", "Tests" }
+            [".txt"] = new[] { "Art", "NeuralNetworks", "Tests" },
+            [".jpg"] = new[] { "Tests" }
         };
 
         [Test]

@@ -5,6 +5,7 @@
     "PoseKnight.Domain",
     "PoseKnight.Application",
     "PoseKnight.Infrastructure",
+    "PoseKnight.Vision",
     "PoseKnight.Presentation",
     "PoseKnight.Bootstrap",
     "VContainer",

@@ -16,6 +16,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using VContainer;
+using VContainer.Unity;
 
 namespace PoseKnight.Tests.PlayMode.Support
 {
@@ -60,8 +61,12 @@ namespace PoseKnight.Tests.PlayMode.Support
             Time.captureDeltaTime = FrameSeconds;
             AudioListener.volume = 0f;
             Keyboard = new VirtualKeyboard();
-            yield return SceneManager.LoadSceneAsync("Game");
-            yield return Until(() => UnityEngine.Object.FindFirstObjectByType<GameScope>().Container != null, "the game to start");
+            using (LifetimeScope.Enqueue(Replace))
+            {
+                yield return SceneManager.LoadSceneAsync("Game");
+                yield return Until(() => UnityEngine.Object.FindFirstObjectByType<GameScope>().Container != null, "the game to start");
+            }
+
             Game = UnityEngine.Object.FindFirstObjectByType<GameScope>().Container;
             yield return Seconds(1f);
         }
@@ -79,6 +84,11 @@ namespace PoseKnight.Tests.PlayMode.Support
             _settings.Save(_settingsBefore);
             UnityEngine.Application.logMessageReceived -= Listen;
             Assert.That(_troubles, Is.Empty);
+        }
+
+        /// <summary>Lets a test put its own parts in the place of the real ones, before the game starts.</summary>
+        protected virtual void Replace(IContainerBuilder parts)
+        {
         }
 
         /// <summary>Waits in the time of the player, which goes on during a pause.</summary>
