@@ -35,7 +35,7 @@ sha256 = "5dbab3fbd55ac5bc048552a911fbebfcc5d5bb5db5ec77e64c017befd633707c"
 connections = 4
 chunk_mb = 4
 home = "https://personal.utdallas.edu/~kehtar/UTD-MHAD.html"
-licence = "No licence stated by the authors. Used locally for research, nothing derived is republished."
+licence = "No licence stated by the authors. Used locally for research. No clip and no movement of it is republished."
 
 # Only the classes the study needs are read out of this archive, see data/remote_zip.py.
 [ucf101]
