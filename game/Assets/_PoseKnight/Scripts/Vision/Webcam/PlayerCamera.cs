@@ -6,7 +6,7 @@ using UnityEngine;
 namespace PoseKnight.Vision.Webcam
 {
     /// <summary>The webcam. It stays off until the player turns it on, and nothing is ever saved or sent.</summary>
-    public sealed class PlayerCamera : ICameraSwitch, IPictureSource, IDisposable
+    public sealed class PlayerCamera : IPlayerCamera, IDisposable
     {
         private const int Width = 640;
         private const int Height = 480;

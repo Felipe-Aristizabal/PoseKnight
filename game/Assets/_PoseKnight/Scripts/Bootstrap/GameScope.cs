@@ -94,7 +94,7 @@ namespace PoseKnight.Bootstrap
             builder.Register<KeyboardActionSource>(Lifetime.Singleton);
             builder.Register<BackKey>(Lifetime.Singleton);
             builder.Register<ShyPointer>(Lifetime.Singleton);
-            builder.Register<PlayerCamera>(Lifetime.Singleton).AsImplementedInterfaces().AsSelf();
+            builder.Register<PlayerCamera>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register(_ => new PictureCutter(_cutOut), Lifetime.Singleton);
             builder.Register(c => new PoseNetwork(_poseNetwork, c.Resolve<PictureCutter>()), Lifetime.Singleton);
             builder.Register(
