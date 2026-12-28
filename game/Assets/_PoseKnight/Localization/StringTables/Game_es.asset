@@ -70,8 +70,8 @@ MonoBehaviour:
     m_Localized: La imagen nunca sale de este computador.
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997516
-    m_Localized: "Tambi\xE9n sirven las teclas J, K y L."
+  - m_Id: 336399142662144
+    m_Localized: J
     m_Metadata:
       m_Items: []
   - m_Id: 14623359545347
@@ -195,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1134997547
-    m_Localized: Correr otra vez
+    m_Localized: Otra vez
     m_Metadata:
       m_Items: []
   - m_Id: 1134997548
@@ -368,6 +368,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 81413733265411
     m_Localized: Pulsa L dos veces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605184
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605185
+    m_Localized: L
     m_Metadata:
       m_Items: []
   references:

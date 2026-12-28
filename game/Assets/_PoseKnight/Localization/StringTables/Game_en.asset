@@ -70,8 +70,8 @@ MonoBehaviour:
     m_Localized: The picture never leaves this computer.
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997516
-    m_Localized: The keys J, K and L work too.
+  - m_Id: 336399142662144
+    m_Localized: J
     m_Metadata:
       m_Items: []
   - m_Id: 14623359545347
@@ -368,6 +368,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 81413733265411
     m_Localized: Press L twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605184
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605185
+    m_Localized: L
     m_Metadata:
       m_Items: []
   references:

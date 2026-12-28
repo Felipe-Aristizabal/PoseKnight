@@ -59,10 +59,6 @@ MonoBehaviour:
     m_Key: camera.privacy
     m_Metadata:
       m_Items: []
-  - m_Id: 1134997516
-    m_Key: camera.keys
-    m_Metadata:
-      m_Items: []
   - m_Id: 1134997518
     m_Key: camera.nobody
     m_Metadata:
@@ -365,6 +361,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 81413733265411
     m_Key: tutorial.shoot.keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399142662144
+    m_Key: keys.slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605184
+    m_Key: keys.block
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336399184605185
+    m_Key: keys.shoot
     m_Metadata:
       m_Items: []
   m_Metadata:
