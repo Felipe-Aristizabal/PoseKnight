@@ -67,13 +67,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.05
 spacing:
-  frame: 40px
-  lozenge: 46px
-  pole: 158px
-  pennon-gap: 16px
-  letters-from-pole: 70px
-  standard-width: 408px
-  standard-right: 88px
+  thread: 8px
+  stitch: 16px
+  seam: 24px
+  hem: 32px
+  fold: 48px
+  field: 64px
 motion:
   raise:
     duration: 140ms
@@ -104,8 +103,8 @@ components:
     backgroundColor: "{colors.azurite}"
     textColor: "{colors.gold}"
     typography: "{typography.title}"
-    width: 1010px
-    height: 214px
+    width: 1008px
+    height: 216px
   pennon:
     backgroundColor: "{colors.lead-white}"
     textColor: "{colors.ink}"
@@ -115,7 +114,7 @@ components:
     backgroundColor: "{colors.vermilion}"
     textColor: "{colors.lead-white}"
     typography: "{typography.chosen}"
-    height: 118px
+    height: 120px
   record-pennon:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.ink}"
@@ -138,7 +137,7 @@ components:
     textColor: "{colors.lead-white}"
     typography: "{typography.sign}"
     width: 408px
-    height: 922px
+    height: 920px
   standard-sword:
     backgroundColor: "{colors.vermilion}"
     textColor: "{colors.lead-white}"
@@ -173,7 +172,7 @@ components:
     backgroundColor: "{colors.vermilion}"
     textColor: "{colors.lead-white}"
     width: 104px
-    height: 150px
+    height: 152px
 ---
 
 # The look of PoseKnight
@@ -251,14 +250,41 @@ comes from it.
 
 The page is 1920 × 1080. On wider or taller screens it grows, nothing is scaled down and nothing moves together.
 
-- **The frame** is 40 wide, its lozenges are 46 long. Only the lance, the rail of the standard and the flags may cross it.
-- **The pole** of the lance is at 158 from the left. Flags fly from it to the right, their words begin 70 from the pole.
+- **The frame** is 40 wide, its lozenges are 48 long. Only the lance, the rail of the standard and the flags may cross it.
+- **The pole** of the lance is at 160 from the left. Flags fly from it to the right, their words begin 72 from the pole.
 - **The standard** always hangs on the right, 408 wide. The road is moved to the left by the lens of the camera, so that
   the knight runs in the middle of what is left.
 - **The road stays free.** While running there is nothing between the lance at the top left and the standard, except the
   signs above the enemies.
 
 Pages such as the settings hang from the levelled lance as one large cloth. There are never two columns of boxes.
+
+### Space
+
+Every measure on a page is a multiple of 4, and the space between two things is one of six steps:
+
+| Step | Size | Between |
+| --- | --- | --- |
+| thread | 8 | parts of one thing: a name and the line that explains it |
+| stitch | 16 | neighbours on one line, a sign and its number |
+| seam | 24 | neighbours in a list, a small cloth and its words |
+| hem | 32 | a large cloth or a scroll and its words |
+| fold | 48 | two groups |
+| field | 64 | the edge of a page cloth and everything on it |
+
+1. **Space is information.** What belongs together stands closer together. Between two groups there is always at least
+   twice the space that is inside them: *Play* and *Learn to fight* are one group, the settings and the credits another.
+2. **As much air above as below.** Words are centred on their capitals, from the cap line to the baseline. The boxes that
+   a font brings along are not even, so they are never used for this. Only a name that stands alone is centred on its ink.
+3. **The cloth follows the words.** A flag or a scroll is as long as its words and the air around them, in every
+   language. Words are not made smaller to fit into a box. The one exception is the word on the standard, whose width is
+   fixed.
+4. **One leader.** Every page has exactly one thing that is larger than everything else: the name, the score, the lesson.
+   What explains it is smaller and closer to it than to anything else.
+5. **Everything has its place.** The title is at the top left, the way out at the bottom left, the camera on the right,
+   on every page.
+
+A test in the game measures all pages in both languages against these rules.
 
 ## Elevation & Depth
 
@@ -307,7 +333,8 @@ translated word by word.
 - **Title banner**: blue with a diaper of lozenges. It carries the name of the game or the score of a run.
 - **Page cloth**: white with a madder seam. One line for each setting, a gold lozenge in the margin marks the line.
 - **Scroll**: a strip between two rolls. Whoever speaks, speaks on a scroll: the teacher, the praise and the blazon.
-- **Standard**: rail, cloth, the painted player, a ledge with the three signs, the word for the move.
+- **Standard**: rail, cloth, the painted player, a ledge with the three signs, the word for the move. As long as the
+  camera is off, the ledge shows the key for every move.
 - **Life pennon**: red, with a white heart, hanging from the levelled lance.
 - **Lozenge band**: ten lozenges that turn to gold, for volumes and for the progress of a lesson.
 - **Coat of arms**: drawn from a description, never from a picture file. The field and the charge show the move that beat
