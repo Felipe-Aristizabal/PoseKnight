@@ -1,0 +1,86 @@
+from itertools import combinations
+from typing import Any
+
+import pytest
+from matplotlib.figure import Figure
+from matplotlib.text import Text
+
+from poseknight_vision.charts import pose, training
+from poseknight_vision.charts.style import pigments, save
+
+GAME = {"method": "masked_first"}
+TITLES = {
+    "masked_first": "Self-supervised first, then real",
+    "mixed": "Real and made-up together",
+    "rules": "Hand-written rules",
+    "synthetic": "Made-up movements",
+}
+
+
+def row(title: str, score: float, **more: Any) -> dict[str, Any]:
+    confusion = [[90, 5, 0, 5], [40, 60, 0, 0], [0, 0, 0, 0], [20, 10, 0, 70]]
+    interval = [score - 0.05, score + 0.04]
+    return {"title": title, "macro_f1": score, "macro_f1_interval": interval, "confusion": confusion, **more}
+
+
+def a_test(part: str = "recognisers") -> dict[str, Any]:
+    rows = {name: row(title, 0.8 - 0.12 * place) for place, (name, title) in enumerate(TITLES.items())}
+    return {"clips": 3390, part: rows}
+
+
+def amounts() -> dict[str, Any]:
+    methods = {"real_varied": "Real clips, varied", "synthetic_first": "Made-up first, then real"}
+    runs = {
+        f"{method}-{share}": row(title, 0.65 + 0.15 * share, method=method, share=share)
+        for method, title in methods.items()
+        for share in (0.05, 0.1, 0.25, 0.5, 1.0)
+    }
+    return {"clips": 3390, "runs": runs}
+
+
+def pictures() -> dict[str, Any]:
+    levels = {"dim light": [0.15, 0.05, 0.015], "motion blur": [0.02, 0.05, 0.1]}
+    levels |= {"compression": [25, 10, 4], "low resolution": [160, 96, 56]}
+    scores = [[0.8, 0.77, 0.83], [0.6, 0.57, 0.63], [0.3, 0.27, 0.33]]
+    model = {"clean": [0.88, 0.86, 0.9], **dict.fromkeys(levels, scores)}
+    return {"pictures": 483, "levels": levels, "models": dict.fromkeys(pose.NAMES, model)}
+
+
+def draw(name: str) -> Figure:
+    points = {**a_test(), "recognisers": {"points": row("Seven body points, small network", 0.7)}}
+    unseen = {**a_test(), "pixels_or_points": points["recognisers"]}
+    return {
+        "kinds": lambda: training.kinds_of_training(a_test(), a_test(), GAME),
+        "mistakes": lambda: training.mistakes(a_test(), a_test(), GAME),
+        "amount": lambda: training.amount_of_data(amounts()),
+        "pixels": lambda: training.pixels_or_points(points, unseen),
+        "pictures": lambda: pose.picture_quality(pictures()),
+    }[name]()
+
+
+@pytest.mark.parametrize("name", ["kinds", "mistakes", "amount", "pixels", "pictures"])
+def test_every_word_is_on_the_paper_and_on_no_other(name: str) -> None:
+    with pigments():
+        figure = draw(name)
+        figure.draw_without_rendering()
+        words = [text for text in figure.findobj(Text) if text.get_visible() and text.get_text().strip()]
+        boxes = {text: text.get_window_extent() for text in words}
+        for text, box in boxes.items():
+            assert box.x0 >= 0 and box.x1 <= figure.bbox.x1, text.get_text()
+            assert box.y0 >= 0 and box.y1 <= figure.bbox.y1, text.get_text()
+        for one, other in combinations(words, 2):
+            across = min(boxes[one].x1, boxes[other].x1) - max(boxes[one].x0, boxes[other].x0)
+            assert across <= 0 or _apart(boxes[one], boxes[other]), (one.get_text(), other.get_text())
+
+
+def _apart(one: Any, other: Any) -> bool:
+    """The letters have much air above and below, so only half the height of their boxes is really used."""
+    distance = abs((one.y0 + one.y1) / 2 - (other.y0 + other.y1) / 2)
+    return distance >= (one.height + other.height) / 4
+
+
+def test_the_same_numbers_give_the_same_file(tmp_path: Any) -> None:
+    with pigments():
+        first = save(draw("kinds"), "first", tmp_path).read_bytes()
+        second = save(draw("kinds"), "second", tmp_path).read_bytes()
+    assert first == second
