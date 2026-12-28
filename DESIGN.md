@@ -310,6 +310,7 @@ falling**, and only sizes and places move.
 - The sign above an enemy grows with its approach, and a second outline closes in on it until the right moment.
 - A lost life is a pennon that is torn off and falls. Its rag stays on the lance.
 - The coat of arms is stamped onto the page.
+- What is won throws gold flecks, a pennon that is torn off throws threads. They fall, turn and shrink.
 
 Every answer to an action starts within 100 milliseconds and has a sound.
 

@@ -1,4 +1,5 @@
 using System;
+using Coffee.UIExtensions;
 using PoseKnight.Presentation.UI.Components;
 using PoseKnight.Presentation.UI.Heraldry;
 using PrimeTween;
@@ -16,6 +17,7 @@ namespace PoseKnight.Presentation.UI.Screens
         [SerializeField] private LifePennons _lives;
         [SerializeField] private TMP_Text _score;
         [SerializeField] private TMP_Text _multiplier;
+        [SerializeField] private UIParticle _flecks;
         [SerializeField] private FloatingWord _word;
         [SerializeField] private RectTransform _markerArea;
         [SerializeField] private ThreatMarker _markerPrefab;
@@ -51,6 +53,10 @@ namespace PoseKnight.Presentation.UI.Screens
             Tween.StopAll(_multiplier.transform);
             _multiplier.transform.localScale = Vector3.one;
             Tween.PunchScale(_multiplier.transform, Vector3.one * 0.5f, 0.35f);
+            if (multiplier.Length > 0)
+            {
+                _flecks.Play();
+            }
         }
 
         /// <summary>Gilds the frame of the page.</summary>

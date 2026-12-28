@@ -7,7 +7,8 @@
     "Unity.TextMeshPro",
     "UnityEngine.UI",
     "Unity.Cinemachine",
-    "PrimeTween.Runtime"
+    "PrimeTween.Runtime",
+    "Coffee.UIParticle"
   ],
   "autoReferenced": true
 }

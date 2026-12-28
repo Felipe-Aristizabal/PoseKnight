@@ -1,4 +1,5 @@
 using System;
+using Coffee.UIExtensions;
 using PoseKnight.Domain.Heraldry;
 using PoseKnight.Presentation.UI.Components;
 using PoseKnight.Presentation.UI.Heraldry;
@@ -26,6 +27,7 @@ namespace PoseKnight.Presentation.UI.Screens
         [SerializeField] private TMP_Text _byShield;
         [SerializeField] private TMP_Text _byBow;
         [SerializeField] private CoatOfArms _arms;
+        [SerializeField] private UIParticle _flecks;
         [SerializeField] private TMP_Text _blazon;
         [SerializeField] private GameButton _again;
         [SerializeField] private GameButton _menu;
@@ -80,8 +82,14 @@ namespace PoseKnight.Presentation.UI.Screens
                 .ChainDelay(StampDelay)
                 .ChainCallback(shield, place => place.localScale = Vector3.one * StampFrom)
                 .Chain(Tween.Scale(shield, StampFrom, 1f, StampSeconds, Ease.InQuad))
-                .ChainCallback(this, screen => screen.ArmsGranted?.Invoke())
+                .ChainCallback(this, screen => screen.Stamp())
                 .Chain(Tween.PunchScale(shield, Vector3.one * -0.08f, 0.25f));
+        }
+
+        private void Stamp()
+        {
+            _flecks.Play();
+            ArmsGranted?.Invoke();
         }
 
         private void Awake()

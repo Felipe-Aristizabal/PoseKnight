@@ -1,4 +1,5 @@
 using System;
+using Coffee.UIExtensions;
 using PoseKnight.Presentation.UI.Heraldry;
 using PrimeTween;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace PoseKnight.Presentation.UI.Components
 
         [SerializeField] private ClothGraphic[] _pennons;
         [SerializeField] private ClothGraphic[] _rags;
-        [SerializeField] private ParticleSystem _threads;
+        [SerializeField] private UIParticle _threads;
 
         private Vector2[] _places;
         private int _shown;
@@ -58,11 +59,8 @@ namespace PoseKnight.Presentation.UI.Components
             Tween.UIAnchoredPositionX(pennon, _places[index].x + Fall.x, FallSeconds, Ease.OutQuad);
             Tween.UIAnchoredPositionY(pennon, _places[index].y + Fall.y, FallSeconds, Ease.InQuad)
                 .OnComplete(pennon, torn => torn.gameObject.SetActive(false));
-            if (_threads != null)
-            {
-                _threads.transform.position = _rags[index].transform.position;
-                _threads.Play();
-            }
+            _threads.transform.position = _rags[index].transform.position;
+            _threads.Play();
         }
     }
 }
