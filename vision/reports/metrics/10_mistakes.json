@@ -1,0 +1,1284 @@
+{
+  "method": "masked_first",
+  "classes": [
+    {
+      "collection": "utd_mhad",
+      "label": "a10",
+      "title": "circle, other way round",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.8229166666666667,
+        0.6666666666666666,
+        0.96875
+      ],
+      "first_reactions": [
+        0.8229166666666666,
+        0.17708333333333334,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a11",
+      "title": "triangle in the air",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.8333333333333333,
+        0.625,
+        0.96875
+      ],
+      "first_reactions": [
+        0.8333333333333334,
+        0.16666666666666666,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a13",
+      "title": "boxing",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a14",
+      "title": "baseball swing",
+      "move": "slash",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a15",
+      "title": "tennis forehand",
+      "move": "slash",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.6458333333333333,
+        0.375,
+        0.8958333333333333
+      ],
+      "first_reactions": [
+        0.3541666666666667,
+        0.6458333333333334,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a16",
+      "title": "arm curl",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a17",
+      "title": "tennis serve",
+      "move": "slash",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.6145833333333333,
+        0.3645833333333333,
+        0.8645833333333333
+      ],
+      "first_reactions": [
+        0.3854166666666667,
+        0.6145833333333334,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a18",
+      "title": "push with both hands",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.9895833333333333,
+        0.96875,
+        1.0
+      ],
+      "first_reactions": [
+        0.9895833333333334,
+        0.0,
+        0.010416666666666666,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a19",
+      "title": "knock on a door",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a1",
+      "title": "swipe to the left",
+      "move": "slash",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.9583333333333333,
+        0.875,
+        1.0
+      ],
+      "first_reactions": [
+        0.041666666666666664,
+        0.9583333333333334,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a20",
+      "title": "catch",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.9270833333333333,
+        0.78125,
+        1.0
+      ],
+      "first_reactions": [
+        0.9270833333333334,
+        0.07291666666666667,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a22",
+      "title": "jog on the spot",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a23",
+      "title": "walk on the spot",
+      "move": "idle",
+      "clips": 31,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a24",
+      "title": "stand up",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a25",
+      "title": "sit down",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a26",
+      "title": "lunge",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a27",
+      "title": "squat",
+      "move": "idle",
+      "clips": 31,
+      "people_or_films": 8,
+      "right": [
+        0.8494623655913979,
+        0.5913978494623655,
+        1.0
+      ],
+      "first_reactions": [
+        0.8494623655913979,
+        0.010752688172043012,
+        0.021505376344086023,
+        0.11827956989247312
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a2",
+      "title": "swipe to the right",
+      "move": "slash",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.6979166666666666,
+        0.40625,
+        0.9375
+      ],
+      "first_reactions": [
+        0.3020833333333333,
+        0.6979166666666666,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a3",
+      "title": "wave",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.8958333333333333,
+        0.6875,
+        1.0
+      ],
+      "first_reactions": [
+        0.8958333333333334,
+        0.10416666666666667,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a4",
+      "title": "clap",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a6",
+      "title": "cross the arms",
+      "move": "block",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.90625,
+        0.7708333333333333,
+        1.0
+      ],
+      "first_reactions": [
+        0.09375,
+        0.0,
+        0.90625,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a7",
+      "title": "basketball throw",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "utd_mhad",
+      "label": "a9",
+      "title": "circle in the air",
+      "move": "idle",
+      "clips": 32,
+      "people_or_films": 8,
+      "right": [
+        0.5208333333333333,
+        0.2708333333333333,
+        0.7604166666666665
+      ],
+      "first_reactions": [
+        0.5208333333333334,
+        0.4791666666666667,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "brush_hair",
+      "title": "brush hair",
+      "move": "idle",
+      "clips": 83,
+      "people_or_films": 29,
+      "right": [
+        0.8393574297188756,
+        0.7692234848484848,
+        0.9037152777777778
+      ],
+      "first_reactions": [
+        0.8393574297188755,
+        0.13654618473895583,
+        0.004016064257028112,
+        0.020080321285140562
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "catch",
+      "title": "catch",
+      "move": "idle",
+      "clips": 91,
+      "people_or_films": 22,
+      "right": [
+        0.8681318681318682,
+        0.817828165374677,
+        0.9166666666666665
+      ],
+      "first_reactions": [
+        0.8681318681318682,
+        0.13186813186813187,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "chew",
+      "title": "chew",
+      "move": "idle",
+      "clips": 14,
+      "people_or_films": 6,
+      "right": [
+        0.9523809523809523,
+        0.8666666666666666,
+        1.0
+      ],
+      "first_reactions": [
+        0.9523809523809523,
+        0.0,
+        0.0,
+        0.047619047619047616
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "clap",
+      "title": "clap",
+      "move": "idle",
+      "clips": 126,
+      "people_or_films": 39,
+      "right": [
+        0.9814814814814814,
+        0.9645987475216402,
+        0.9964539007092198
+      ],
+      "first_reactions": [
+        0.9814814814814815,
+        0.015873015873015872,
+        0.0026455026455026454,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "sword",
+      "title": "sword",
+      "move": "slash",
+      "clips": 196,
+      "people_or_films": 75,
+      "right": [
+        0.39115646258503395,
+        0.3279517330449931,
+        0.45437662710655286
+      ],
+      "first_reactions": [
+        0.6071428571428571,
+        0.391156462585034,
+        0.0,
+        0.0017006802721088435
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "drink",
+      "title": "drink",
+      "move": "idle",
+      "clips": 82,
+      "people_or_films": 48,
+      "right": [
+        0.9634146341463414,
+        0.9323534255599473,
+        0.9897435897435899
+      ],
+      "first_reactions": [
+        0.9634146341463414,
+        0.024390243902439025,
+        0.0040650406504065045,
+        0.008130081300813009
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "eat",
+      "title": "eat",
+      "move": "idle",
+      "clips": 49,
+      "people_or_films": 30,
+      "right": [
+        0.9931972789115646,
+        0.9777777777777777,
+        1.0
+      ],
+      "first_reactions": [
+        0.9931972789115646,
+        0.006802721088435374,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "laugh",
+      "title": "laugh",
+      "move": "idle",
+      "clips": 33,
+      "people_or_films": 12,
+      "right": [
+        0.9393939393939394,
+        0.8611111111111112,
+        1.0
+      ],
+      "first_reactions": [
+        0.9393939393939394,
+        0.020202020202020204,
+        0.010101010101010102,
+        0.030303030303030304
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "pour",
+      "title": "pour",
+      "move": "idle",
+      "clips": 106,
+      "people_or_films": 45,
+      "right": [
+        0.9842767295597484,
+        0.9645938685208596,
+        1.0
+      ],
+      "first_reactions": [
+        0.9842767295597484,
+        0.015723270440251572,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "punch",
+      "title": "punch",
+      "move": "idle",
+      "clips": 111,
+      "people_or_films": 34,
+      "right": [
+        0.8858858858858858,
+        0.7962908496732027,
+        0.9382146239614274
+      ],
+      "first_reactions": [
+        0.8858858858858859,
+        0.11411411411411411,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "push",
+      "title": "push",
+      "move": "idle",
+      "clips": 105,
+      "people_or_films": 30,
+      "right": [
+        0.9333333333333333,
+        0.8753532608695653,
+        0.9788395538395539
+      ],
+      "first_reactions": [
+        0.9333333333333333,
+        0.06031746031746032,
+        0.0,
+        0.006349206349206349
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "shake_hands",
+      "title": "shake hands",
+      "move": "idle",
+      "clips": 149,
+      "people_or_films": 71,
+      "right": [
+        0.948545861297539,
+        0.9154161013116238,
+        0.9755596026490067
+      ],
+      "first_reactions": [
+        0.9485458612975392,
+        0.0447427293064877,
+        0.0022371364653243847,
+        0.0044742729306487695
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "shoot_bow",
+      "title": "shoot bow",
+      "move": "shoot",
+      "clips": 102,
+      "people_or_films": 30,
+      "right": [
+        0.738562091503268,
+        0.556830065359477,
+        0.8726640024711378
+      ],
+      "first_reactions": [
+        0.16013071895424835,
+        0.10130718954248366,
+        0.0,
+        0.738562091503268
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "shoot_gun",
+      "title": "shoot gun",
+      "move": "idle",
+      "clips": 97,
+      "people_or_films": 30,
+      "right": [
+        0.8281786941580755,
+        0.6932095171557212,
+        0.9689998980008159
+      ],
+      "first_reactions": [
+        0.8281786941580757,
+        0.09621993127147767,
+        0.0,
+        0.07560137457044673
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "sit",
+      "title": "sit",
+      "move": "idle",
+      "clips": 130,
+      "people_or_films": 69,
+      "right": [
+        0.9717948717948719,
+        0.9419092238171186,
+        0.99280704008222
+      ],
+      "first_reactions": [
+        0.9717948717948718,
+        0.020512820512820513,
+        0.007692307692307693,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "smile",
+      "title": "smile",
+      "move": "idle",
+      "clips": 4,
+      "people_or_films": 3,
+      "right": [
+        0.9166666666666666,
+        0.8333333333333334,
+        1.0
+      ],
+      "first_reactions": [
+        0.9166666666666666,
+        0.08333333333333333,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "smoke",
+      "title": "smoke",
+      "move": "idle",
+      "clips": 25,
+      "people_or_films": 14,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "stand",
+      "title": "stand",
+      "move": "idle",
+      "clips": 136,
+      "people_or_films": 72,
+      "right": [
+        0.9485294117647058,
+        0.9141373411534701,
+        0.9743638676844785
+      ],
+      "first_reactions": [
+        0.9485294117647058,
+        0.04656862745098039,
+        0.0,
+        0.004901960784313725
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "swing_baseball",
+      "title": "swing baseball",
+      "move": "slash",
+      "clips": 135,
+      "people_or_films": 22,
+      "right": [
+        0.6444444444444445,
+        0.5243853265145555,
+        0.9019661125319693
+      ],
+      "first_reactions": [
+        0.35555555555555557,
+        0.6444444444444445,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "sword_exercise",
+      "title": "sword exercise",
+      "move": "slash",
+      "clips": 122,
+      "people_or_films": 32,
+      "right": [
+        0.48907103825136616,
+        0.38636186632681957,
+        0.6089531790369778
+      ],
+      "first_reactions": [
+        0.5,
+        0.4890710382513661,
+        0.0,
+        0.01092896174863388
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "talk",
+      "title": "talk",
+      "move": "idle",
+      "clips": 37,
+      "people_or_films": 22,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "turn",
+      "title": "turn",
+      "move": "idle",
+      "clips": 163,
+      "people_or_films": 68,
+      "right": [
+        0.9775051124744377,
+        0.9638542742398164,
+        0.9891085221967574
+      ],
+      "first_reactions": [
+        0.9775051124744376,
+        0.02044989775051125,
+        0.002044989775051125,
+        0.0
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "walk",
+      "title": "walk",
+      "move": "idle",
+      "clips": 471,
+      "people_or_films": 114,
+      "right": [
+        0.9752300070771409,
+        0.9639819794135623,
+        0.9853069190312336
+      ],
+      "first_reactions": [
+        0.9752300070771408,
+        0.021939136588818117,
+        0.0014154281670205238,
+        0.0014154281670205238
+      ]
+    },
+    {
+      "collection": "hmdb51",
+      "label": "wave",
+      "title": "wave",
+      "move": "idle",
+      "clips": 89,
+      "people_or_films": 47,
+      "right": [
+        0.8913857677902621,
+        0.8352049635757502,
+        0.9437229437229436
+      ],
+      "first_reactions": [
+        0.8913857677902621,
+        0.10112359550561797,
+        0.0,
+        0.00749063670411985
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "ApplyEyeMakeup",
+      "title": "apply eye makeup",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.9466666666666668,
+        0.8933333333333333,
+        0.9866666666666666
+      ],
+      "first_reactions": [
+        0.9466666666666667,
+        0.013333333333333334,
+        0.03333333333333333,
+        0.006666666666666667
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "ApplyLipstick",
+      "title": "apply lipstick",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.92,
+        0.82,
+        0.9933333333333333
+      ],
+      "first_reactions": [
+        0.92,
+        0.006666666666666667,
+        0.07333333333333333,
+        0.0
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "Archery",
+      "title": "archery",
+      "move": "shoot",
+      "clips": 131,
+      "people_or_films": 24,
+      "right": [
+        0.46564885496183206,
+        0.32124231444883616,
+        0.6058385376008326
+      ],
+      "first_reactions": [
+        0.23155216284987276,
+        0.30279898218829515,
+        0.0,
+        0.46564885496183206
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "BlowDryHair",
+      "title": "blow dry hair",
+      "move": "idle",
+      "clips": 49,
+      "people_or_films": 25,
+      "right": [
+        0.7414965986394557,
+        0.6180555555555555,
+        0.8533333333333333
+      ],
+      "first_reactions": [
+        0.7414965986394558,
+        0.17006802721088435,
+        0.0,
+        0.08843537414965986
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "BoxingSpeedBag",
+      "title": "boxing speed bag",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.6266666666666666,
+        0.5,
+        0.7468333333333325
+      ],
+      "first_reactions": [
+        0.6266666666666667,
+        0.32666666666666666,
+        0.0,
+        0.04666666666666667
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "BrushingTeeth",
+      "title": "brushing teeth",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.8733333333333334,
+        0.8,
+        0.9399999999999998
+      ],
+      "first_reactions": [
+        0.8733333333333333,
+        0.02666666666666667,
+        0.006666666666666667,
+        0.09333333333333334
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "CuttingInKitchen",
+      "title": "cutting in kitchen",
+      "move": "idle",
+      "clips": 31,
+      "people_or_films": 19,
+      "right": [
+        0.881720430107527,
+        0.8095238095238094,
+        0.9411764705882353
+      ],
+      "first_reactions": [
+        0.8817204301075269,
+        0.07526881720430108,
+        0.0,
+        0.043010752688172046
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "HeadMassage",
+      "title": "head massage",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.8733333333333333,
+        0.7866666666666666,
+        0.9466666666666665
+      ],
+      "first_reactions": [
+        0.8733333333333333,
+        0.12,
+        0.0,
+        0.006666666666666667
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "JugglingBalls",
+      "title": "juggling balls",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.8733333333333333,
+        0.78,
+        0.9533333333333333
+      ],
+      "first_reactions": [
+        0.8733333333333333,
+        0.10666666666666667,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "PlayingFlute",
+      "title": "playing flute",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.8666666666666667,
+        0.7733333333333333,
+        0.9533333333333333
+      ],
+      "first_reactions": [
+        0.8666666666666667,
+        0.13333333333333333,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "PlayingGuitar",
+      "title": "playing guitar",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "PlayingViolin",
+      "title": "playing violin",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.9333333333333332,
+        0.8466666666666666,
+        0.9933333333333333
+      ],
+      "first_reactions": [
+        0.9333333333333333,
+        0.013333333333333334,
+        0.0,
+        0.05333333333333334
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "ShavingBeard",
+      "title": "shaving beard",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        0.9466666666666665,
+        0.8933333333333333,
+        0.9866666666666666
+      ],
+      "first_reactions": [
+        0.9466666666666667,
+        0.013333333333333334,
+        0.006666666666666667,
+        0.03333333333333333
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "TennisSwing",
+      "title": "tennis swing",
+      "move": "slash",
+      "clips": 155,
+      "people_or_films": 25,
+      "right": [
+        0.7204301075268816,
+        0.6268325360970856,
+        0.8085596483580355
+      ],
+      "first_reactions": [
+        0.27741935483870966,
+        0.7204301075268817,
+        0.0,
+        0.002150537634408602
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "Typing",
+      "title": "typing",
+      "move": "idle",
+      "clips": 25,
+      "people_or_films": 14,
+      "right": [
+        0.9866666666666666,
+        0.9583333333333334,
+        1.0
+      ],
+      "first_reactions": [
+        0.9866666666666667,
+        0.013333333333333334,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "collection": "ucf101",
+      "label": "WritingOnBoard",
+      "title": "writing on board",
+      "move": "idle",
+      "clips": 50,
+      "people_or_films": 25,
+      "right": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "first_reactions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "swings_in_films": [
+    {
+      "hands_in_sight": [
+        0.0,
+        0.2962962962962963,
+        0.5227272727272727
+      ],
+      "clips": 151,
+      "right": [
+        0.3487858719646799,
+        0.2899268477805695,
+        0.41779562043795615
+      ]
+    },
+    {
+      "hands_in_sight": [
+        0.5294117647058824,
+        0.7590361445783133,
+        0.87248322147651
+      ],
+      "clips": 151,
+      "right": [
+        0.5629139072847682,
+        0.4717392363140463,
+        0.6363636363636364
+      ]
+    },
+    {
+      "hands_in_sight": [
+        0.8732394366197183,
+        0.9615384615384616,
+        1.0
+      ],
+      "clips": 151,
+      "right": [
+        0.5673289183222959,
+        0.42857142857142855,
+        0.6918294863199564
+      ]
+    }
+  ],
+  "bows_in_films": [
+    {
+      "hands_in_sight": [
+        0.01694915254237288,
+        0.5038938492063492,
+        0.8503937007874016
+      ],
+      "clips": 34,
+      "right": [
+        0.5686274509803921,
+        0.3238095238095238,
+        0.8529411764705882
+      ]
+    },
+    {
+      "hands_in_sight": [
+        0.8631178707224335,
+        0.9736133088140957,
+        0.9966101694915255
+      ],
+      "clips": 34,
+      "right": [
+        0.8333333333333333,
+        0.625,
+        0.9333333333333333
+      ]
+    },
+    {
+      "hands_in_sight": [
+        0.9967948717948718,
+        1.0,
+        1.0
+      ],
+      "clips": 34,
+      "right": [
+        0.8137254901960783,
+        0.6231884057971014,
+        0.9298245614035087
+      ]
+    }
+  ]
+}

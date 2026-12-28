@@ -21,6 +21,20 @@ def gather(parts: Sequence[tuple[np.ndarray, Reactions]]) -> Reactions:
     return Reactions(together("truth"), together("first"), together("events"), together("seconds"))
 
 
+def draw_groups(groups: Sequence[str], draws: int = 2000, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """The number of the group each clip belongs to, and how often every group was drawn in every draw."""
+    names, member = np.unique(np.array(groups), return_inverse=True)
+    chance = np.full(len(names), 1 / len(names))
+    return member, np.random.default_rng(seed).multinomial(len(names), chance, size=draws)
+
+
+def share_with_interval(hits: np.ndarray, groups: Sequence[str]) -> list[float]:
+    """The share of hits and its 95 % interval, from drawing whole people and films."""
+    member, drawn = draw_groups(groups)
+    found, clips = drawn @ np.bincount(member, weights=hits), drawn @ np.bincount(member)
+    return [float(hits.mean()), *_interval(found / clips)]
+
+
 class Scoreboard:
     """One row per recogniser.
 
@@ -29,9 +43,7 @@ class Scoreboard:
     """
 
     def __init__(self, groups: Sequence[str], draws: int = 2000, seed: int = 0) -> None:
-        names, self._member = np.unique(np.array(groups), return_inverse=True)
-        chance = np.full(len(names), 1 / len(names))
-        self._draws = np.random.default_rng(seed).multinomial(len(names), chance, size=draws)
+        self._member, self._draws = draw_groups(groups, draws, seed)
         self._drawn: dict[str, np.ndarray] = {}
         self._rows: dict[str, dict[str, Any]] = {}
 

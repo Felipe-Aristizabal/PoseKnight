@@ -58,6 +58,44 @@ class LabelTable:
         return LabelTable(actions, frozenset(table["lookalike"]))
 
 
+# UTD-MHAD only numbers its actions.
+UTD_MHAD_TITLES = {
+    "a1": "swipe to the left",
+    "a2": "swipe to the right",
+    "a3": "wave",
+    "a4": "clap",
+    "a5": "throw",
+    "a6": "cross the arms",
+    "a7": "basketball throw",
+    "a8": "cross in the air",
+    "a9": "circle in the air",
+    "a10": "circle, other way round",
+    "a11": "triangle in the air",
+    "a12": "bowling",
+    "a13": "boxing",
+    "a14": "baseball swing",
+    "a15": "tennis forehand",
+    "a16": "arm curl",
+    "a17": "tennis serve",
+    "a18": "push with both hands",
+    "a19": "knock on a door",
+    "a20": "catch",
+    "a21": "pick up and throw",
+    "a22": "jog on the spot",
+    "a23": "walk on the spot",
+    "a24": "stand up",
+    "a25": "sit down",
+    "a26": "lunge",
+    "a27": "squat",
+}
+
+
+def in_plain_words(label: str) -> str:
+    """The name of a class for readers: ``a14``, ``swing_baseball`` and ``TennisSwing`` become words."""
+    spaced = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", label).replace("_", " ").lower()
+    return UTD_MHAD_TITLES.get(label, spaced)
+
+
 # How each dataset names its files: what was filmed, and who or what the clip belongs to.
 UTD_MHAD = re.compile(r"(?P<label>a\d+)_(?P<group>s\d+)_t\d+_color")
 HMDB51 = re.compile(
