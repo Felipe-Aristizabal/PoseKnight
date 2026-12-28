@@ -8,7 +8,7 @@ What one decision costs is measured first, because that needs a computer that do
 takes hours. It remembers every finished run and goes on where it stopped.
 
     uv run python experiments/07_pixels_or_points.py
-    uv run python experiments/07_pixels_or_points.py --keep-cost
+    uv run python experiments/07_pixels_or_points.py --keep-cost --only points pixels_frozen
 """
 
 from __future__ import annotations
@@ -38,6 +38,8 @@ from poseknight_vision.video.moments import Decisions, choose_trigger
 from poseknight_vision.video.network import WEIGHTS, pretrained, split
 from poseknight_vision.video.store import SEEN, Stored, extract
 
+NAMES = ("points", "pixels_frozen", "pixels_fine_tuned")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(
@@ -47,6 +49,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=6, help="that read videos")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--keep-cost", action="store_true", help="do not measure the cost again")
+    parser.add_argument("--only", nargs="+", choices=NAMES, default=NAMES, help="leave out the others")
     options = parser.parse_args()
 
     plan, study = TrainingPlan.read(CONFIGS / "training.toml"), load_study()
@@ -84,7 +87,8 @@ def main() -> None:
         DATA / "runs" / "07", {"plan": plan.model_dump(), "clips": len(study.clips), "method": method}
     )
     board = Scoreboard(study.groups)
-    for name, (title, test) in recognisers.items():
+    for name in options.only:
+        title, test = recognisers[name]
         start = time.perf_counter()
         repeats = [
             gather(

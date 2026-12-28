@@ -39,19 +39,6 @@ def kinds_of_training(known: dict[str, Any], unseen: dict[str, Any], game: dict[
     )
 
 
-def pixels_or_points(known: dict[str, Any], unseen: dict[str, Any]) -> Figure:
-    return _ladder(
-        "Who sees the pixels knows more",
-        "Macro-F1 with its 95 % interval, five decisions per second.",
-        {
-            "New people and films": (known["recognisers"], f"{known['clips']:,} clips"),
-            "A whole new collection": (unseen["pixels_or_points"], f"{unseen['clips']:,} clips"),
-        },
-        "points",
-        numbered=set(known["recognisers"]),
-    )
-
-
 Test = tuple[dict[str, Any], str]  # rows by name, and what they were tested on
 
 
