@@ -1,6 +1,6 @@
 using NUnit.Framework;
-using PoseKnight.Application.Ports;
 using PoseKnight.Application.Settings;
+using PoseKnight.Tests.EditMode.Support;
 
 namespace PoseKnight.Tests.EditMode.Application
 {
@@ -9,7 +9,7 @@ namespace PoseKnight.Tests.EditMode.Application
         [Test]
         public void AChangeIsStoredAndAnnounced()
         {
-            var store = new MemoryStore();
+            var store = new FakeSettingsStore();
             var keeper = new SettingsKeeper(store);
             GameSettings announced = null;
             keeper.Changed += settings => announced = settings;
@@ -24,24 +24,9 @@ namespace PoseKnight.Tests.EditMode.Application
         [Test]
         public void TheLastChoicesAreThereAtTheNextStart()
         {
-            var store = new MemoryStore();
+            var store = new FakeSettingsStore();
             new SettingsKeeper(store).Change(settings => settings.WithMusicVolume(0.2f));
             Assert.That(new SettingsKeeper(store).Current.MusicVolume, Is.EqualTo(0.2f));
-        }
-
-        private sealed class MemoryStore : ISettingsStore
-        {
-            private GameSettings _settings = GameSettings.Default;
-
-            public GameSettings Load()
-            {
-                return _settings;
-            }
-
-            public void Save(GameSettings settings)
-            {
-                _settings = settings;
-            }
         }
     }
 }
