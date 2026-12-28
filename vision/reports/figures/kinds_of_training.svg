@@ -1,0 +1,3096 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="434.88pt" viewBox="0 0 720 434.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 434.88
+L 720 434.88
+L 720 0
+L 0 0
+z
+" style="fill: #f2ecdc; stroke: #1d130e; stroke-width: 3; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 22.17375 141.12
+L 253.44 141.12
+L 253.44 165.6
+L 22.17375 165.6
+L 33.69375 153.36
+z
+" style="fill: #c4381f; stroke: #1d130e; stroke-width: 2; stroke-linejoin: miter"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_3">
+    <path d="M 266.4 368.64
+L 471.6 368.64
+L 471.6 136.8
+L 266.4 136.8
+L 266.4 368.64
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 295.714286 368.64
+L 295.714286 136.8
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <!-- 0.4 -->
+      <g style="fill: #5e5048" transform="translate(285.883036 385.24) scale(0.16 -0.16)">
+       <defs>
+        <path id="GrenzePoseKnight-1e7" d="M 1677 -58
+Q 1139 -58 816 176
+Q 493 410 352 832
+Q 211 1254 211 1824
+Q 211 2221 300 2573
+Q 390 2925 569 3190
+Q 749 3456 1030 3603
+Q 1312 3750 1690 3750
+Q 2227 3750 2547 3520
+Q 2867 3290 3011 2867
+Q 3155 2445 3155 1875
+Q 3155 1478 3065 1126
+Q 2976 774 2797 508
+Q 2618 243 2336 92
+Q 2054 -58 1677 -58
+z
+M 1677 403
+Q 1779 403 1888 435
+Q 1997 467 2074 525
+Q 2157 781 2182 1139
+Q 2208 1498 2208 1843
+Q 2208 2125 2192 2384
+Q 2176 2643 2121 2848
+Q 2067 3053 1964 3171
+Q 1862 3290 1690 3290
+Q 1587 3290 1478 3261
+Q 1370 3232 1293 3168
+Q 1210 2912 1184 2557
+Q 1158 2202 1158 1850
+Q 1158 1568 1174 1309
+Q 1190 1050 1244 845
+Q 1299 640 1401 521
+Q 1504 403 1677 403
+z
+" transform="scale(0.015625)"/>
+        <path id="GrenzePoseKnight-251" d="M 518 -90
+Q 493 -90 435 -35
+Q 378 19 326 80
+Q 275 141 275 179
+L 256 717
+Q 358 742 492 764
+Q 627 787 752 806
+Q 877 826 947 826
+Q 973 826 1033 768
+Q 1094 710 1145 646
+Q 1197 582 1190 550
+L 1139 0
+Q 1018 -19 880 -38
+Q 742 -58 640 -74
+Q 538 -90 518 -90
+z
+" transform="scale(0.015625)"/>
+        <path id="GrenzePoseKnight-1eb" d="M 109 902
+L -19 1466
+L 1126 3693
+L 2394 3693
+L 2336 3155
+L 1466 3155
+L 698 1606
+L 826 902
+L 109 902
+z
+M 902 0
+L 896 378
+L 1894 570
+L 2925 358
+L 2925 0
+L 902 0
+z
+M 109 902
+L -19 1466
+L 717 1549
+L 2925 1549
+L 2925 902
+L 109 902
+z
+M 1542 0
+L 1542 3693
+L 2394 3693
+L 2394 0
+L 1542 0
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1eb" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 332.357143 368.64
+L 332.357143 136.8
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <!-- 0.5 -->
+      <g style="fill: #5e5048" transform="translate(322.822143 385.24) scale(0.16 -0.16)">
+       <defs>
+        <path id="GrenzePoseKnight-1ec" d="M 1286 -83
+Q 1197 -83 1014 -57
+Q 832 -32 627 3
+Q 422 38 275 64
+L 301 531
+Q 474 525 640 518
+Q 806 512 953 512
+Q 1101 512 1206 518
+Q 1312 525 1357 544
+Q 1421 570 1494 656
+Q 1568 742 1622 876
+Q 1677 1011 1677 1184
+Q 1677 1325 1648 1443
+Q 1619 1562 1558 1629
+Q 1498 1696 1395 1696
+Q 1344 1696 1213 1693
+Q 1082 1690 925 1680
+Q 768 1670 627 1658
+L 365 2029
+Q 685 2118 950 2192
+Q 1216 2266 1389 2310
+Q 1562 2355 1600 2355
+Q 1920 2355 2150 2214
+Q 2381 2074 2505 1840
+Q 2630 1606 2630 1312
+Q 2630 1075 2524 828
+Q 2419 582 2236 377
+Q 2054 173 1811 45
+Q 1568 -83 1286 -83
+z
+M 627 1658
+L 365 2029
+L 493 3693
+L 2278 3693
+L 2438 3027
+L 1120 3027
+L 1043 2093
+L 627 1658
+z
+M 1875 3027
+L 1971 4038
+L 2394 4038
+L 2438 3027
+L 1875 3027
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 369 368.64
+L 369 136.8
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <!-- 0.6 -->
+      <g style="fill: #5e5048" transform="translate(359.225 385.24) scale(0.16 -0.16)">
+       <defs>
+        <path id="GrenzePoseKnight-1ed" d="M 1638 -70
+Q 1178 -70 851 106
+Q 525 282 349 618
+Q 173 954 173 1414
+Q 173 1946 368 2371
+Q 563 2797 889 3097
+Q 1216 3398 1622 3577
+Q 2029 3757 2451 3802
+L 2451 3354
+Q 2086 3270 1817 3078
+Q 1549 2886 1385 2627
+Q 1222 2368 1152 2080
+L 1178 2067
+Q 1286 2118 1417 2176
+Q 1549 2234 1654 2272
+Q 1760 2310 1779 2310
+Q 2202 2310 2435 2134
+Q 2669 1958 2765 1692
+Q 2861 1427 2861 1152
+Q 2861 1030 2832 873
+Q 2803 717 2765 627
+Q 2662 499 2515 371
+Q 2368 243 2201 144
+Q 2035 45 1888 -12
+Q 1741 -70 1638 -70
+z
+M 1690 410
+Q 1754 410 1795 509
+Q 1837 608 1859 768
+Q 1882 928 1882 1107
+Q 1882 1478 1805 1619
+Q 1728 1760 1581 1760
+Q 1568 1760 1488 1744
+Q 1408 1728 1309 1699
+Q 1210 1670 1126 1645
+Q 1114 1389 1120 1165
+Q 1126 941 1180 771
+Q 1235 602 1356 506
+Q 1478 410 1690 410
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ed" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 405.642857 368.64
+L 405.642857 136.8
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <!-- 0.7 -->
+      <g style="fill: #5e5048" transform="translate(396.267857 385.24) scale(0.16 -0.16)">
+       <defs>
+        <path id="GrenzePoseKnight-1ee" d="M 928 -83
+Q 896 -83 813 -12
+Q 730 58 640 147
+Q 550 237 493 307
+L 1843 2931
+L 1837 3021
+L 627 3021
+L 166 3693
+L 2355 3693
+Q 2394 3667 2464 3587
+Q 2534 3507 2595 3414
+Q 2656 3322 2675 3258
+L 1331 -13
+Q 1286 -26 1206 -42
+Q 1126 -58 1049 -70
+Q 973 -83 928 -83
+z
+M 224 2432
+L 166 3693
+L 794 3693
+L 659 2432
+L 224 2432
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ee" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 442.285714 368.64
+L 442.285714 136.8
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <!-- 0.8 -->
+      <g style="fill: #5e5048" transform="translate(432.663214 385.24) scale(0.16 -0.16)">
+       <defs>
+        <path id="GrenzePoseKnight-1ef" d="M 1530 -83
+Q 1011 -83 707 67
+Q 403 218 275 448
+Q 147 678 147 922
+Q 147 1216 288 1430
+Q 429 1645 730 1824
+L 730 1869
+Q 525 2016 377 2230
+Q 230 2445 230 2707
+Q 230 2822 246 2912
+Q 262 3002 288 3072
+Q 326 3136 460 3254
+Q 595 3373 768 3494
+Q 941 3616 1120 3699
+Q 1299 3782 1427 3782
+Q 1805 3782 2080 3657
+Q 2355 3533 2505 3331
+Q 2656 3130 2656 2886
+Q 2656 2547 2502 2336
+Q 2349 2125 2157 1971
+L 2157 1933
+Q 2310 1837 2441 1702
+Q 2573 1568 2656 1398
+Q 2739 1229 2739 1018
+Q 2739 915 2723 803
+Q 2707 691 2682 627
+Q 2643 563 2505 444
+Q 2368 326 2195 208
+Q 2022 90 1843 3
+Q 1664 -83 1530 -83
+z
+M 1664 403
+Q 1677 403 1705 441
+Q 1734 480 1766 544
+Q 1798 608 1820 685
+Q 1843 762 1843 845
+Q 1843 998 1734 1126
+Q 1626 1254 1453 1369
+Q 1280 1485 1094 1594
+Q 1043 1504 998 1363
+Q 954 1222 954 1094
+Q 954 928 1002 771
+Q 1050 614 1203 508
+Q 1357 403 1664 403
+z
+M 1747 2189
+Q 1792 2291 1821 2438
+Q 1850 2586 1850 2726
+Q 1850 2867 1808 2998
+Q 1766 3130 1657 3213
+Q 1549 3296 1350 3296
+Q 1306 3296 1264 3277
+Q 1222 3258 1193 3213
+Q 1165 3168 1149 3097
+Q 1133 3027 1133 2931
+Q 1133 2739 1219 2604
+Q 1306 2470 1446 2374
+Q 1587 2278 1747 2189
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ef" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- 3,390 clips -->
+     <g style="fill: #5e5048" transform="translate(337.03125 408.92) scale(0.16 -0.16)">
+      <defs>
+       <path id="GrenzePoseKnight-1ea" d="M 1171 -83
+Q 1088 -83 909 -57
+Q 730 -32 534 3
+Q 339 38 192 64
+L 224 531
+Q 339 525 502 518
+Q 666 512 826 512
+Q 986 512 1110 518
+Q 1235 525 1280 544
+Q 1350 576 1424 659
+Q 1498 742 1549 876
+Q 1600 1011 1600 1184
+Q 1600 1382 1536 1500
+Q 1472 1619 1344 1619
+L 787 1619
+L 800 2029
+L 1850 2144
+L 1843 2003
+Q 2157 1952 2355 1741
+Q 2554 1530 2554 1229
+Q 2554 1018 2451 790
+Q 2349 563 2160 364
+Q 1971 166 1721 41
+Q 1472 -83 1171 -83
+z
+M 243 2509
+L 205 3584
+L 781 3584
+L 646 2509
+L 243 2509
+z
+M 787 1619
+L 800 2029
+Q 1069 2099 1232 2230
+Q 1395 2362 1475 2528
+Q 1555 2694 1555 2874
+Q 1555 3040 1510 3142
+Q 1466 3245 1370 3245
+Q 1331 3245 1200 3213
+Q 1069 3181 886 3129
+Q 704 3078 518 3014
+L 205 3584
+Q 416 3622 653 3660
+Q 890 3699 1098 3724
+Q 1306 3750 1427 3750
+Q 1862 3750 2147 3555
+Q 2432 3360 2432 2957
+Q 2432 2733 2320 2547
+Q 2208 2362 2022 2208
+Q 1837 2054 1619 1939
+Q 1402 1824 1184 1744
+Q 966 1664 787 1619
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-252" d="M 659 -934
+L 294 -749
+Q 333 -646 374 -521
+Q 416 -397 454 -269
+Q 493 -141 512 -32
+Q 467 6 396 64
+Q 326 122 333 160
+L 365 742
+Q 461 762 579 781
+Q 698 800 816 813
+Q 934 826 1018 826
+Q 1043 826 1100 774
+Q 1158 723 1203 662
+Q 1248 602 1248 570
+L 1248 243
+Q 1248 70 1155 -144
+Q 1062 -358 924 -566
+Q 787 -774 659 -934
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-1f0" d="M 563 -70
+L 563 378
+Q 934 461 1196 653
+Q 1459 845 1625 1104
+Q 1792 1363 1856 1651
+L 1830 1664
+Q 1709 1606 1577 1548
+Q 1446 1491 1344 1452
+Q 1242 1414 1216 1414
+Q 806 1414 579 1574
+Q 352 1734 262 1987
+Q 173 2240 173 2509
+Q 173 2669 201 2832
+Q 230 2995 282 3110
+Q 390 3245 531 3366
+Q 672 3488 832 3587
+Q 992 3686 1136 3744
+Q 1280 3802 1376 3802
+Q 1837 3802 2163 3622
+Q 2490 3443 2662 3110
+Q 2835 2778 2835 2317
+Q 2835 1773 2640 1347
+Q 2445 922 2121 621
+Q 1798 320 1392 147
+Q 986 -26 563 -70
+z
+M 1453 1965
+Q 1491 1965 1568 1981
+Q 1645 1997 1734 2025
+Q 1824 2054 1888 2086
+Q 1907 2342 1897 2566
+Q 1888 2790 1833 2960
+Q 1779 3130 1660 3226
+Q 1542 3322 1338 3322
+Q 1254 3322 1203 3245
+Q 1152 3168 1129 3014
+Q 1107 2861 1107 2624
+Q 1107 2234 1196 2099
+Q 1286 1965 1453 1965
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-242" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-108" d="M 1261 -70
+Q 934 -70 691 93
+Q 448 256 310 563
+Q 173 870 173 1306
+Q 173 1613 224 1885
+Q 275 2157 339 2298
+Q 397 2374 550 2489
+Q 704 2605 883 2723
+Q 1062 2842 1219 2918
+Q 1376 2995 1446 2995
+Q 1613 2995 1843 2956
+Q 2074 2918 2272 2854
+L 2253 1914
+L 1741 1914
+L 1632 2413
+Q 1568 2445 1488 2477
+Q 1408 2509 1338 2509
+Q 1318 2509 1299 2502
+Q 1280 2496 1261 2483
+Q 1216 2445 1184 2304
+Q 1152 2163 1133 1945
+Q 1114 1728 1114 1453
+Q 1114 1190 1165 995
+Q 1216 800 1312 694
+Q 1408 589 1542 589
+L 2272 589
+L 2272 211
+Q 2182 186 2044 134
+Q 1907 83 1756 35
+Q 1606 -13 1472 -41
+Q 1338 -70 1261 -70
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-14d" d="M 614 -70
+Q 595 -70 524 -19
+Q 454 32 393 96
+Q 333 160 333 179
+L 333 3622
+L 70 3718
+L 70 4077
+Q 250 4109 448 4137
+Q 646 4166 803 4185
+Q 960 4205 992 4205
+Q 1011 4205 1068 4153
+Q 1126 4102 1177 4041
+Q 1229 3981 1229 3955
+L 1229 518
+L 1478 422
+L 1478 64
+Q 1318 38 1129 3
+Q 941 -32 797 -51
+Q 653 -70 614 -70
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-135" d="M 685 -70
+Q 666 -70 589 -16
+Q 512 38 448 102
+Q 384 166 384 192
+L 384 2426
+L 128 2509
+L 128 2867
+Q 301 2893 493 2925
+Q 685 2957 838 2976
+Q 992 2995 1024 2995
+Q 1050 2995 1110 2940
+Q 1171 2886 1225 2825
+Q 1280 2765 1280 2733
+L 1280 506
+L 1536 422
+L 1536 64
+Q 1376 38 1190 3
+Q 1005 -32 861 -51
+Q 717 -70 685 -70
+z
+M 384 3437
+L 326 4192
+L 1075 4230
+L 1209 4058
+L 1152 3437
+L 384 3437
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-17f" d="M 582 -1178
+Q 563 -1178 505 -1126
+Q 448 -1075 393 -1014
+Q 339 -954 339 -928
+L 384 186
+L 384 2413
+L 128 2509
+L 128 2867
+Q 198 2880 332 2902
+Q 467 2925 608 2947
+Q 749 2970 861 2982
+Q 973 2995 1005 2995
+Q 1024 2995 1081 2944
+Q 1139 2893 1190 2832
+Q 1242 2771 1242 2746
+L 1242 2566
+Q 1338 2637 1469 2739
+Q 1600 2842 1712 2918
+Q 1824 2995 1837 2995
+Q 2163 2995 2409 2828
+Q 2656 2662 2793 2348
+Q 2931 2035 2931 1581
+Q 2931 1286 2883 1020
+Q 2835 755 2765 608
+Q 2707 538 2553 422
+Q 2400 307 2217 195
+Q 2035 83 1875 6
+Q 1715 -70 1645 -70
+Q 1613 -70 1507 -57
+Q 1402 -45 1267 -26
+L 1267 -582
+L 1536 -678
+L 1536 -1050
+Q 1459 -1062 1315 -1084
+Q 1171 -1107 1014 -1126
+Q 858 -1146 736 -1162
+Q 614 -1178 582 -1178
+z
+M 1805 378
+Q 1856 403 1894 524
+Q 1933 646 1955 883
+Q 1978 1120 1978 1491
+Q 1978 1754 1933 1949
+Q 1888 2144 1821 2253
+Q 1754 2362 1683 2362
+Q 1664 2362 1590 2330
+Q 1517 2298 1430 2256
+Q 1344 2214 1280 2182
+L 1280 557
+Q 1357 512 1465 461
+Q 1574 410 1670 384
+Q 1766 358 1805 378
+z
+" transform="scale(0.015625)"/>
+       <path id="GrenzePoseKnight-189" d="M 1510 -70
+Q 1434 -70 1267 -64
+Q 1101 -58 893 -45
+Q 685 -32 489 -16
+Q 294 0 160 13
+L 179 1050
+L 614 1050
+L 749 544
+Q 851 512 982 477
+Q 1114 442 1232 419
+Q 1350 397 1414 397
+Q 1446 397 1475 454
+Q 1504 512 1523 582
+Q 1542 653 1542 678
+Q 1542 800 1465 873
+Q 1389 947 1245 1024
+Q 1101 1101 896 1210
+Q 608 1382 451 1516
+Q 294 1651 236 1785
+Q 179 1920 179 2074
+Q 179 2163 188 2249
+Q 198 2336 218 2406
+Q 282 2490 387 2589
+Q 493 2688 614 2781
+Q 736 2874 845 2934
+Q 954 2995 1018 2995
+Q 1101 2995 1261 2992
+Q 1421 2989 1603 2982
+Q 1786 2976 1952 2966
+Q 2118 2957 2221 2944
+L 2202 2061
+L 1715 2061
+L 1677 2413
+Q 1651 2426 1561 2442
+Q 1472 2458 1360 2477
+Q 1248 2496 1155 2512
+Q 1062 2528 1030 2528
+Q 998 2528 976 2502
+Q 954 2477 944 2438
+Q 934 2400 934 2355
+Q 934 2266 1020 2186
+Q 1107 2106 1228 2038
+Q 1350 1971 1440 1914
+Q 1574 1837 1737 1744
+Q 1901 1651 2048 1539
+Q 2195 1427 2288 1296
+Q 2381 1165 2381 1011
+Q 2381 934 2368 832
+Q 2355 730 2323 640
+Q 2278 557 2176 438
+Q 2074 320 1952 201
+Q 1830 83 1712 6
+Q 1594 -70 1510 -70
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#GrenzePoseKnight-1ea"/>
+      <use xlink:href="#GrenzePoseKnight-252" transform="translate(42 0)"/>
+      <use xlink:href="#GrenzePoseKnight-1ea" transform="translate(65.90625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-1f0" transform="translate(107.90625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-1e7" transform="translate(154.90625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-242" transform="translate(207.5 0)"/>
+      <use xlink:href="#GrenzePoseKnight-108" transform="translate(223.90625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-14d" transform="translate(261.609375 0)"/>
+      <use xlink:href="#GrenzePoseKnight-135" transform="translate(286.609375 0)"/>
+      <use xlink:href="#GrenzePoseKnight-17f" transform="translate(312.515625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-189" transform="translate(361.015625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_4">
+    <path d="M 266.4 368.64
+L 471.6 368.64
+" style="fill: none; stroke: #ded2b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 421.320883 153.36
+L 455.142403 153.36
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #c4381f; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <!-- 0.80 -->
+    <g style="fill: #1d130e" transform="translate(465.142403 158.32) scale(0.16 -0.16)">
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ef" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1e7" transform="translate(120.28125 0)"/>
+    </g>
+   </g>
+   <g id="line2d_12">
+    <path d="M 422.819025 186.48
+L 453.361829 186.48
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 419.3366 219.6
+L 454.642574 219.6
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 415.838254 252.72
+L 445.695002 252.72
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 404.38866 285.84
+L 444.630585 285.84
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 306.879463 318.96
+L 340.110563 318.96
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <!-- 0.48 -->
+    <g style="fill: #1d130e" transform="translate(350.110563 323.92) scale(0.16 -0.16)">
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1eb" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ef" transform="translate(122.890625 0)"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <path d="M 281.970041 352.08
+L 311.259208 352.08
+" clip-path="url(#pfd5f9a828e)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <!-- 0.41 -->
+    <g style="fill: #1d130e" transform="translate(321.259208 357.04) scale(0.16 -0.16)">
+     <defs>
+      <path id="GrenzePoseKnight-1e8" d="M 922 0
+L 915 3021
+L 1850 3578
+L 1850 0
+L 922 0
+z
+M 243 0
+L 243 410
+L 1325 602
+L 2470 390
+L 2464 0
+L 243 0
+z
+M 166 2925
+L 166 3392
+L 1427 3776
+L 1850 3578
+L 1485 3021
+L 166 2925
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1eb" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1e8" transform="translate(122.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- New people and films -->
+    <g style="fill: #1d130e" transform="translate(266.4 126.8) scale(0.18 -0.18)">
+     <defs>
+      <path id="GrenzePoseKnight-6b" d="M 2618 -70
+Q 2611 -70 2566 -44
+Q 2522 -19 2483 0
+L 1766 1498
+Q 1683 1670 1593 1878
+Q 1504 2086 1433 2284
+Q 1363 2483 1318 2624
+L 1261 2624
+L 1318 794
+L 1318 563
+L 1760 416
+L 1760 0
+L 186 0
+L 186 371
+L 576 518
+L 576 3373
+L 186 3520
+L 186 3891
+L 1683 3891
+L 2509 2131
+Q 2566 2022 2630 1849
+Q 2694 1677 2755 1501
+Q 2816 1325 2854 1184
+L 2912 1184
+L 2854 3123
+L 2854 3328
+L 2419 3475
+L 2419 3891
+L 3987 3891
+L 3987 3520
+L 3603 3373
+L 3603 38
+Q 3418 19 3190 -6
+Q 2963 -32 2800 -51
+Q 2637 -70 2618 -70
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-115" d="M 1395 -77
+Q 1030 -77 755 86
+Q 480 250 326 557
+Q 173 864 173 1306
+Q 173 1613 224 1891
+Q 275 2170 339 2317
+Q 403 2394 556 2509
+Q 710 2624 896 2736
+Q 1082 2848 1242 2928
+Q 1402 3008 1472 3008
+Q 1830 3008 2086 2880
+Q 2342 2752 2473 2416
+Q 2605 2080 2605 1466
+L 1101 1338
+Q 1101 1146 1139 1002
+Q 1178 858 1245 758
+Q 1312 659 1395 611
+Q 1478 563 1562 563
+Q 1677 576 1859 582
+Q 2042 589 2221 598
+Q 2400 608 2502 608
+L 2502 237
+Q 2413 205 2253 153
+Q 2093 102 1913 48
+Q 1734 -6 1590 -41
+Q 1446 -77 1395 -77
+z
+M 1101 1734
+L 1734 1824
+Q 1734 2125 1670 2323
+Q 1606 2522 1466 2554
+Q 1434 2560 1366 2563
+Q 1299 2566 1267 2554
+Q 1229 2541 1193 2429
+Q 1158 2317 1132 2137
+Q 1107 1958 1101 1734
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-1b3" d="M 947 -77
+Q 941 -77 899 -51
+Q 858 -26 826 -6
+L 262 2419
+L -13 2502
+L -13 2867
+Q 154 2899 336 2924
+Q 518 2950 656 2972
+Q 794 2995 819 2995
+Q 845 2995 912 2950
+Q 979 2906 1043 2851
+Q 1107 2797 1114 2765
+L 1389 1306
+L 1478 806
+L 1549 806
+L 1978 2010
+L 1837 2419
+L 1555 2502
+L 1555 2867
+Q 1722 2899 1904 2924
+Q 2086 2950 2224 2972
+Q 2362 2995 2387 2995
+Q 2406 2995 2473 2950
+Q 2541 2906 2605 2851
+Q 2669 2797 2675 2765
+L 3002 1306
+L 3117 806
+L 3181 806
+L 3533 2464
+L 3098 2515
+L 3098 2918
+L 4096 2995
+Q 4122 2995 4170 2937
+Q 4218 2880 4259 2809
+Q 4301 2739 4301 2707
+L 3590 38
+Q 3418 13 3216 -12
+Q 3014 -38 2870 -57
+Q 2726 -77 2707 -77
+Q 2694 -77 2656 -51
+Q 2618 -26 2579 -6
+L 2246 1165
+L 2195 1165
+L 1837 38
+Q 1658 13 1459 -12
+Q 1261 -38 1117 -57
+Q 973 -77 947 -77
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-15f" d="M 1664 -70
+Q 947 -70 560 266
+Q 173 602 173 1331
+Q 173 1613 224 1888
+Q 275 2163 339 2298
+Q 403 2374 560 2496
+Q 717 2618 905 2733
+Q 1094 2848 1254 2928
+Q 1414 3008 1485 3008
+Q 2214 3008 2582 2646
+Q 2950 2285 2950 1619
+Q 2950 1299 2899 1030
+Q 2848 762 2790 608
+Q 2726 538 2572 426
+Q 2419 314 2236 195
+Q 2054 77 1894 3
+Q 1734 -70 1664 -70
+z
+M 1677 390
+Q 1690 397 1728 413
+Q 1766 429 1817 454
+Q 1869 480 1914 499
+Q 1939 646 1964 886
+Q 1990 1126 1990 1523
+Q 1990 1798 1939 2032
+Q 1888 2266 1773 2406
+Q 1658 2547 1459 2547
+Q 1421 2547 1382 2544
+Q 1344 2541 1299 2522
+Q 1222 2490 1177 2198
+Q 1133 1907 1133 1421
+Q 1133 1011 1213 784
+Q 1293 557 1421 473
+Q 1549 390 1677 390
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-eb" d="M 1267 -70
+Q 941 -70 694 93
+Q 448 256 310 566
+Q 173 877 173 1325
+Q 173 1619 224 1891
+Q 275 2163 339 2317
+Q 403 2387 556 2502
+Q 710 2618 892 2730
+Q 1075 2842 1232 2918
+Q 1389 2995 1459 2995
+Q 1491 2995 1635 2976
+Q 1779 2957 1977 2928
+Q 2176 2899 2377 2867
+Q 2579 2835 2726 2810
+L 2726 512
+L 2982 416
+L 2982 58
+Q 2816 32 2624 0
+Q 2432 -32 2285 -51
+Q 2138 -70 2106 -70
+Q 2086 -70 2025 -19
+Q 1965 32 1913 93
+Q 1862 154 1862 179
+L 1862 358
+Q 1773 288 1638 185
+Q 1504 83 1398 6
+Q 1293 -70 1267 -70
+z
+M 1427 563
+Q 1446 563 1516 595
+Q 1587 627 1673 668
+Q 1760 710 1830 742
+L 1830 2368
+Q 1754 2413 1645 2461
+Q 1536 2509 1443 2541
+Q 1350 2573 1306 2554
+Q 1254 2528 1212 2403
+Q 1171 2278 1152 2032
+Q 1133 1786 1133 1395
+Q 1133 1146 1177 957
+Q 1222 768 1289 665
+Q 1357 563 1427 563
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-155" d="M 672 -70
+Q 646 -70 576 -19
+Q 506 32 445 96
+Q 384 160 384 179
+L 384 2413
+L 128 2509
+L 128 2867
+Q 301 2893 493 2925
+Q 685 2957 832 2976
+Q 979 2995 1011 2995
+Q 1037 2995 1091 2944
+Q 1146 2893 1197 2832
+Q 1248 2771 1248 2746
+L 1248 2579
+Q 1325 2637 1421 2707
+Q 1517 2778 1613 2845
+Q 1709 2912 1779 2953
+Q 1850 2995 1862 2995
+Q 2176 2995 2393 2905
+Q 2611 2816 2729 2605
+Q 2848 2394 2848 2016
+L 2848 518
+L 3104 422
+L 3104 64
+Q 2931 38 2742 3
+Q 2554 -32 2413 -51
+Q 2272 -70 2240 -70
+Q 2221 -70 2147 -19
+Q 2074 32 2013 96
+Q 1952 160 1952 179
+L 1952 2010
+Q 1952 2182 1901 2256
+Q 1850 2330 1789 2346
+Q 1728 2362 1696 2362
+Q 1677 2362 1609 2333
+Q 1542 2304 1456 2269
+Q 1370 2234 1280 2189
+L 1280 518
+L 1536 422
+L 1536 64
+Q 1370 38 1181 3
+Q 992 -32 848 -51
+Q 704 -70 672 -70
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-10e" d="M 1267 -70
+Q 947 -70 697 93
+Q 448 256 310 563
+Q 173 870 173 1306
+Q 173 1619 224 1894
+Q 275 2170 339 2317
+Q 403 2394 556 2506
+Q 710 2618 892 2733
+Q 1075 2848 1232 2925
+Q 1389 3002 1459 3002
+Q 1498 3002 1600 2989
+Q 1702 2976 1843 2957
+L 1843 3622
+L 1581 3718
+L 1581 4077
+Q 1766 4109 1971 4137
+Q 2176 4166 2333 4185
+Q 2490 4205 2522 4205
+Q 2547 4205 2604 4153
+Q 2662 4102 2713 4041
+Q 2765 3981 2765 3955
+L 2726 2784
+L 2726 512
+L 2982 416
+L 2982 58
+Q 2816 32 2624 0
+Q 2432 -32 2285 -51
+Q 2138 -70 2106 -70
+Q 2086 -70 2025 -19
+Q 1965 32 1913 93
+Q 1862 154 1862 179
+L 1862 358
+Q 1773 288 1638 185
+Q 1504 83 1398 6
+Q 1293 -70 1267 -70
+z
+M 1427 563
+Q 1446 563 1513 592
+Q 1581 621 1667 665
+Q 1754 710 1830 742
+L 1830 2368
+Q 1766 2400 1657 2451
+Q 1549 2502 1449 2537
+Q 1350 2573 1306 2554
+Q 1254 2528 1212 2403
+Q 1171 2278 1152 2032
+Q 1133 1786 1133 1395
+Q 1133 1146 1177 957
+Q 1222 768 1289 665
+Q 1357 563 1427 563
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-12a" d="M 672 -70
+Q 646 -70 576 -16
+Q 506 38 442 99
+Q 378 160 378 179
+L 378 2458
+L 38 2458
+L 38 2829
+L 378 2950
+L 378 3200
+Q 378 3283 451 3408
+Q 525 3533 643 3670
+Q 762 3808 896 3929
+Q 1030 4051 1148 4128
+Q 1267 4205 1344 4205
+Q 1382 4205 1529 4198
+Q 1677 4192 1849 4185
+Q 2022 4179 2138 4166
+Q 2170 4147 2198 4089
+Q 2227 4032 2249 3977
+Q 2272 3923 2272 3898
+Q 2272 3885 2246 3817
+Q 2221 3750 2185 3664
+Q 2150 3578 2118 3510
+Q 2086 3443 2080 3430
+Q 2029 3450 1929 3488
+Q 1830 3526 1715 3571
+Q 1600 3616 1504 3645
+Q 1408 3674 1376 3674
+Q 1357 3674 1334 3638
+Q 1312 3603 1296 3536
+Q 1280 3469 1280 3373
+L 1280 2918
+L 1939 2918
+L 1939 2451
+L 1280 2451
+L 1280 544
+L 1651 416
+L 1651 77
+Q 1459 51 1244 16
+Q 1030 -19 867 -44
+Q 704 -70 672 -70
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-154" d="M 672 -70
+Q 646 -70 576 -19
+Q 506 32 445 96
+Q 384 160 384 179
+L 384 2406
+L 128 2502
+L 128 2867
+Q 301 2893 493 2921
+Q 685 2950 832 2969
+Q 979 2989 1011 2989
+Q 1037 2989 1091 2937
+Q 1146 2886 1197 2825
+Q 1248 2765 1248 2746
+L 1248 2573
+Q 1318 2637 1404 2707
+Q 1491 2778 1574 2845
+Q 1658 2912 1722 2950
+Q 1786 2989 1798 2989
+Q 2118 2989 2348 2899
+Q 2579 2810 2694 2573
+Q 2765 2637 2845 2707
+Q 2925 2778 3001 2845
+Q 3078 2912 3139 2950
+Q 3200 2989 3213 2989
+Q 3558 2989 3795 2902
+Q 4032 2816 4157 2601
+Q 4282 2387 4282 2010
+L 4282 518
+L 4531 422
+L 4531 64
+Q 4365 38 4176 3
+Q 3987 -32 3846 -51
+Q 3706 -70 3674 -70
+Q 3654 -70 3580 -19
+Q 3507 32 3443 96
+Q 3379 160 3379 179
+L 3379 2003
+Q 3379 2131 3350 2204
+Q 3322 2278 3277 2310
+Q 3232 2342 3187 2348
+Q 3142 2355 3110 2355
+Q 3104 2355 3046 2329
+Q 2989 2304 2918 2262
+Q 2848 2221 2778 2189
+L 2778 518
+L 3014 422
+L 3014 64
+Q 2854 38 2668 3
+Q 2483 -32 2345 -51
+Q 2208 -70 2176 -70
+Q 2150 -70 2080 -19
+Q 2010 32 1946 96
+Q 1882 160 1882 179
+L 1882 2003
+Q 1882 2176 1834 2249
+Q 1786 2323 1725 2339
+Q 1664 2355 1626 2355
+Q 1613 2355 1555 2329
+Q 1498 2304 1424 2262
+Q 1350 2221 1280 2189
+L 1280 518
+L 1517 422
+L 1517 64
+Q 1357 38 1171 3
+Q 986 -32 845 -51
+Q 704 -70 672 -70
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#GrenzePoseKnight-6b"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(64 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(107 0)"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(175.40625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-17f" transform="translate(191.8125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(240.3125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-15f" transform="translate(283.3125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-17f" transform="translate(332.109375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-14d" transform="translate(380.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(405.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(448.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-eb" transform="translate(465.015625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-155" transform="translate(513.3125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-10e" transform="translate(563.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(612.109375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-12a" transform="translate(628.515625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-135" transform="translate(658.71875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-14d" transform="translate(684.625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-154" transform="translate(709.625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-189" transform="translate(782.328125 0)"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <defs>
+     <path id="mcf01449d11" d="M 0 5.5
+C 1.458617 5.5 2.857689 4.920485 3.889087 3.889087
+C 4.920485 2.857689 5.5 1.458617 5.5 0
+C 5.5 -1.458617 4.920485 -2.857689 3.889087 -3.889087
+C 2.857689 -4.920485 1.458617 -5.5 0 -5.5
+C -1.458617 -5.5 -2.857689 -4.920485 -3.889087 -3.889087
+C -4.920485 -2.857689 -5.5 -1.458617 -5.5 0
+C -5.5 1.458617 -4.920485 2.857689 -3.889087 3.889087
+C -2.857689 4.920485 -1.458617 5.5 0 5.5
+z
+" style="stroke: #f2ecdc; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#mcf01449d11" x="442.169745" y="153.36" style="fill: #c4381f; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <defs>
+     <path id="maf5228389a" d="M 0 5.5
+C 1.458617 5.5 2.857689 4.920485 3.889087 3.889087
+C 4.920485 2.857689 5.5 1.458617 5.5 0
+C 5.5 -1.458617 4.920485 -2.857689 3.889087 -3.889087
+C 2.857689 -4.920485 1.458617 -5.5 0 -5.5
+C -1.458617 -5.5 -2.857689 -4.920485 -3.889087 -3.889087
+C -4.920485 -2.857689 -5.5 -1.458617 -5.5 0
+C -5.5 1.458617 -4.920485 2.857689 -3.889087 3.889087
+C -2.857689 4.920485 -1.458617 5.5 0 5.5
+z
+" style="stroke: #f2ecdc; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="441.283703" y="186.48" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="441.172752" y="219.6" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="433.140377" y="252.72" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="425.51895" y="285.84" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="325.091356" y="318.96" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <g clip-path="url(#pfd5f9a828e)">
+     <use xlink:href="#maf5228389a" x="298.49886" y="352.08" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 486 368.64
+L 691.2 368.64
+L 691.2 136.8
+L 486 136.8
+L 486 368.64
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_25">
+      <path d="M 515.314286 368.64
+L 515.314286 136.8
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_11">
+      <!-- 0.4 -->
+      <g style="fill: #5e5048" transform="translate(505.483036 385.24) scale(0.16 -0.16)">
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1eb" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_27">
+      <path d="M 551.957143 368.64
+L 551.957143 136.8
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_28"/>
+     <g id="text_12">
+      <!-- 0.5 -->
+      <g style="fill: #5e5048" transform="translate(542.422143 385.24) scale(0.16 -0.16)">
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_29">
+      <path d="M 588.6 368.64
+L 588.6 136.8
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_30"/>
+     <g id="text_13">
+      <!-- 0.6 -->
+      <g style="fill: #5e5048" transform="translate(578.825 385.24) scale(0.16 -0.16)">
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ed" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_31">
+      <path d="M 625.242857 368.64
+L 625.242857 136.8
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_32"/>
+     <g id="text_14">
+      <!-- 0.7 -->
+      <g style="fill: #5e5048" transform="translate(615.867857 385.24) scale(0.16 -0.16)">
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ee" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_33">
+      <path d="M 661.885714 368.64
+L 661.885714 136.8
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #ded2b4; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_34"/>
+     <g id="text_15">
+      <!-- 0.8 -->
+      <g style="fill: #5e5048" transform="translate(652.263214 385.24) scale(0.16 -0.16)">
+       <use xlink:href="#GrenzePoseKnight-1e7"/>
+       <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+       <use xlink:href="#GrenzePoseKnight-1ef" transform="translate(75.1875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_16">
+     <!-- 941 clips -->
+     <g style="fill: #5e5048" transform="translate(562.43875 408.92) scale(0.16 -0.16)">
+      <use xlink:href="#GrenzePoseKnight-1f0"/>
+      <use xlink:href="#GrenzePoseKnight-1eb" transform="translate(47 0)"/>
+      <use xlink:href="#GrenzePoseKnight-1e8" transform="translate(94.703125 0)"/>
+      <use xlink:href="#GrenzePoseKnight-242" transform="translate(134.90625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-108" transform="translate(151.3125 0)"/>
+      <use xlink:href="#GrenzePoseKnight-14d" transform="translate(189.015625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-135" transform="translate(214.015625 0)"/>
+      <use xlink:href="#GrenzePoseKnight-17f" transform="translate(239.921875 0)"/>
+      <use xlink:href="#GrenzePoseKnight-189" transform="translate(288.421875 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="patch_6">
+    <path d="M 486 368.64
+L 691.2 368.64
+" style="fill: none; stroke: #ded2b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_35">
+    <path d="M 601.61304 153.36
+L 646.39756 153.36
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #c4381f; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <!-- 0.70 -->
+    <g style="fill: #1d130e" transform="translate(656.39756 158.32) scale(0.16 -0.16)">
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ee" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1e7" transform="translate(117.1875 0)"/>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <path d="M 586.799727 186.48
+L 630.027941 186.48
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 591.87692 219.6
+L 639.168708 219.6
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 598.579916 252.72
+L 642.854956 252.72
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 578.796281 285.84
+L 625.335162 285.84
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 552.758034 318.96
+L 590.682369 318.96
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <!-- 0.55 -->
+    <g style="fill: #1d130e" transform="translate(600.682369 323.92) scale(0.16 -0.16)">
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(119.1875 0)"/>
+    </g>
+   </g>
+   <g id="line2d_41">
+    <path d="M 542.721441 352.08
+L 572.061124 352.08
+" clip-path="url(#p0ea6c94b40)" style="fill: none; stroke: #1a5288; stroke-opacity: 0.32; stroke-width: 6; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <!-- 0.52 -->
+    <g style="fill: #1d130e" transform="translate(582.061124 357.04) scale(0.16 -0.16)">
+     <defs>
+      <path id="GrenzePoseKnight-1e9" d="M 186 0
+L 134 346
+L 1427 2182
+Q 1594 2413 1654 2569
+Q 1715 2726 1715 2842
+Q 1715 2995 1657 3107
+Q 1600 3219 1472 3219
+Q 1446 3219 1347 3196
+Q 1248 3174 1113 3136
+Q 979 3098 851 3059
+Q 723 3021 627 2982
+L 307 3571
+Q 531 3616 758 3654
+Q 986 3693 1203 3718
+Q 1421 3744 1594 3744
+Q 2074 3744 2358 3539
+Q 2643 3334 2643 2893
+Q 2643 2694 2550 2457
+Q 2458 2221 2246 1914
+L 1402 678
+L 1408 614
+L 2291 614
+L 2387 1184
+L 2803 1184
+L 2765 0
+L 186 0
+z
+M 326 2426
+L 307 3571
+L 902 3571
+L 755 2426
+L 326 2426
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#GrenzePoseKnight-1e7"/>
+     <use xlink:href="#GrenzePoseKnight-251" transform="translate(52.59375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(75.1875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1e9" transform="translate(119.1875 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- A whole new collection -->
+    <g style="fill: #1d130e" transform="translate(486 126.8) scale(0.18 -0.18)">
+     <defs>
+      <path id="GrenzePoseKnight-1" d="M -6 0
+L -6 371
+L 390 499
+L 1446 3853
+Q 1542 3866 1702 3885
+Q 1862 3904 2025 3920
+Q 2189 3936 2304 3949
+Q 2419 3962 2438 3962
+Q 2451 3962 2492 3939
+Q 2534 3917 2566 3891
+L 3642 499
+L 4038 371
+L 4038 0
+L 2189 0
+L 2189 416
+L 2624 531
+L 2445 1171
+L 1363 1171
+L 1216 531
+L 1658 416
+L 1658 0
+L -6 0
+z
+M 1491 1677
+L 2310 1677
+L 1939 3149
+L 1869 3149
+L 1491 1677
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-131" d="M 614 -70
+Q 589 -70 518 -19
+Q 448 32 390 96
+Q 333 160 333 179
+L 333 3622
+L 70 3718
+L 70 4077
+Q 250 4109 448 4137
+Q 646 4166 800 4185
+Q 954 4205 986 4205
+Q 1005 4205 1065 4153
+Q 1126 4102 1177 4041
+Q 1229 3981 1229 3955
+L 1178 2598
+L 1222 2592
+Q 1299 2650 1392 2720
+Q 1485 2790 1574 2854
+Q 1664 2918 1731 2956
+Q 1798 2995 1811 2995
+Q 2125 2995 2342 2905
+Q 2560 2816 2675 2605
+Q 2790 2394 2790 2016
+L 2790 518
+L 3046 422
+L 3046 64
+Q 2880 38 2691 3
+Q 2502 -32 2361 -51
+Q 2221 -70 2189 -70
+Q 2163 -70 2092 -19
+Q 2022 32 1958 96
+Q 1894 160 1894 179
+L 1894 2010
+Q 1894 2176 1846 2253
+Q 1798 2330 1737 2346
+Q 1677 2362 1638 2362
+Q 1619 2362 1536 2326
+Q 1453 2291 1366 2252
+Q 1280 2214 1229 2189
+L 1229 518
+L 1478 422
+L 1478 64
+Q 1312 38 1123 3
+Q 934 -32 790 -51
+Q 646 -70 614 -70
+z
+" transform="scale(0.015625)"/>
+      <path id="GrenzePoseKnight-192" d="M 960 -70
+Q 909 -70 822 -6
+Q 736 58 653 154
+Q 570 250 509 349
+Q 448 448 448 512
+L 448 2458
+L 0 2458
+L 0 2784
+L 448 2963
+L 1018 3622
+Q 1050 3635 1152 3603
+Q 1254 3571 1344 3533
+L 1344 2918
+L 1990 2918
+L 1990 2438
+L 1344 2438
+L 1344 787
+Q 1344 634 1382 579
+Q 1421 525 1491 525
+L 2061 493
+L 2061 51
+Q 1926 32 1753 9
+Q 1581 -13 1414 -29
+Q 1248 -45 1123 -57
+Q 998 -70 960 -70
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#GrenzePoseKnight-1"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(62.796875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(79.203125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-131" transform="translate(147.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-15f" transform="translate(197.109375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-14d" transform="translate(245.90625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(270.90625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(313.90625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-155" transform="translate(330.3125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(380.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(423.609375 0)"/>
+     <use xlink:href="#GrenzePoseKnight-242" transform="translate(492.015625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-108" transform="translate(508.421875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-15f" transform="translate(546.125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-14d" transform="translate(594.921875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-14d" transform="translate(619.921875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-115" transform="translate(644.921875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-108" transform="translate(687.921875 0)"/>
+     <use xlink:href="#GrenzePoseKnight-192" transform="translate(725.625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-135" transform="translate(758.625 0)"/>
+     <use xlink:href="#GrenzePoseKnight-15f" transform="translate(784.53125 0)"/>
+     <use xlink:href="#GrenzePoseKnight-155" transform="translate(833.328125 0)"/>
+    </g>
+   </g>
+   <g id="line2d_42">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#mcf01449d11" x="624.957382" y="153.36" style="fill: #c4381f; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_43">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="609.002941" y="186.48" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_44">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="617.827967" y="219.6" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_45">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="621.770617" y="252.72" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_46">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="603.758783" y="285.84" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_47">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="571.723238" y="318.96" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_48">
+    <g clip-path="url(#p0ea6c94b40)">
+     <use xlink:href="#maf5228389a" x="558.17605" y="352.08" style="fill: #1a5288; stroke: #f2ecdc; stroke-width: 2"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_21">
+   <!-- Real clips decide, tricks add little -->
+   <g style="fill: #1d130e" transform="translate(28.8 44.64) scale(0.24 -0.24)">
+    <defs>
+     <path id="GrenzeGotischPoseKnight-92" d="M 1914 2253
+L 2522 2022
+Q 2547 2016 2576 2067
+Q 2605 2118 2627 2224
+Q 2650 2330 2662 2467
+Q 2675 2605 2675 2771
+Q 2675 3213 2592 3366
+Q 2509 3520 2323 3488
+L 1920 3430
+L 1920 3981
+L 2643 3981
+Q 2944 3981 3177 3888
+Q 3411 3795 3548 3561
+Q 3686 3328 3686 2906
+Q 3686 2784 3676 2646
+Q 3667 2509 3629 2394
+Q 3616 2336 3536 2233
+Q 3456 2131 3347 2009
+Q 3238 1888 3126 1779
+Q 3014 1670 2928 1600
+Q 2842 1530 2822 1530
+Q 2637 1530 2403 1555
+Q 2170 1581 1920 1600
+L 1914 2253
+z
+M 499 3366
+L 166 3507
+L 166 3885
+Q 282 3898 442 3917
+Q 602 3936 762 3952
+Q 922 3968 1037 3974
+Q 1152 3981 1190 3974
+Q 1261 3955 1318 3894
+Q 1376 3834 1421 3770
+Q 1466 3706 1478 3667
+L 1478 531
+L 1926 397
+L 1728 13
+Q 1613 0 1462 -19
+Q 1312 -38 1171 -54
+Q 1030 -70 928 -76
+Q 826 -83 794 -70
+Q 723 -51 662 9
+Q 602 70 560 134
+Q 518 198 499 230
+L 499 3366
+z
+M 2797 102
+Q 2714 307 2602 585
+Q 2490 864 2371 1177
+Q 2253 1491 2144 1792
+L 3142 1811
+L 3136 1715
+Q 3238 1498 3356 1274
+Q 3475 1050 3577 854
+Q 3680 659 3757 531
+L 4109 358
+L 3981 -70
+Q 3814 -77 3619 -70
+Q 3424 -64 3241 -35
+Q 3059 -6 2937 29
+Q 2816 64 2797 102
+z
+M 1862 3981
+L 2086 3981
+L 2086 762
+Q 2086 723 2041 624
+Q 1997 525 1926 397
+L 1741 397
+L 1741 3558
+Q 1741 3610 1776 3728
+Q 1811 3846 1862 3981
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-1db" d="M 1114 1382
+Q 1114 1101 1181 921
+Q 1248 742 1350 659
+Q 1453 576 1568 576
+Q 1574 576 1686 582
+Q 1798 589 1958 595
+Q 2118 602 2272 608
+Q 2426 614 2522 621
+L 2522 237
+Q 2432 211 2265 156
+Q 2099 102 1920 51
+Q 1741 0 1597 -35
+Q 1453 -70 1395 -70
+Q 1030 -70 752 90
+Q 474 250 323 557
+Q 173 864 173 1299
+Q 173 1606 221 1884
+Q 269 2163 333 2310
+Q 397 2387 553 2502
+Q 710 2618 899 2733
+Q 1088 2848 1248 2928
+Q 1408 3008 1478 3008
+Q 1850 3008 2109 2877
+Q 2368 2746 2499 2406
+Q 2630 2067 2618 1434
+L 755 1235
+L 755 1613
+L 1734 1792
+Q 1741 2125 1680 2323
+Q 1619 2522 1472 2547
+Q 1440 2554 1376 2560
+Q 1312 2566 1280 2547
+Q 1210 2502 1162 2198
+Q 1114 1894 1114 1382
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-1b3" d="M 1146 -70
+Q 800 -70 592 51
+Q 384 173 285 384
+Q 186 595 186 851
+Q 186 998 214 1152
+Q 243 1306 301 1459
+L 1114 1146
+Q 1094 1094 1081 1024
+Q 1069 954 1069 890
+Q 1069 768 1117 662
+Q 1165 557 1286 557
+Q 1344 557 1421 592
+Q 1498 627 1590 681
+Q 1683 736 1779 794
+L 1779 410
+Q 1670 326 1529 211
+Q 1389 96 1280 13
+Q 1171 -70 1146 -70
+z
+M 301 1459
+L 1715 1626
+L 1715 1242
+L 1037 1082
+L 301 1459
+z
+M 365 2387
+L 518 2970
+Q 723 2989 940 2998
+Q 1158 3008 1369 3008
+Q 1581 3008 1747 2976
+Q 1843 2963 1984 2851
+Q 2125 2739 2262 2588
+Q 2400 2438 2489 2284
+Q 2579 2131 2579 2035
+L 2579 518
+L 2842 422
+L 2842 58
+Q 2688 32 2493 0
+Q 2298 -32 2144 -51
+Q 1990 -70 1939 -70
+Q 1920 -70 1862 -19
+Q 1805 32 1753 93
+Q 1702 154 1702 179
+L 1702 378
+L 1664 429
+L 1664 1914
+Q 1664 2099 1609 2172
+Q 1555 2246 1389 2253
+Q 1267 2266 1100 2266
+Q 934 2266 764 2259
+Q 595 2253 461 2246
+L 365 2387
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-212" d="M 614 -70
+Q 589 -70 518 -19
+Q 448 32 387 96
+Q 326 160 326 186
+L 326 3616
+L 64 3712
+L 64 4083
+Q 64 4083 147 4096
+Q 230 4109 361 4128
+Q 493 4147 627 4166
+Q 762 4186 864 4198
+Q 966 4211 998 4211
+Q 1024 4211 1078 4160
+Q 1133 4109 1187 4048
+Q 1242 3987 1242 3962
+L 1242 525
+L 1491 429
+L 1491 64
+Q 1491 64 1372 41
+Q 1254 19 1091 -6
+Q 928 -32 787 -51
+Q 646 -70 614 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-358" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-1d0" d="M 1267 -70
+Q 934 -70 688 93
+Q 442 256 307 563
+Q 173 870 173 1312
+Q 173 1613 221 1885
+Q 269 2157 333 2304
+Q 397 2381 550 2496
+Q 704 2611 886 2729
+Q 1069 2848 1225 2928
+Q 1382 3008 1453 3008
+Q 1619 3008 1856 2966
+Q 2093 2925 2285 2861
+L 2266 1907
+L 1747 1907
+L 1638 2413
+Q 1574 2445 1497 2477
+Q 1421 2509 1350 2509
+Q 1331 2509 1308 2502
+Q 1286 2496 1274 2483
+Q 1229 2445 1197 2304
+Q 1165 2163 1145 1945
+Q 1126 1728 1126 1459
+Q 1126 1197 1177 1005
+Q 1229 813 1325 707
+Q 1421 602 1555 602
+L 2285 602
+L 2285 218
+Q 2202 192 2061 141
+Q 1920 90 1766 42
+Q 1613 -6 1478 -38
+Q 1344 -70 1267 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-1fb" d="M 685 -70
+Q 666 -70 589 -16
+Q 512 38 445 102
+Q 378 166 378 192
+L 378 2419
+L 122 2502
+L 122 2874
+Q 122 2874 246 2893
+Q 371 2912 544 2937
+Q 717 2963 861 2985
+Q 1005 3008 1037 3008
+Q 1062 3008 1123 2953
+Q 1184 2899 1238 2832
+Q 1293 2765 1293 2739
+L 1293 512
+L 1549 429
+L 1549 64
+Q 1549 64 1433 41
+Q 1318 19 1155 -6
+Q 992 -32 857 -51
+Q 723 -70 685 -70
+z
+M 314 4058
+Q 314 4070 394 4140
+Q 474 4211 579 4297
+Q 685 4384 768 4448
+Q 851 4512 870 4512
+Q 909 4512 995 4438
+Q 1082 4365 1171 4262
+Q 1261 4160 1328 4073
+Q 1395 3987 1389 3955
+L 1344 3782
+Q 1338 3757 1261 3686
+Q 1184 3616 1085 3536
+Q 986 3456 896 3398
+Q 806 3341 781 3341
+Q 749 3341 665 3414
+Q 582 3488 492 3587
+Q 403 3686 342 3776
+Q 282 3866 288 3891
+L 314 4058
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-243" d="M 1850 3008
+Q 2176 3008 2425 2838
+Q 2675 2669 2812 2349
+Q 2950 2029 2950 1581
+Q 2950 1286 2899 1020
+Q 2848 755 2784 614
+Q 2726 538 2569 422
+Q 2413 307 2227 195
+Q 2042 83 1882 6
+Q 1722 -70 1651 -70
+Q 1619 -70 1520 -60
+Q 1421 -51 1280 -26
+L 1280 -576
+L 1555 -672
+L 1555 -1043
+Q 1472 -1062 1325 -1088
+Q 1178 -1114 1021 -1133
+Q 864 -1152 739 -1165
+Q 614 -1178 582 -1178
+Q 563 -1178 502 -1126
+Q 442 -1075 390 -1014
+Q 339 -954 339 -928
+L 378 192
+L 378 2406
+L 122 2502
+L 122 2874
+Q 198 2886 332 2908
+Q 467 2931 614 2953
+Q 762 2976 870 2992
+Q 979 3008 1018 3008
+Q 1043 3008 1097 2953
+Q 1152 2899 1206 2838
+Q 1261 2778 1261 2752
+L 1261 2573
+Q 1350 2643 1481 2745
+Q 1613 2848 1725 2928
+Q 1837 3008 1850 3008
+z
+M 1690 2362
+Q 1670 2362 1600 2330
+Q 1530 2298 1443 2253
+Q 1357 2208 1293 2182
+L 1293 563
+Q 1370 518 1475 467
+Q 1581 416 1673 390
+Q 1766 365 1805 378
+Q 1856 410 1891 531
+Q 1926 653 1948 889
+Q 1971 1126 1971 1498
+Q 1971 1754 1929 1949
+Q 1888 2144 1821 2253
+Q 1754 2362 1690 2362
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-24c" d="M 1517 -70
+Q 1440 -70 1270 -64
+Q 1101 -58 893 -45
+Q 685 -32 483 -16
+Q 282 0 154 13
+L 173 1056
+L 614 1056
+L 749 550
+Q 851 518 985 480
+Q 1120 442 1235 419
+Q 1350 397 1414 397
+Q 1446 397 1475 435
+Q 1504 474 1520 531
+Q 1536 589 1536 640
+Q 1536 742 1459 816
+Q 1382 890 1238 973
+Q 1094 1056 890 1171
+Q 602 1338 445 1475
+Q 288 1613 230 1757
+Q 173 1901 173 2080
+Q 173 2163 182 2252
+Q 192 2342 211 2413
+Q 275 2490 384 2592
+Q 493 2694 614 2787
+Q 736 2880 845 2944
+Q 954 3008 1018 3008
+Q 1101 3008 1264 3005
+Q 1427 3002 1612 2992
+Q 1798 2982 1964 2972
+Q 2131 2963 2234 2950
+L 2214 2054
+L 1722 2054
+L 1677 2413
+Q 1651 2426 1561 2442
+Q 1472 2458 1360 2477
+Q 1248 2496 1155 2512
+Q 1062 2528 1030 2528
+Q 998 2528 979 2502
+Q 960 2477 950 2438
+Q 941 2400 941 2362
+Q 941 2253 1030 2166
+Q 1120 2080 1241 2009
+Q 1363 1939 1453 1882
+Q 1594 1805 1750 1709
+Q 1907 1613 2057 1504
+Q 2208 1395 2297 1267
+Q 2387 1139 2387 992
+Q 2387 915 2377 806
+Q 2368 698 2336 621
+Q 2285 538 2185 419
+Q 2086 301 1961 189
+Q 1837 77 1718 3
+Q 1600 -70 1517 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-1d6" d="M 1466 3008
+Q 1504 3008 1603 2992
+Q 1702 2976 1837 2963
+L 1837 3616
+L 1581 3712
+L 1581 4083
+Q 1581 4083 1667 4096
+Q 1754 4109 1888 4128
+Q 2022 4147 2160 4166
+Q 2298 4186 2403 4198
+Q 2509 4211 2534 4211
+Q 2560 4211 2617 4160
+Q 2675 4109 2726 4048
+Q 2778 3987 2778 3962
+L 2739 2784
+L 2739 518
+L 3002 422
+L 3002 58
+Q 3002 58 2877 38
+Q 2752 19 2585 -9
+Q 2419 -38 2278 -54
+Q 2138 -70 2106 -70
+Q 2086 -70 2025 -19
+Q 1965 32 1913 93
+Q 1862 154 1862 179
+L 1862 352
+Q 1773 282 1638 182
+Q 1504 83 1398 6
+Q 1293 -70 1274 -70
+Q 941 -70 694 93
+Q 448 256 310 563
+Q 173 870 173 1312
+Q 173 1619 221 1894
+Q 269 2170 333 2323
+Q 397 2394 553 2506
+Q 710 2618 892 2733
+Q 1075 2848 1235 2928
+Q 1395 3008 1466 3008
+z
+M 1318 2554
+Q 1267 2528 1225 2400
+Q 1184 2272 1165 2025
+Q 1146 1779 1146 1395
+Q 1146 1152 1190 966
+Q 1235 781 1299 675
+Q 1363 570 1434 570
+Q 1453 570 1513 598
+Q 1574 627 1648 659
+Q 1722 691 1773 720
+Q 1824 749 1824 749
+L 1824 2368
+Q 1766 2400 1660 2448
+Q 1555 2496 1459 2534
+Q 1363 2573 1318 2554
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-325" d="M 685 -941
+L 333 -768
+Q 410 -570 467 -394
+Q 525 -218 570 -51
+Q 525 -19 448 61
+Q 371 141 316 221
+Q 262 301 269 333
+L 301 480
+Q 307 506 377 573
+Q 448 640 544 717
+Q 640 794 720 851
+Q 800 909 819 909
+Q 851 909 928 841
+Q 1005 774 1091 681
+Q 1178 589 1238 509
+Q 1299 429 1299 390
+Q 1299 320 1241 150
+Q 1184 -19 1088 -227
+Q 992 -435 886 -627
+Q 781 -819 685 -941
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-254" d="M 966 -70
+Q 915 -70 828 -6
+Q 742 58 656 154
+Q 570 250 512 349
+Q 454 448 454 518
+L 454 2451
+L -6 2451
+L -6 2784
+L 454 2963
+L 1024 3642
+Q 1088 3648 1181 3613
+Q 1274 3578 1370 3546
+L 1370 2925
+L 2010 2925
+L 2010 2432
+L 1370 2432
+L 1370 787
+Q 1370 640 1405 585
+Q 1440 531 1510 531
+L 2080 499
+L 2080 51
+Q 1939 32 1763 9
+Q 1587 -13 1420 -29
+Q 1254 -45 1129 -57
+Q 1005 -70 966 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-246" d="M 672 -70
+Q 646 -70 576 -19
+Q 506 32 442 96
+Q 378 160 378 186
+L 378 2419
+L 122 2502
+L 122 2874
+Q 122 2874 243 2896
+Q 365 2918 528 2940
+Q 691 2963 832 2985
+Q 973 3008 1005 3008
+Q 1030 3008 1091 2950
+Q 1152 2893 1206 2829
+Q 1261 2765 1261 2739
+L 1261 2458
+Q 1338 2547 1421 2643
+Q 1504 2739 1584 2822
+Q 1664 2906 1721 2957
+Q 1779 3008 1798 3008
+Q 1920 3008 2057 2982
+Q 2195 2957 2259 2931
+Q 2272 2899 2304 2806
+Q 2336 2714 2336 2637
+Q 2336 2592 2297 2493
+Q 2259 2394 2208 2288
+Q 2157 2182 2112 2105
+Q 2067 2029 2048 2022
+Q 2035 2035 1958 2070
+Q 1882 2106 1795 2138
+Q 1709 2170 1651 2170
+Q 1632 2170 1587 2157
+Q 1542 2144 1484 2121
+Q 1427 2099 1376 2080
+Q 1325 2061 1293 2042
+L 1293 589
+L 1715 474
+L 1715 83
+Q 1715 83 1619 67
+Q 1523 51 1379 28
+Q 1235 6 1081 -19
+Q 928 -45 813 -57
+Q 698 -70 672 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzeGotischPoseKnight-20f" d="M 1242 2342
+L 1242 525
+L 1478 429
+L 1478 64
+Q 1293 32 1113 0
+Q 934 -32 796 -51
+Q 659 -70 614 -70
+Q 595 -70 521 -19
+Q 448 32 387 96
+Q 326 160 326 186
+L 326 3616
+L 64 3712
+L 64 4083
+Q 160 4096 304 4118
+Q 448 4141 595 4160
+Q 742 4179 854 4195
+Q 966 4211 998 4211
+Q 1024 4211 1078 4160
+Q 1133 4109 1187 4048
+Q 1242 3987 1242 3962
+L 1190 2342
+L 1242 2342
+z
+M 2291 -70
+Q 2266 -70 2202 -35
+Q 2138 0 2080 45
+Q 2022 90 2003 122
+L 1485 1062
+L 1485 1382
+Q 1651 1427 1766 1510
+Q 1882 1594 1942 1702
+Q 2003 1811 2003 1933
+Q 2003 2022 1974 2080
+Q 1946 2138 1894 2166
+Q 1843 2195 1773 2195
+Q 1760 2195 1680 2150
+Q 1600 2106 1475 2026
+Q 1350 1946 1184 1843
+L 1120 2342
+L 1242 2342
+Q 1344 2458 1446 2573
+Q 1549 2688 1635 2787
+Q 1722 2886 1786 2947
+Q 1850 3008 1869 3008
+Q 2387 3008 2620 2781
+Q 2854 2554 2854 2144
+Q 2854 1946 2774 1779
+Q 2694 1613 2572 1481
+Q 2451 1350 2323 1261
+L 2810 525
+L 3078 429
+L 3078 64
+Q 3002 45 2880 25
+Q 2758 6 2630 -19
+Q 2502 -45 2406 -57
+Q 2310 -70 2291 -70
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#GrenzeGotischPoseKnight-92"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1db" transform="translate(62.90625 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1b3" transform="translate(106 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-212" transform="translate(151.59375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-358" transform="translate(176.6875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d0" transform="translate(193.1875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-212" transform="translate(231.09375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1fb" transform="translate(256.1875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-243" transform="translate(282.28125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-24c" transform="translate(331.078125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-358" transform="translate(369.875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d6" transform="translate(386.375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1db" transform="translate(434.78125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d0" transform="translate(477.875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1fb" transform="translate(515.78125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d6" transform="translate(541.875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1db" transform="translate(590.28125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-325" transform="translate(633.375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-358" transform="translate(657.375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-254" transform="translate(673.875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-246" transform="translate(707.171875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1fb" transform="translate(743.46875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d0" transform="translate(769.5625 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-20f" transform="translate(807.46875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-24c" transform="translate(855.875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-358" transform="translate(894.671875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1b3" transform="translate(911.171875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d6" transform="translate(956.765625 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1d6" transform="translate(1005.171875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-358" transform="translate(1053.578125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-212" transform="translate(1070.078125 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1fb" transform="translate(1095.171875 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-254" transform="translate(1121.265625 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-254" transform="translate(1154.5625 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-212" transform="translate(1187.859375 0)"/>
+    <use xlink:href="#GrenzeGotischPoseKnight-1db" transform="translate(1212.953125 0)"/>
+   </g>
+  </g>
+  <g id="text_22">
+   <!-- Macro-F1 with its 95 % interval: 1 would mean every move found and nothing imagined. -->
+   <g style="fill: #5e5048" transform="translate(28.8 68.4) scale(0.16 -0.16)">
+    <defs>
+     <path id="GrenzePoseKnight-6a" d="M 147 0
+L 147 371
+L 538 518
+L 659 3373
+L 269 3520
+L 269 3891
+L 1869 3891
+L 2618 1286
+L 2701 1286
+L 3450 3891
+L 5056 3891
+L 5056 3520
+L 4666 3373
+L 4794 518
+L 5184 371
+L 5184 0
+L 3386 0
+L 3386 416
+L 3827 563
+L 3776 2637
+L 3725 2637
+Q 3686 2496 3641 2317
+Q 3597 2138 3549 1968
+Q 3501 1798 3462 1670
+L 2982 256
+Q 2848 237 2691 214
+Q 2534 192 2416 176
+Q 2298 160 2278 160
+Q 2272 160 2227 185
+Q 2182 211 2144 230
+L 1664 1677
+Q 1619 1805 1571 1977
+Q 1523 2150 1475 2329
+Q 1427 2509 1395 2637
+L 1344 2637
+L 1280 563
+L 1722 416
+L 1722 0
+L 147 0
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-182" d="M 672 -70
+Q 646 -70 576 -19
+Q 506 32 445 96
+Q 384 160 384 179
+L 384 2419
+L 128 2509
+L 128 2867
+Q 294 2893 483 2925
+Q 672 2957 819 2976
+Q 966 2995 998 2995
+Q 1018 2995 1082 2940
+Q 1146 2886 1200 2822
+Q 1254 2758 1254 2739
+L 1248 2464
+Q 1325 2554 1408 2650
+Q 1491 2746 1571 2832
+Q 1651 2918 1708 2969
+Q 1766 3021 1779 3021
+Q 1894 3021 2035 2989
+Q 2176 2957 2246 2931
+Q 2259 2899 2288 2806
+Q 2317 2714 2317 2643
+Q 2317 2598 2278 2502
+Q 2240 2406 2192 2300
+Q 2144 2195 2099 2121
+Q 2054 2048 2035 2042
+Q 1946 2093 1830 2141
+Q 1715 2189 1645 2189
+Q 1626 2189 1565 2169
+Q 1504 2150 1430 2121
+Q 1357 2093 1280 2054
+L 1280 582
+L 1690 461
+L 1690 77
+Q 1498 51 1274 16
+Q 1050 -19 880 -44
+Q 710 -70 672 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-264" d="M 218 1248
+L 218 1875
+L 1805 1875
+L 1805 1248
+L 218 1248
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-42" d="M 186 0
+L 186 371
+L 576 518
+L 576 3373
+L 186 3520
+L 186 3891
+L 3027 3891
+L 2944 2656
+L 2464 2656
+L 2387 3430
+L 1542 3341
+L 1542 2163
+L 2490 2131
+L 2490 1645
+L 1542 1606
+L 1542 570
+L 2182 397
+L 2182 0
+L 186 0
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-2c4" d="M 1632 -58
+L 3475 3910
+L 4070 3910
+L 2227 -58
+L 1632 -58
+z
+M 1485 1824
+Q 960 1824 736 2080
+Q 512 2336 512 2842
+Q 512 3123 611 3356
+Q 710 3590 928 3728
+Q 1146 3866 1491 3866
+Q 2010 3866 2234 3619
+Q 2458 3373 2458 2874
+Q 2458 2586 2358 2346
+Q 2259 2106 2044 1965
+Q 1830 1824 1485 1824
+z
+M 1446 2234
+Q 1542 2234 1628 2266
+Q 1715 2298 1805 2355
+Q 1824 2490 1833 2621
+Q 1843 2752 1843 2893
+Q 1843 3194 1776 3322
+Q 1709 3450 1530 3450
+Q 1427 3450 1334 3418
+Q 1242 3386 1146 3334
+Q 1133 3219 1126 3100
+Q 1120 2982 1120 2848
+Q 1120 2534 1187 2384
+Q 1254 2234 1446 2234
+z
+M 4211 -32
+Q 3686 -32 3462 227
+Q 3238 486 3238 986
+Q 3245 1274 3344 1507
+Q 3443 1741 3657 1878
+Q 3872 2016 4224 2016
+Q 4742 2016 4966 1766
+Q 5190 1517 5190 1024
+Q 5190 736 5088 496
+Q 4986 256 4771 112
+Q 4557 -32 4211 -32
+z
+M 4173 384
+Q 4269 384 4358 416
+Q 4448 448 4531 506
+Q 4550 640 4560 771
+Q 4570 902 4570 1043
+Q 4570 1344 4502 1472
+Q 4435 1600 4256 1600
+Q 4160 1600 4064 1568
+Q 3968 1536 3878 1485
+Q 3859 1370 3852 1251
+Q 3846 1133 3846 998
+Q 3846 685 3913 534
+Q 3981 384 4173 384
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-1b2" d="M 1037 -77
+Q 1030 -77 988 -51
+Q 947 -26 909 -6
+L 269 2419
+L -6 2502
+L -6 2867
+Q 166 2899 348 2924
+Q 531 2950 672 2972
+Q 813 2995 832 2995
+Q 858 2995 922 2950
+Q 986 2906 1050 2851
+Q 1114 2797 1120 2765
+L 1421 1306
+L 1504 755
+L 1568 755
+L 1990 2464
+L 1587 2515
+L 1587 2918
+L 2605 2995
+Q 2630 2995 2678 2937
+Q 2726 2880 2764 2809
+Q 2803 2739 2803 2707
+L 1965 38
+Q 1779 13 1571 -12
+Q 1363 -38 1209 -57
+Q 1056 -77 1037 -77
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-253" d="M 518 -90
+Q 493 -90 435 -35
+Q 378 19 326 80
+Q 275 141 275 179
+L 256 717
+Q 358 742 492 764
+Q 627 787 752 806
+Q 877 826 947 826
+Q 973 826 1033 768
+Q 1094 710 1145 646
+Q 1197 582 1190 550
+L 1139 0
+Q 1018 -19 880 -38
+Q 742 -58 640 -74
+Q 538 -90 518 -90
+z
+M 518 2131
+Q 493 2131 435 2185
+Q 378 2240 326 2301
+Q 275 2362 275 2400
+L 256 2938
+Q 358 2963 492 2985
+Q 627 3008 752 3027
+Q 877 3047 947 3047
+Q 973 3047 1033 2989
+Q 1094 2931 1145 2867
+Q 1197 2803 1190 2771
+L 1139 2221
+Q 1018 2202 880 2182
+Q 742 2163 640 2147
+Q 538 2131 518 2131
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-198" d="M 1357 -70
+Q 1050 -70 829 16
+Q 608 102 489 316
+Q 371 531 371 909
+L 371 2406
+L 122 2502
+L 122 2861
+Q 288 2893 477 2921
+Q 666 2950 806 2972
+Q 947 2995 979 2995
+Q 1005 2995 1075 2944
+Q 1146 2893 1206 2832
+Q 1267 2771 1267 2746
+L 1267 915
+Q 1267 749 1318 672
+Q 1370 595 1430 579
+Q 1491 563 1523 563
+Q 1542 563 1612 588
+Q 1683 614 1769 656
+Q 1856 698 1926 730
+L 1926 2406
+L 1677 2502
+L 1677 2861
+Q 1843 2893 2028 2921
+Q 2214 2950 2361 2972
+Q 2509 2995 2541 2995
+Q 2566 2995 2633 2944
+Q 2701 2893 2761 2832
+Q 2822 2771 2822 2746
+L 2822 512
+L 3078 416
+L 3078 58
+Q 2912 32 2717 0
+Q 2522 -32 2378 -51
+Q 2234 -70 2195 -70
+Q 2176 -70 2118 -19
+Q 2061 32 2013 93
+Q 1965 154 1965 179
+L 1965 346
+Q 1888 288 1792 217
+Q 1696 147 1603 80
+Q 1510 13 1440 -28
+Q 1370 -70 1357 -70
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-1b9" d="M 1229 -1178
+Q 1210 -1178 1158 -1098
+Q 1107 -1018 1065 -928
+Q 1024 -838 1024 -819
+L 1312 13
+Q 1216 0 1136 -13
+Q 1056 -26 1037 -26
+Q 1030 -26 988 0
+Q 947 26 909 45
+L 275 2419
+L 0 2502
+L 0 2867
+Q 166 2899 348 2924
+Q 531 2950 672 2972
+Q 813 2995 832 2995
+Q 858 2995 925 2950
+Q 992 2906 1059 2851
+Q 1126 2797 1133 2765
+L 1421 1331
+L 1504 691
+L 1568 691
+L 1997 2464
+L 1594 2515
+L 1594 2918
+L 2605 2995
+Q 2630 2995 2678 2937
+Q 2726 2880 2768 2809
+Q 2810 2739 2803 2707
+L 1971 77
+L 1818 -621
+L 2131 -736
+L 2125 -1069
+Q 1946 -1088 1754 -1117
+Q 1562 -1146 1411 -1162
+Q 1261 -1178 1229 -1178
+z
+" transform="scale(0.015625)"/>
+     <path id="GrenzePoseKnight-12b" d="M 1414 -1178
+Q 1299 -1178 1116 -1158
+Q 934 -1139 736 -1110
+Q 538 -1082 368 -1050
+Q 198 -1018 102 -998
+L 160 -461
+L 947 243
+Q 730 288 554 441
+Q 378 595 275 851
+Q 173 1107 173 1453
+Q 173 1677 221 1923
+Q 269 2170 333 2317
+Q 390 2394 534 2506
+Q 678 2618 851 2733
+Q 1024 2848 1171 2925
+Q 1318 3002 1382 3002
+Q 1414 3002 1555 2979
+Q 1696 2957 1888 2921
+Q 2080 2886 2278 2851
+Q 2477 2816 2624 2784
+L 2624 -141
+Q 2624 -269 2534 -409
+Q 2445 -550 2301 -688
+Q 2157 -826 1990 -934
+Q 1824 -1043 1673 -1110
+Q 1523 -1178 1414 -1178
+z
+M 1606 -774
+Q 1658 -774 1696 -649
+Q 1734 -525 1753 -342
+Q 1773 -160 1773 13
+L 1773 314
+L 1734 333
+Q 1651 250 1526 125
+Q 1402 0 1267 -134
+Q 1133 -269 1021 -377
+Q 909 -486 858 -544
+L 858 -589
+Q 896 -608 995 -640
+Q 1094 -672 1216 -701
+Q 1338 -730 1446 -752
+Q 1555 -774 1606 -774
+z
+M 1427 698
+Q 1446 698 1497 730
+Q 1549 762 1619 810
+Q 1690 858 1741 896
+L 1741 2368
+Q 1677 2419 1584 2467
+Q 1491 2515 1411 2544
+Q 1331 2573 1299 2560
+Q 1254 2534 1216 2457
+Q 1178 2381 1155 2253
+Q 1133 2125 1120 1945
+Q 1107 1766 1107 1542
+Q 1107 1267 1158 1078
+Q 1210 890 1283 794
+Q 1357 698 1427 698
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#GrenzePoseKnight-6a"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(82.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-108" transform="translate(131.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(168.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(203.609375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(252.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-42" transform="translate(284 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1e8" transform="translate(332.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(373.109375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(389.515625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(457.921875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(483.828125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-131" transform="translate(516.828125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(566.328125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(582.734375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(608.640625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(641.640625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(680.234375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1f0" transform="translate(696.640625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1ec" transform="translate(743.640625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(787.640625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-2c4" transform="translate(804.046875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(893.046875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(909.453125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(935.359375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(985.65625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(1018.65625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(1061.65625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(1099.859375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(1143.15625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(1191.453125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-253" transform="translate(1216.453125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(1239.15625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1e8" transform="translate(1255.5625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(1295.765625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(1312.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(1379.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(1428.46875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(1478.5625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(1503.5625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(1552.0625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(1568.46875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(1641.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(1684.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(1732.46875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(1782.765625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(1799.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(1842.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(1885.46875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(1928.46875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b9" transform="translate(1966.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(2011.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(2027.578125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(2100.28125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(2149.078125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(2192.375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(2235.375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12a" transform="translate(2251.78125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(2281.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(2330.78125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(2380.875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(2431.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(2479.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(2496.078125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(2544.375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(2594.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(2643.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(2659.578125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(2709.875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(2758.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-131" transform="translate(2791.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(2841.171875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(2867.078125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12b" transform="translate(2917.375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(2962.671875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(2979.078125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(3004.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(3077.6875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12b" transform="translate(3125.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(3171.28125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(3197.1875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(3247.484375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(3290.484375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-251" transform="translate(3338.984375 0)"/>
+   </g>
+  </g>
+  <g id="text_23">
+   <!-- Self-supervised first, then real -->
+   <g style="fill: #f2ecdc" transform="translate(59.5975 158.32) scale(0.16 -0.16)">
+    <defs>
+     <path id="GrenzePoseKnight-9f" d="M 1574 -70
+Q 1434 -70 1261 -60
+Q 1088 -51 899 -35
+Q 710 -19 524 -6
+Q 339 6 173 19
+L 218 1248
+L 710 1248
+L 832 582
+Q 998 557 1164 531
+Q 1331 506 1472 490
+Q 1613 474 1696 474
+Q 1715 474 1753 531
+Q 1792 589 1827 672
+Q 1862 755 1862 832
+Q 1862 998 1766 1123
+Q 1670 1248 1513 1353
+Q 1357 1459 1184 1562
+Q 954 1696 730 1856
+Q 506 2016 355 2240
+Q 205 2464 205 2790
+Q 205 2861 211 2941
+Q 218 3021 237 3110
+Q 301 3226 454 3370
+Q 608 3514 800 3651
+Q 992 3789 1168 3875
+Q 1344 3962 1434 3962
+Q 1510 3962 1721 3942
+Q 1933 3923 2195 3891
+Q 2458 3859 2688 3834
+L 2637 2682
+L 2150 2682
+L 2067 3290
+Q 1952 3315 1789 3340
+Q 1626 3366 1475 3388
+Q 1325 3411 1242 3411
+Q 1216 3411 1193 3385
+Q 1171 3360 1152 3315
+Q 1133 3270 1120 3209
+Q 1107 3149 1107 3072
+Q 1107 2906 1190 2774
+Q 1274 2643 1411 2537
+Q 1549 2432 1715 2330
+Q 1901 2221 2089 2105
+Q 2278 1990 2441 1852
+Q 2605 1715 2704 1532
+Q 2803 1350 2803 1107
+Q 2803 1024 2790 931
+Q 2778 838 2765 774
+Q 2694 640 2540 493
+Q 2387 346 2201 218
+Q 2016 90 1846 10
+Q 1677 -70 1574 -70
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#GrenzePoseKnight-9f"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(45.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(88.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12a" transform="translate(113.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(143.609375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(175.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(213.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(263.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(312.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(355.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(393.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(437.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(463.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(502.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(545.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(593.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12a" transform="translate(610.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(640.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(666.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(702.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(741 0)"/>
+    <use xlink:href="#GrenzePoseKnight-252" transform="translate(774 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(797.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(814.3125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-131" transform="translate(847.3125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(896.8125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(939.8125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(990.109375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(1006.515625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(1041.21875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(1084.21875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(1132.515625 0)"/>
+   </g>
+  </g>
+  <g id="text_24">
+   <!-- Made-up first, then real -->
+   <g style="fill: #1d130e" transform="translate(98.1575 191.44) scale(0.16 -0.16)">
+    <use xlink:href="#GrenzePoseKnight-6a"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(82.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(131.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(179.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(222.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(254.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(304.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(352.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12a" transform="translate(369.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(399.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(425.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(461.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(500 0)"/>
+    <use xlink:href="#GrenzePoseKnight-252" transform="translate(533 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(556.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(573.3125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-131" transform="translate(606.3125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(655.8125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(698.8125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(749.109375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(765.515625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(800.21875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(843.21875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(891.515625 0)"/>
+   </g>
+  </g>
+  <g id="text_25">
+   <!-- Real clips, varied -->
+   <g style="fill: #1d130e" transform="translate(140.43 224.56) scale(0.16 -0.16)">
+    <defs>
+     <path id="GrenzePoseKnight-98" d="M 186 0
+L 186 371
+L 576 518
+L 576 3373
+L 186 3520
+L 186 3891
+L 2298 3891
+Q 2630 3891 2860 3788
+Q 3091 3686 3209 3452
+Q 3328 3219 3328 2810
+Q 3328 2368 3145 2099
+Q 2963 1830 2694 1709
+L 2694 1670
+Q 2771 1542 2867 1385
+Q 2963 1229 3056 1065
+Q 3149 902 3238 758
+Q 3328 614 3386 518
+L 3731 378
+L 3731 0
+L 2541 0
+Q 2502 96 2419 281
+Q 2336 467 2237 697
+Q 2138 928 2035 1158
+Q 1933 1389 1850 1574
+L 1542 1574
+L 1542 563
+L 1946 403
+L 1946 0
+L 186 0
+z
+M 1542 2086
+L 1875 2086
+Q 1990 2086 2076 2105
+Q 2163 2125 2224 2179
+Q 2285 2234 2317 2352
+Q 2349 2470 2349 2669
+Q 2349 3046 2265 3225
+Q 2182 3405 2022 3405
+L 1542 3347
+L 1542 2086
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#GrenzePoseKnight-98"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(58.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(101.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(149.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(174.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-108" transform="translate(191.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(229 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(254 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(279.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(328.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-252" transform="translate(367 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(390.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(407.3125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(450.609375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(498.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(534.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(560.8125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(603.8125 0)"/>
+   </g>
+  </g>
+  <g id="text_26">
+   <!-- Real and made-up together -->
+   <g style="fill: #1d130e" transform="translate(77.5225 257.68) scale(0.16 -0.16)">
+    <use xlink:href="#GrenzePoseKnight-98"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(58.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(101.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(149.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(174.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(191.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(239.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(289.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(338.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(354.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(427.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(475.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(524.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(567.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(598.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(648.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(697.484375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(713.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(746.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-12b" transform="translate(795.6875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(840.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(883.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-131" transform="translate(916.984375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(966.484375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(1009.484375 0)"/>
+   </g>
+  </g>
+  <g id="text_27">
+   <!-- Real clips -->
+   <g style="fill: #1d130e" transform="translate(186.08 290.8) scale(0.16 -0.16)">
+    <use xlink:href="#GrenzePoseKnight-98"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(58.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(101.59375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(149.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(174.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-108" transform="translate(191.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(229 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(254 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(279.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(328.40625 0)"/>
+   </g>
+  </g>
+  <g id="text_28">
+   <!-- Hand-written rules -->
+   <g style="fill: #1d130e" transform="translate(125.7925 323.92) scale(0.16 -0.16)">
+    <defs>
+     <path id="GrenzePoseKnight-49" d="M 186 0
+L 186 371
+L 576 518
+L 576 3373
+L 186 3520
+L 186 3891
+L 1920 3891
+L 1920 3475
+L 1530 3322
+L 1530 2246
+L 2720 2246
+L 2720 3322
+L 2330 3475
+L 2330 3891
+L 4064 3891
+L 4064 3520
+L 3680 3373
+L 3680 518
+L 4064 371
+L 4064 0
+L 2330 0
+L 2330 435
+L 2720 570
+L 2720 1747
+L 1530 1747
+L 1530 570
+L 1920 435
+L 1920 0
+L 186 0
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#GrenzePoseKnight-49"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(66.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(114.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(165 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(213.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b3" transform="translate(245.09375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(313.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-135" transform="translate(349.5 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(375.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(408.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(441.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(484.40625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(534.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-182" transform="translate(551.109375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(587.109375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-14d" transform="translate(637.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(662.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(705.203125 0)"/>
+   </g>
+  </g>
+  <g id="text_29">
+   <!-- Made-up movements -->
+   <g style="fill: #1d130e" transform="translate(114.45 357.04) scale(0.16 -0.16)">
+    <use xlink:href="#GrenzePoseKnight-6a"/>
+    <use xlink:href="#GrenzePoseKnight-eb" transform="translate(82.90625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-10e" transform="translate(131.203125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(179.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-264" transform="translate(222.703125 0)"/>
+    <use xlink:href="#GrenzePoseKnight-198" transform="translate(254.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-17f" transform="translate(304.390625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-242" transform="translate(352.890625 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(369.296875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-15f" transform="translate(442 0)"/>
+    <use xlink:href="#GrenzePoseKnight-1b2" transform="translate(490.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(534.09375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-154" transform="translate(577.09375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-115" transform="translate(649.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-155" transform="translate(692.796875 0)"/>
+    <use xlink:href="#GrenzePoseKnight-192" transform="translate(743.09375 0)"/>
+    <use xlink:href="#GrenzePoseKnight-189" transform="translate(776.09375 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfd5f9a828e">
+   <rect x="266.4" y="136.8" width="205.2" height="231.84"/>
+  </clipPath>
+  <clipPath id="p0ea6c94b40">
+   <rect x="486" y="136.8" width="205.2" height="231.84"/>
+  </clipPath>
+ </defs>
+</svg>
