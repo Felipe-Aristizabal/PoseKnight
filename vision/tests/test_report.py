@@ -5,8 +5,8 @@ import pytest
 from matplotlib.figure import Figure
 from matplotlib.text import Text
 
-from poseknight_vision.charts import pose, training
-from poseknight_vision.charts.style import pigments, save
+from poseknight_vision.report import pose, tables, training
+from poseknight_vision.report.style import pigments, save
 
 GAME = {"method": "masked_first"}
 TITLES = {
@@ -84,3 +84,23 @@ def test_the_same_numbers_give_the_same_file(tmp_path: Any) -> None:
         first = save(draw("kinds"), "first", tmp_path).read_bytes()
         second = save(draw("kinds"), "second", tmp_path).read_bytes()
     assert first == second
+
+
+def test_a_table_replaces_only_what_is_between_its_marks() -> None:
+    text = "Before\n<!-- table: one -->\nold\n<!-- end: one -->\nAfter"
+    filled = tables.fill(text, "one", "| new |")
+    assert filled == "Before\n<!-- table: one -->\n| new |\n<!-- end: one -->\nAfter"
+    assert tables.fill(filled, "one", "| new |") == filled
+
+
+def test_a_table_without_marks_is_an_error() -> None:
+    with pytest.raises(ValueError, match="table: one"):
+        tables.fill("nothing here", "one", "| new |")
+
+
+def test_what_the_game_uses_is_bold() -> None:
+    more = {"recall_slash": 0.5, "recall_block": None, "recall_shoot": 0.7, "false_alarms_per_minute": 1.2}
+    test = {"recognisers": {name: row(name, 0.7, **more) for name in ("rules", "masked_first")}}
+    lines = tables.kinds_of_training(test, test, GAME).splitlines()
+    assert [line for line in lines if "**" in line] == [line for line in lines if "masked_first" in line]
+    assert "no clips" in lines[-1]
