@@ -10,7 +10,7 @@ forearms and he lifts his shield. Draw a bow that is not there and he shoots. An
 neural networks understand, and no picture ever leaves your computer.
 
 Behind the game is a study: which network sees a player best, which kind of training makes the best controller, and
-where it still fails. Everything was trained and measured on one laptop with free tools, and every number on this page
+where it still fails. Everything was trained and measured on one laptop with free tools, and every number of the study
 comes from a [result file](vision/reports/metrics) in this repository.
 
 [Play it](#play-it) · [How it works](#how-a-picture-becomes-a-stroke-of-the-sword) · [The study](#the-study) ·
@@ -311,7 +311,8 @@ The pages are Canvas prefabs made of a few parts that repeat. All texts come fro
 
 ### Tests
 
-About 300 tests check the rules, the recogniser and the pages in a few seconds. Some of them guard what this page says:
+About 300 tests check the rules, the recogniser and the pages in a few seconds. They run more than nine of ten lines of
+the two inner layers. Some of them guard what this page says:
 the network gives the same answers in Unity and in Python, the credits name everybody, and every file is where the map
 above says. Others play the finished game. One goes from the first page through the lessons to a new record with nothing
 but a keyboard. One walks through all pages in both languages and measures whether every word has room. One starts a run
