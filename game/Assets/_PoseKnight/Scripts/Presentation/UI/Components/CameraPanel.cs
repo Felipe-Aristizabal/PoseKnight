@@ -31,6 +31,8 @@ namespace PoseKnight.Presentation.UI.Components
         [SerializeField] private GameButton _turnOn;
         [SerializeField] private GameButton _turnOff;
 
+        private readonly SteadyBody _body = new SteadyBody();
+
         public event Action TurnOnClicked;
 
         public event Action TurnOffClicked;
@@ -41,6 +43,7 @@ namespace PoseKnight.Presentation.UI.Components
             _whileOff.SetActive(true);
             _turnOn.gameObject.SetActive(canTurnOn);
             _emptyArmour.ShowEmpty();
+            _body.Forget();
             _player.Hide();
             _armour.Hide();
         }
@@ -54,6 +57,8 @@ namespace PoseKnight.Presentation.UI.Components
         /// <summary>The player as the camera sees them, painted, in a helm and with golden arms.</summary>
         public void ShowPlayer(Texture picture, Texture silhouette, ReadOnlySpan<JointPoint> joints, bool mirrored)
         {
+            _body.Follow(joints, Time.unscaledDeltaTime);
+            joints = _body.Joints;
             float shape = (float)picture.width / picture.height;
             _player.Show(picture, silhouette, joints, mirrored);
             _armour.Show(joints, shape, mirrored);
@@ -64,6 +69,7 @@ namespace PoseKnight.Presentation.UI.Components
         /// <summary>An empty suit of armour, as long as nobody stands in front of the camera.</summary>
         public void ShowNobody()
         {
+            _body.Forget();
             _player.Hide();
             _armour.ShowEmpty();
             Follow(0f);
