@@ -1,0 +1,18 @@
+{
+  "points": {
+    "parameters": 5536333,
+    "megabytes": 22.172605,
+    "pose_parameters": 5467530,
+    "motion_parameters": 68803,
+    "cpu_ms": 5.637600001136889,
+    "cuda_ms": 6.205499999850872
+  },
+  "pixels": {
+    "parameters": 7913123,
+    "megabytes": 31.866909,
+    "cpu_ms": 229.62864999954036,
+    "cuda_ms": 14.219600000615173
+  },
+  "processor_threads": 4,
+  "graphics_card": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

@@ -67,13 +67,13 @@ def network_shapes(results: dict[str, Any], chosen: str) -> str:
     return _table(["Network", "New people and films", "Weights", "One decision"], rows)
 
 
-def pixels_or_points(known: dict[str, Any], unseen: dict[str, Any]) -> str:
+def pixels_or_points(known: dict[str, Any], unseen: dict[str, Any], cost: dict[str, Any]) -> str:
     rows = []
     for name, row in _best_first(known["recognisers"], lambda row: row["macro_f1"]):
-        cost = known["cost"]["points" if name == "points" else "pixels"]
+        price = cost["points" if name == "points" else "pixels"]
         final = unseen["pixels_or_points"][name]
-        times = [f"{cost[f'{device}_ms']:.0f} ms" for device in ("cpu", "cuda")]
-        cells = [row["title"], _score(row), _score(final), f"{cost['parameters'] / 1e6:.1f} million", *times]
+        times = [f"{price[f'{device}_ms']:.0f} ms" for device in ("cpu", "cuda")]
+        cells = [row["title"], _score(row), _score(final), f"{price['parameters'] / 1e6:.1f} million", *times]
         rows.append(_strong(cells, name == "points"))
     head = ["Recogniser", "New people and films", "A whole new collection", "Weights"]
     return _table([*head, "Processor", "Graphics card"], rows)

@@ -4,7 +4,11 @@ The same clips, the same folds, the same judge, five decisions per second for bo
 trained on Kinetics-400: once with all its blocks fixed, once with the last two trained further. The points
 are read by the small network, trained in the way that won experiment 4.
 
+What one decision costs is measured first, because that needs a computer that does nothing else. The training
+takes hours. It remembers every finished run and goes on where it stopped.
+
     uv run python experiments/07_pixels_or_points.py
+    uv run python experiments/07_pixels_or_points.py --keep-cost
 """
 
 from __future__ import annotations
@@ -42,12 +46,16 @@ def main() -> None:
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--workers", type=int, default=6, help="that read videos")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--keep-cost", action="store_true", help="do not measure the cost again")
     options = parser.parse_args()
 
     plan, study = TrainingPlan.read(CONFIGS / "training.toml"), load_study()
     weights = download(load_sources(CONFIGS / "sources.toml")[WEIGHTS], DATA)
     fixed, blocks = split(pretrained(weights))
     files = video_files(DATA, CONFIGS / "labels.toml")
+    if not options.keep_cost:
+        measure_cost(weights, files[study.clips[0].clip_id].path, options.device)
+
     everyone = [*study.clips, *load_final_test()]  # the final test is stored here and judged in experiment 8
     for name in (*DATASETS, FINAL_TEST):
         members = [clip for clip in everyone if clip.dataset == name]
@@ -90,25 +98,26 @@ def main() -> None:
         row = board.add(name, title, repeats)
         print(f"{name:18s} {row['macro_f1']:.3f}  ({time.perf_counter() - start:.0f} s)", flush=True)
 
-    torch.cuda.empty_cache()
+    sizes = {"clips": len(study.clips), "decisions": len(decisions.windows)}
+    write_result("07_pixels_or_points", {**sizes, "method": method, "recognisers": board.rows()})
+
+
+def measure_cost(weights: Path, video: Path, device: str) -> None:
+    """What one decision costs each way, from the pictures to the answer."""
+    usual_threads, picture = torch.get_num_threads(), example_picture(video)
+    devices = ["cpu", "cuda"] if device == "cuda" else ["cpu"]
     torch.set_num_threads(cost.THREADS)
-    devices = ["cpu", "cuda"] if options.device == "cuda" else ["cpu"]
-    picture = example_picture(files[study.clips[0].clip_id].path)
     write_result(
-        "07_pixels_or_points",
+        "07_cost",
         {
-            "clips": len(study.clips),
-            "decisions": len(decisions.windows),
-            "method": method,
-            "recognisers": board.rows(),
-            "cost": {
-                "points": cost.points_cost(picture, SEEN, devices),
-                "pixels": cost.video_cost(pretrained(weights), picture, SEEN, devices),
-                "processor_threads": cost.THREADS,
-                "graphics_card": torch.cuda.get_device_name() if options.device == "cuda" else None,
-            },
+            "points": cost.points_cost(picture, SEEN, devices),
+            "pixels": cost.video_cost(pretrained(weights), picture, SEEN, devices),
+            "processor_threads": cost.THREADS,
+            "graphics_card": torch.cuda.get_device_name() if device == "cuda" else None,
         },
     )
+    torch.set_num_threads(usual_threads)
+    torch.cuda.empty_cache()
 
 
 def example_picture(video: Path) -> np.ndarray:
