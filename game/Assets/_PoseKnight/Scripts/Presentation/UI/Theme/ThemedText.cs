@@ -10,6 +10,8 @@ namespace PoseKnight.Presentation.UI.Theme
         [SerializeField] private UiTheme _theme;
         [SerializeField] private Lettering _lettering;
         [SerializeField] private Pigment _pigment;
+        [Tooltip("1 is the size of the lettering.")]
+        [SerializeField] private float _size = 1f;
 
         private void Awake()
         {
@@ -26,6 +28,7 @@ namespace PoseKnight.Presentation.UI.Theme
             if (_theme != null && TryGetComponent(out TMP_Text label))
             {
                 _theme.Dress(label, _lettering);
+                label.fontSize *= _size;
                 label.color = _theme.Of(_pigment);
             }
         }
