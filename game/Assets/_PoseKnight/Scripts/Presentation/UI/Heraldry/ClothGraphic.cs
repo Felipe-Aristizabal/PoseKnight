@@ -48,6 +48,9 @@ namespace PoseKnight.Presentation.UI.Heraldry
             }
         }
 
+        /// <summary>How deep the loose end is cut. No words fit there.</summary>
+        public float Cut => _cut;
+
         /// <summary>How far the waves have moved a point, given in the space of this cloth.</summary>
         public Vector2 Sway(Vector2 point)
         {
