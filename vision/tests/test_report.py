@@ -1,3 +1,5 @@
+import re
+import runpy
 from itertools import combinations
 from typing import Any
 
@@ -5,9 +7,11 @@ import pytest
 from matplotlib.figure import Figure
 from matplotlib.text import Text
 
+from poseknight_vision.paths import PROJECT
 from poseknight_vision.report import mistakes, pose, tables, training
 from poseknight_vision.report.style import pigments, save
 
+README = PROJECT.parent / "README.md"
 GAME = {"method": "masked_first"}
 TITLES = {
     "masked_first": "Self-supervised first, then real",
@@ -67,19 +71,16 @@ def pictures() -> dict[str, Any]:
 
 
 def draw(name: str) -> Figure:
-    points = {**a_test(), "recognisers": {"points": row("Seven body points, small network", 0.7)}}
-    unseen = {**a_test(), "pixels_or_points": points["recognisers"]}
     return {
         "kinds": lambda: training.kinds_of_training(a_test(), a_test(), GAME),
         "mistakes": lambda: mistakes.confusions(a_test(), a_test(), GAME),
         "reasons": lambda: mistakes.reasons(classes()),
         "amount": lambda: training.amount_of_data(amounts()),
-        "pixels": lambda: training.pixels_or_points(points, unseen),
         "pictures": lambda: pose.picture_quality(pictures()),
     }[name]()
 
 
-@pytest.mark.parametrize("name", ["kinds", "mistakes", "reasons", "amount", "pixels", "pictures"])
+@pytest.mark.parametrize("name", ["kinds", "mistakes", "reasons", "amount", "pictures"])
 def test_every_word_is_on_the_paper_and_on_no_other(name: str) -> None:
     with pigments():
         figure = draw(name)
@@ -125,3 +126,26 @@ def test_what_the_game_uses_is_bold() -> None:
     lines = tables.kinds_of_training(test, test, GAME).splitlines()
     assert [line for line in lines if "**" in line] == [line for line in lines if "masked_first" in line]
     assert "no clips" in lines[-1]
+
+
+def test_a_recogniser_without_a_result_is_not_hidden() -> None:
+    both = {"points": row("Seven points", 0.7), "pixels_fine_tuned": row("Trained further", 0.6)}
+    price = {"parameters": 5_000_000, "cpu_ms": 5.0, "cuda_ms": 6.0}
+    table = tables.pixels_or_points(
+        {"recognisers": {"points": both["points"]}},
+        {"pixels_or_points": both},
+        {"points": price, "pixels": price},
+    )
+    assert "| Trained further | not measured | 0.60" in table
+
+
+def test_the_readme_says_what_the_result_files_say() -> None:
+    text = README.read_text(encoding="utf-8")
+    with_tables = runpy.run_path(str(PROJECT / "experiments" / "11_report.py"))["with_tables"]
+    assert with_tables(text) == text
+
+
+def test_every_file_the_readme_shows_or_links_is_there() -> None:
+    links = re.findall(r"\]\(([^)#]+)\)", README.read_text(encoding="utf-8"))
+    files = [link for link in links if "://" not in link and not link.startswith("../")]
+    assert files and [link for link in files if not (README.parent / link).exists()] == []

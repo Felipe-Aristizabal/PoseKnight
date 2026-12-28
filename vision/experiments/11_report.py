@@ -26,7 +26,6 @@ CHARTS: dict[str, tuple[Callable[..., Figure], tuple[str, ...]]] = {
     "mistakes": (mistakes.confusions, (*TESTS, IN_THE_GAME)),
     "reasons": (mistakes.reasons, ("10_mistakes",)),
     "amount_of_data": (training.amount_of_data, ("05_amount_of_data",)),
-    "pixels_or_points": (training.pixels_or_points, ("07_pixels_or_points", "08_final_test")),
 }
 TABLES: dict[str, tuple[Callable[..., str], tuple[str, ...]]] = {
     "collections": (tables.collections, ("03_movements",)),
