@@ -18,6 +18,9 @@ namespace PoseKnight.Vision.Pose
 
         private const float Margin = 1.35f;
         private const int FewestPoints = 3;
+        private const int Nose = 0;
+        private const int LeftEar = 3;
+        private const int RightEar = 4;
 
         private static readonly int[] JointPoints = { 0, 5, 6, 7, 8, 9, 10 };
 
@@ -29,6 +32,12 @@ namespace PoseKnight.Vision.Pose
         {
             _regionAspect = regionAspect;
         }
+
+        /// <summary>
+        /// The middle of the head in the last picture. It lies between the ears, and where the only visible ear is when the
+        /// player looks aside. No move needs it, but whoever draws the player does.
+        /// </summary>
+        public JointPoint Head { get; private set; }
 
         public LookRegion RegionFor(float pictureAspect)
         {
@@ -65,6 +74,7 @@ namespace PoseKnight.Vision.Pose
                 ? LookRegion.Around(left, top, right, bottom, _regionAspect, Margin)
                 : (LookRegion?)null;
 
+            Head = MiddleOfHead(Place(answer, region, Nose), Place(answer, region, LeftEar), Place(answer, region, RightEar));
             bool hasBody = false;
             for (int joint = 0; joint < JointPoints.Length; joint++)
             {
@@ -73,6 +83,15 @@ namespace PoseKnight.Vision.Pose
             }
 
             return hasBody;
+        }
+
+        // The surer ear counts more, so the middle does not jump when the other one disappears behind the head.
+        private static JointPoint MiddleOfHead(JointPoint nose, JointPoint left, JointPoint right)
+        {
+            float leftWeight = left.IsSure ? left.Visibility : 0f;
+            float rightWeight = right.IsSure ? right.Visibility : 0f;
+            float both = leftWeight + rightWeight;
+            return both > 0f ? JointPoint.Lerp(left, right, rightWeight / both) : nose;
         }
 
         private static JointPoint Place(ReadOnlySpan<float> answer, LookRegion region, int point)

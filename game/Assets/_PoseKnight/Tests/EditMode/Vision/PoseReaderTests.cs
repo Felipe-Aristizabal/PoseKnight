@@ -9,6 +9,9 @@ namespace PoseKnight.Tests.EditMode.Vision
     {
         private const float Webcam = 4f / 3f;
         private const float Portrait = 3f / 4f;
+        private const int Nose = 0;
+        private const int LeftEar = 3;
+        private const int RightEar = 4;
         private const int LeftWrist = 9;
 
         private readonly JointPoint[] _joints = new JointPoint[MotionWindow.JointCount];
@@ -61,6 +64,53 @@ namespace PoseKnight.Tests.EditMode.Vision
             _reader.TryRead(answer, region, _joints);
 
             Assert.That(_joints[(int)BodyJoint.LeftWrist].X, Is.EqualTo(region.ToPicture(0.25f, 0f).X).Within(1e-5f));
+        }
+
+        [Test]
+        public void TheHeadIsBetweenTheEars()
+        {
+            float[] answer = Answer(certainty: 0.9f);
+            Put(answer, LeftEar, 0.6f, 0.9f);
+            Put(answer, RightEar, 0.4f, 0.9f);
+            LookRegion region = _reader.RegionFor(Webcam);
+
+            _reader.TryRead(answer, region, _joints);
+
+            Assert.That(_reader.Head.X, Is.EqualTo(region.ToPicture(0.5f, 0f).X).Within(1e-5f));
+        }
+
+        [Test]
+        public void WhoLooksAsideShowsOneEar()
+        {
+            float[] answer = Answer(certainty: 0.9f);
+            Put(answer, Nose, 0.3f, 0.9f);
+            Put(answer, LeftEar, 0.6f, 0.9f);
+            Put(answer, RightEar, 0.3f, 0.1f);
+            LookRegion region = _reader.RegionFor(Webcam);
+
+            _reader.TryRead(answer, region, _joints);
+
+            Assert.That(_reader.Head.X, Is.EqualTo(region.ToPicture(0.6f, 0f).X).Within(1e-5f));
+        }
+
+        [Test]
+        public void WithoutEarsTheNoseHasToDo()
+        {
+            float[] answer = Answer(certainty: 0.9f);
+            Put(answer, Nose, 0.3f, 0.9f);
+            Put(answer, LeftEar, 0.6f, 0.1f);
+            Put(answer, RightEar, 0.6f, 0.1f);
+            LookRegion region = _reader.RegionFor(Webcam);
+
+            _reader.TryRead(answer, region, _joints);
+
+            Assert.That(_reader.Head.X, Is.EqualTo(region.ToPicture(0.3f, 0f).X).Within(1e-5f));
+        }
+
+        private static void Put(float[] answer, int point, float across, float certainty)
+        {
+            answer[point * PoseReader.ValuesPerPoint] = across;
+            answer[(point * PoseReader.ValuesPerPoint) + 2] = certainty;
         }
 
         // Points in a square around the middle of the region, all equally certain.

@@ -49,6 +49,9 @@ namespace PoseKnight.Vision.Pose
         /// <summary>Where the player is in this picture.</summary>
         public Texture Silhouette => _silhouette;
 
+        /// <summary>The middle of the player's head in this picture.</summary>
+        public JointPoint Head => _reader.Head;
+
         /// <summary>Seconds from the arrival of a picture to the finished decision about it.</summary>
         public double Delay { get; private set; }
 
