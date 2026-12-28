@@ -30,6 +30,8 @@ namespace PoseKnight.Presentation.UI.Screens
         [SerializeField] private GameButton _again;
         [SerializeField] private GameButton _menu;
 
+        private Sequence _granting;
+
         public event Action AgainClicked;
 
         public event Action MenuClicked;
@@ -72,9 +74,9 @@ namespace PoseKnight.Presentation.UI.Screens
         {
             _arms.Show(arms, _theme.Of);
             Transform shield = _arms.transform;
-            Tween.StopAll(shield);
+            _granting.Stop();
             shield.localScale = Vector3.zero;
-            Sequence.Create()
+            _granting = Sequence.Create()
                 .ChainDelay(StampDelay)
                 .ChainCallback(shield, place => place.localScale = Vector3.one * StampFrom)
                 .Chain(Tween.Scale(shield, StampFrom, 1f, StampSeconds, Ease.InQuad))
@@ -86,6 +88,12 @@ namespace PoseKnight.Presentation.UI.Screens
         {
             _again.Clicked += () => AgainClicked?.Invoke();
             _menu.Clicked += () => MenuClicked?.Invoke();
+        }
+
+        // Whoever runs again at once hears no stamp on the road.
+        private void OnDisable()
+        {
+            _granting.Stop();
         }
     }
 }
