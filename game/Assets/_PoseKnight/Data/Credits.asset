@@ -93,6 +93,14 @@ MonoBehaviour:
       _author: Google
       _licence: Apache License 2.0
       _link: https://huggingface.co/onnx-community/mediapipe_selfie_segmentation
+    - _work: BlazePose
+      _author: Google
+      _licence: Apache License 2.0
+      _link: https://huggingface.co/unity/inference-engine-blaze-pose
+    - _work: MoveNet
+      _author: Google
+      _licence: Apache License 2.0
+      _link: https://www.tensorflow.org/hub/tutorials/movenet
   - _headingKey: credits.data
     _entries:
     - _work: UTD-MHAD
@@ -115,6 +123,10 @@ MonoBehaviour:
       _author: PyTorch team
       _licence: BSD 3-Clause
       _link: https://github.com/pytorch/vision
+    - _work: Photographs of Queenie Newall and William Dod, 1908
+      _author: British Olympic Association
+      _licence: Public domain
+      _link: https://commons.wikimedia.org/wiki/Category:Archery_at_the_1908_Summer_Olympics
   - _headingKey: credits.interface
     _entries:
     - _work: Grenze
