@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace PoseKnight.Presentation.UI.Screens
 {
-    /// <summary>One scroll per lesson at the bottom of the page, so that the knight who shows the move stays in sight.</summary>
+    /// <summary>One scroll per lesson on the left, so that the knight who shows the move stays in sight.</summary>
     public sealed class TutorialScreen : ScreenView
     {
         [SerializeField] private Unfurling _scroll;

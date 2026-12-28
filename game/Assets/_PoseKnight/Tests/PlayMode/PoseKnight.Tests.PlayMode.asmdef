@@ -1,0 +1,27 @@
+{
+  "name": "PoseKnight.Tests.PlayMode",
+  "rootNamespace": "PoseKnight.Tests.PlayMode",
+  "references": [
+    "PoseKnight.Domain",
+    "PoseKnight.Application",
+    "PoseKnight.Infrastructure",
+    "PoseKnight.Presentation",
+    "PoseKnight.Bootstrap",
+    "VContainer",
+    "PrimeTween.Runtime",
+    "Unity.InputSystem",
+    "Unity.InputSystem.TestFramework",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}
