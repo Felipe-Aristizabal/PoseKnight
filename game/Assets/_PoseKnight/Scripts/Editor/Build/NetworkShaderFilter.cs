@@ -29,6 +29,10 @@ namespace PoseKnight.Editor.Build
             if (shader.name != FourierTransform && AssetDatabase.GetAssetPath(shader).Contains(ForOldCards))
             {
                 variants.Clear();
+
+                // Unity compiles one combination of every shader when it imports it. Its complaints about that one
+                // would turn up in the build, although nothing of the shader is left in the game.
+                ShaderUtil.ClearShaderMessages(shader);
             }
         }
 
